@@ -50,8 +50,8 @@ const PauseIcon = () => (
 )
 
 const LANGS = [
-  { code: 'en', label: 'EN' },
-  { code: 'bs', label: 'BS' },
+  { code: 'en', label: 'EN', flagCode: 'gb', flagAlt: 'United Kingdom flag' },
+  { code: 'bs', label: 'BS', flagCode: 'ba', flagAlt: 'Bosnia and Herzegovina flag' },
 ]
 
 // Uses transform-box: fill-box so each bar rotates around its own center
@@ -298,14 +298,16 @@ export default function Header() {
                       boxShadow: '0 8px 28px rgba(0,0,0,0.4)',
                     }}
                   >
-                    {LANGS.map(({ code, label }) => (
+                    {LANGS.map(({ code, label, flagCode, flagAlt }) => (
                       <button
                         key={code}
                         onClick={() => { i18n.changeLanguage(code); setLangOpen(false) }}
                         style={{
-                          display: 'block',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 9,
                           width: '100%',
-                          padding: '10px 20px',
+                          padding: '10px 18px',
                           fontSize: 11,
                           letterSpacing: '2px',
                           textTransform: 'uppercase',
@@ -321,6 +323,21 @@ export default function Header() {
                         onMouseEnter={e => { if (!i18n.language?.startsWith(code)) { e.currentTarget.style.color = '#fff'; e.currentTarget.style.background = 'rgba(255,255,255,0.05)' } }}
                         onMouseLeave={e => { if (!i18n.language?.startsWith(code)) { e.currentTarget.style.color = 'rgba(255,255,255,0.55)'; e.currentTarget.style.background = 'transparent' } }}
                       >
+                        <img
+                          src={`https://flagcdn.com/w40/${flagCode}.png`}
+                          srcSet={`https://flagcdn.com/w80/${flagCode}.png 2x`}
+                          alt={flagAlt}
+                          loading="lazy"
+                          decoding="async"
+                          style={{
+                            width: 18,
+                            height: 12,
+                            borderRadius: 2,
+                            objectFit: 'cover',
+                            boxShadow: '0 0 0 1px rgba(255,255,255,0.18)',
+                            flexShrink: 0,
+                          }}
+                        />
                         {label}
                       </button>
                     ))}

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import toast, { Toaster } from 'react-hot-toast'
 import { fetchProfile, updateProfile, deleteAccount, getTokenUserId, verifyCurrentPassword, changePassword as changePasswordService, exportUserData } from '../services/userService'
 import { logout } from '../services/authService'
@@ -16,12 +17,12 @@ function pwStrength(pw) {
   return score
 }
 
-function pwStrengthLabel(score) {
-  if (score <= 1) return { label: 'Very Weak', color: '#e74c3c' }
-  if (score === 2) return { label: 'Weak',      color: '#e67e22' }
-  if (score === 3) return { label: 'Fair',       color: '#f1c40f' }
-  if (score === 4) return { label: 'Strong',     color: '#2ecc71' }
-  return               { label: 'Very Strong', color: '#5ab3d4' }
+function pwStrengthLabel(score, t) {
+  if (score <= 1) return { label: t('changePassword.strength.veryWeak'), color: '#e74c3c' }
+  if (score === 2) return { label: t('changePassword.strength.weak'), color: '#e67e22' }
+  if (score === 3) return { label: t('changePassword.strength.fair'), color: '#f1c40f' }
+  if (score === 4) return { label: t('changePassword.strength.strong'), color: '#2ecc71' }
+  return { label: t('changePassword.strength.veryStrong'), color: '#5ab3d4' }
 }
 
 // ─── Module-scope sub-components (never defined inside a parent render) ─────────
@@ -84,6 +85,7 @@ function PwInput({ value, onChange, show, onToggle, placeholder, autoFocus, disa
 // ─── Change Password Modal ─────────────────────────────────────────────────────
 
 function ChangePasswordModal({ userId, onSuccess, onCancel }) {
+  const { t } = useTranslation('profile')
   const [step, setStep]               = useState(1)
   const [currentPw, setCurrentPw]     = useState('')
   const [newPw, setNewPw]             = useState('')
@@ -95,38 +97,38 @@ function ChangePasswordModal({ userId, onSuccess, onCancel }) {
   const [error, setError]             = useState('')
 
   const strength     = pwStrength(newPw)
-  const strengthInfo = pwStrengthLabel(strength)
+  const strengthInfo = pwStrengthLabel(strength, t)
   const pwRules      = [
-    { label: '8+ characters',    ok: newPw.length >= 8 },
-    { label: 'Uppercase letter', ok: /[A-Z]/.test(newPw) },
-    { label: 'Lowercase letter', ok: /[a-z]/.test(newPw) },
-    { label: 'Number',           ok: /\d/.test(newPw) },
-    { label: 'Special character',ok: /[^A-Za-z0-9]/.test(newPw) },
+    { label: t('changePassword.rules.minLength'), ok: newPw.length >= 8 },
+    { label: t('changePassword.rules.uppercase'), ok: /[A-Z]/.test(newPw) },
+    { label: t('changePassword.rules.lowercase'), ok: /[a-z]/.test(newPw) },
+    { label: t('changePassword.rules.number'), ok: /\d/.test(newPw) },
+    { label: t('changePassword.rules.special'), ok: /[^A-Za-z0-9]/.test(newPw) },
   ]
 
   const handleVerify = async () => {
-    if (!currentPw) { setError('Please enter your current password'); return }
+    if (!currentPw) { setError(t('changePassword.errors.currentRequired')); return }
     setLoading(true); setError('')
     try {
       await verifyCurrentPassword(userId, currentPw)
       setStep(2)
     } catch (err) {
-      setError(err.message || 'Incorrect password')
+      setError(err.message || t('changePassword.errors.incorrect'))
     } finally {
       setLoading(false)
     }
   }
 
   const handleChange = async () => {
-    if (!newPw) { setError('Please enter a new password'); return }
-    if (newPw !== confirmPw) { setError('Passwords do not match'); return }
-    if (strength < 5) { setError('Password must meet all requirements'); return }
+    if (!newPw) { setError(t('changePassword.errors.newRequired')); return }
+    if (newPw !== confirmPw) { setError(t('changePassword.passwordMismatch')); return }
+    if (strength < 5) { setError(t('changePassword.errors.requirements')); return }
     setLoading(true); setError('')
     try {
       await changePasswordService(userId, currentPw, newPw)
       onSuccess()
     } catch (err) {
-      setError(err.message || 'Failed to change password')
+      setError(err.message || t('changePassword.errors.failed'))
     } finally {
       setLoading(false)
     }
@@ -174,16 +176,16 @@ function ChangePasswordModal({ userId, onSuccess, onCancel }) {
 
         {/* Step indicator */}
         <p className="text-[10px] font-extrabold tracking-[3.5px] uppercase mb-2" style={{ color: 'rgba(90,179,212,0.7)' }}>
-          Step {step} of 2
+          {t('changePassword.stepIndicator', { step })}
         </p>
 
         <h2 className="font-extrabold uppercase leading-tight mb-1" style={{ fontSize: 20, color: '#fff', letterSpacing: '0.5px' }}>
-          {step === 1 ? 'Verify Identity' : 'Set New Password'}
+          {step === 1 ? t('changePassword.step1Title') : t('changePassword.step2Title')}
         </h2>
         <p className="text-[13px] leading-relaxed mb-6" style={{ color: 'rgba(255,255,255,0.38)' }}>
           {step === 1
-            ? 'Enter your current password to continue.'
-            : 'Choose a strong new password for your account.'}
+            ? t('changePassword.step1Description')
+            : t('changePassword.step2Description')}
         </p>
 
         {/* Stable field container — current password is ALWAYS at this position in the tree */}
@@ -193,7 +195,7 @@ function ChangePasswordModal({ userId, onSuccess, onCancel }) {
             onChange={setCurrentPw}
             show={showCurrent}
             onToggle={() => setShowCurrent(v => !v)}
-            placeholder="Current password"
+            placeholder={t('changePassword.currentPasswordPlaceholder')}
             autoFocus={step === 1}
             disabled={step === 2}
             verified={step === 2}
@@ -208,7 +210,7 @@ function ChangePasswordModal({ userId, onSuccess, onCancel }) {
                 onChange={v => { setNewPw(v); setError('') }}
                 show={showNew}
                 onToggle={() => setShowNew(v => !v)}
-                placeholder="New password"
+                placeholder={t('changePassword.newPasswordPlaceholder')}
                 autoFocus
                 onEnter={handleChange}
               />
@@ -238,11 +240,11 @@ function ChangePasswordModal({ userId, onSuccess, onCancel }) {
                 onChange={setConfirmPw}
                 show={showConfirm}
                 onToggle={() => setShowConfirm(v => !v)}
-                placeholder="Confirm new password"
+                placeholder={t('changePassword.confirmPasswordPlaceholder')}
                 onEnter={handleChange}
               />
               {confirmPw.length > 0 && newPw !== confirmPw && (
-                <p className="text-[11px]" style={{ color: '#e74c3c', marginTop: -8 }}>Passwords do not match</p>
+                <p className="text-[11px]" style={{ color: '#e74c3c', marginTop: -8 }}>{t('changePassword.passwordMismatch')}</p>
               )}
             </>
           )}
@@ -265,7 +267,7 @@ function ChangePasswordModal({ userId, onSuccess, onCancel }) {
             onMouseEnter={e => { if (!loading) { e.currentTarget.style.boxShadow = '0 0 28px rgba(44,83,100,0.55)'; e.currentTarget.style.transform = 'translateY(-1px)' } }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = ''; e.currentTarget.style.transform = '' }}
           >
-            {loading ? (step === 1 ? 'Verifying…' : 'Saving…') : (step === 1 ? 'Continue →' : 'Update Password')}
+            {loading ? (step === 1 ? t('changePassword.verifying') : t('changePassword.updating')) : (step === 1 ? t('changePassword.continueButton') : t('changePassword.updateButton'))}
           </button>
           <button
             onClick={onCancel}
@@ -274,7 +276,7 @@ function ChangePasswordModal({ userId, onSuccess, onCancel }) {
             onMouseEnter={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.65)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.16)' }}
             onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.38)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)' }}
           >
-            Cancel
+            {t('buttons.cancel')}
           </button>
         </div>
       </div>
@@ -285,6 +287,7 @@ function ChangePasswordModal({ userId, onSuccess, onCancel }) {
 // ─── Delete Confirmation Modal ────────────────────────────────────────────────
 
 function DeleteModal({ onConfirm, onCancel }) {
+  const { t } = useTranslation('profile')
   return (
     <div
       className="fixed inset-0 z-[200] flex items-center justify-center p-4"
@@ -307,7 +310,7 @@ function DeleteModal({ onConfirm, onCancel }) {
         {/* Close */}
         <button
           onClick={onCancel}
-          aria-label="Close"
+          aria-label={t('buttons.close')}
           className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full"
           style={{ color: 'rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)', cursor: 'pointer' }}
           onMouseEnter={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.75)'; e.currentTarget.style.background = 'rgba(255,255,255,0.08)' }}
@@ -333,13 +336,13 @@ function DeleteModal({ onConfirm, onCancel }) {
         </div>
 
         <p className="text-[10px] font-extrabold tracking-[3.5px] uppercase mb-2" style={{ color: 'rgba(220,80,80,0.8)' }}>
-          Destructive Action
+          {t('deleteModal.eyebrow')}
         </p>
         <h2 className="font-extrabold uppercase leading-tight mb-3" style={{ fontSize: 20, color: '#fff', letterSpacing: '0.5px' }}>
-          Delete Your Account?
+          {t('deleteModal.title')}
         </h2>
         <p className="text-[13px] leading-relaxed mb-7" style={{ color: 'rgba(255,255,255,0.42)' }}>
-          This action is permanent and cannot be undone. All your data, posts, and account information will be erased immediately.
+          {t('deleteModal.description')}
         </p>
 
         <div className="flex flex-col gap-3">
@@ -350,7 +353,7 @@ function DeleteModal({ onConfirm, onCancel }) {
             onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 28px rgba(192,57,43,0.5)'; e.currentTarget.style.transform = 'translateY(-1px)' }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = ''; e.currentTarget.style.transform = '' }}
           >
-            Yes, Delete My Account
+            {t('deleteModal.confirmButton')}
           </button>
           <button
             onClick={onCancel}
@@ -359,7 +362,7 @@ function DeleteModal({ onConfirm, onCancel }) {
             onMouseEnter={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.65)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.16)' }}
             onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.38)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)' }}
           >
-            Cancel
+            {t('deleteModal.cancel')}
           </button>
         </div>
       </div>
@@ -405,6 +408,7 @@ function Field({ label, value, editing, name, onChange }) {
 
 export default function ProfilePage() {
   const navigate = useNavigate()
+  const { t, i18n } = useTranslation('profile')
   const [user, setUser]           = useState(null)
   const [loading, setLoading]     = useState(true)
   const [editing, setEditing]     = useState(false)
@@ -416,7 +420,7 @@ export default function ProfilePage() {
   const handlePasswordChangeSuccess = () => {
     setShowChangePassword(false)
     fetchProfile().then(data => setUser(data)).catch(() => {})
-    toast.success('Password updated successfully')
+    toast.success(t('toasts.passwordSuccess'))
   }
 
   // Auth guard
@@ -468,9 +472,9 @@ export default function ProfilePage() {
         phone:     updated.phone     ?? '',
       })
       setEditing(false)
-      toast.success('Profile updated successfully')
+      toast.success(t('toasts.updateSuccess'))
     } catch (err) {
-      toast.error(err.message || 'Failed to save changes')
+      toast.error(err.message || t('toasts.saveFailed'))
     } finally {
       setSaving(false)
     }
@@ -493,7 +497,7 @@ export default function ProfilePage() {
       logout()
       navigate('/auth')
     } catch (err) {
-      toast.error(err.message || 'Failed to delete account')
+      toast.error(err.message || t('toasts.deleteFailed'))
       setShowDelete(false)
     }
   }
@@ -544,13 +548,13 @@ export default function ProfilePage() {
           <div className="mb-8">
             <p className="flex items-center gap-3 text-[10px] font-extrabold tracking-[4px] uppercase mb-3" style={{ color: 'rgba(100,168,200,0.7)' }}>
               <span aria-hidden="true" style={{ display: 'inline-block', width: 28, height: 1.5, borderRadius: 2, background: 'rgba(44,83,100,0.8)', flexShrink: 0 }} />
-              My Account
+              {t('page.eyebrow')}
             </p>
             <h1
               className="font-extrabold uppercase"
               style={{ fontSize: 'clamp(24px,3.5vw,38px)', lineHeight: 1, letterSpacing: '-0.5px', color: '#fff' }}
             >
-              Profile
+              {t('page.title')}
             </h1>
           </div>
 
@@ -564,7 +568,7 @@ export default function ProfilePage() {
                 minHeight: 260,
               }}
             >
-              <span className="text-[13px]" style={{ color: 'rgba(255,255,255,0.3)' }}>Loading...</span>
+              <span className="text-[13px]" style={{ color: 'rgba(255,255,255,0.3)' }}>{t('loading')}</span>
             </div>
           )}
 
@@ -642,11 +646,11 @@ export default function ProfilePage() {
                           {[user.firstName, user.lastName].filter(Boolean).join(' ') || user.username}
                         </h2>
                         <p className="text-[12px] mt-1" style={{ color: 'rgba(255,255,255,0.35)' }}>
-                          Member since {new Date(user.createdAt ?? Date.now()).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}
+                          {t('fields.memberSince')} {new Date(user.createdAt ?? Date.now()).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long' })}
                         </p>
                         {user.passwordChangedAt && (
                           <p className="text-[11px] mt-0.5" style={{ color: 'rgba(90,179,212,0.5)' }}>
-                            Password changed {new Date(user.passwordChangedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                            {t('fields.passwordChanged')} {new Date(user.passwordChangedAt).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' })}
                           </p>
                         )}
                       </div>
@@ -660,7 +664,7 @@ export default function ProfilePage() {
                             onMouseEnter={e => { if (!saving) { e.currentTarget.style.boxShadow = '0 0 22px rgba(44,83,100,0.55)'; e.currentTarget.style.transform = 'translateY(-1px)' } }}
                             onMouseLeave={e => { e.currentTarget.style.boxShadow = ''; e.currentTarget.style.transform = '' }}
                           >
-                            {saving ? 'Saving…' : 'Save Changes'}
+                            {saving ? t('buttons.saving') : t('buttons.saveChanges')}
                           </button>
                           <button
                             onClick={handleCancel}
@@ -670,7 +674,7 @@ export default function ProfilePage() {
                             onMouseEnter={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.65)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)' }}
                             onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.38)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)' }}
                           >
-                            Cancel
+                            {t('buttons.cancel')}
                           </button>
                         </div>
                       )}
@@ -681,10 +685,10 @@ export default function ProfilePage() {
 
                     {/* Fields grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      <Field label="First Name" name="firstName" value={editing ? form.firstName : user.firstName} editing={editing} onChange={handleChange} />
-                      <Field label="Last Name"  name="lastName"  value={editing ? form.lastName  : user.lastName}  editing={editing} onChange={handleChange} />
-                      <Field label="Email Address" name="email" value={editing ? form.email : user.email} editing={editing} onChange={handleChange} />
-                      <Field label="Phone Number"  name="phone" value={editing ? form.phone : user.phone} editing={editing} onChange={handleChange} />
+                      <Field label={t('fields.firstName')} name="firstName" value={editing ? form.firstName : user.firstName} editing={editing} onChange={handleChange} />
+                      <Field label={t('fields.lastName')}  name="lastName"  value={editing ? form.lastName  : user.lastName}  editing={editing} onChange={handleChange} />
+                      <Field label={t('fields.email')} name="email" value={editing ? form.email : user.email} editing={editing} onChange={handleChange} />
+                      <Field label={t('fields.phone')}  name="phone" value={editing ? form.phone : user.phone} editing={editing} onChange={handleChange} />
                     </div>
 
                     {/* Bottom button row — hidden while editing */}
@@ -704,7 +708,7 @@ export default function ProfilePage() {
                               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                             </svg>
-                            Change Password
+                            {t('buttons.changePassword')}
                           </button>}
                           {/* Edit Profile */}
                           <button
@@ -718,7 +722,7 @@ export default function ProfilePage() {
                               <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                               <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                             </svg>
-                            Edit Profile
+                            {t('buttons.editProfile')}
                           </button>
                         </div>
                       </>
@@ -740,17 +744,17 @@ export default function ProfilePage() {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6 p-5 sm:p-7">
                   <div className="flex flex-col gap-2 min-w-0">
                     <p className="text-[9px] font-extrabold tracking-[3.5px] uppercase" style={{ color: 'rgba(100,168,200,0.6)' }}>
-                      GDPR &nbsp;·&nbsp; Your Data
+                      {t('gdpr.eyebrow')}
                     </p>
                     <h3 className="font-extrabold uppercase leading-tight" style={{ fontSize: 'clamp(14px,2vw,18px)', color: '#fff', letterSpacing: '0.5px' }}>
-                      Download My Data
+                      {t('gdpr.title')}
                     </h3>
                     <p className="text-[12px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.35)', maxWidth: 480 }}>
-                      Export a copy of all personal data we hold about you — your profile and blog posts — as a JSON file.
+                      {t('gdpr.description')}
                     </p>
                   </div>
                   <button
-                    onClick={async () => { try { await exportUserData() } catch { toast.error('Export failed. Please try again.') } }}
+                    onClick={async () => { try { await exportUserData() } catch { toast.error(t('toasts.exportFailed')) } }}
                     className="w-full sm:w-auto flex-shrink-0 flex items-center justify-center gap-2 px-5 py-2.5 rounded-[50px] text-[10px] font-extrabold uppercase tracking-[2px] text-white transition-all duration-200 cursor-pointer sm:mr-[11px]"
                     style={{ background: 'linear-gradient(135deg, #3d7a96, #2C5364, #1a3340)' }}
                     onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 22px rgba(44,83,100,0.55)'; e.currentTarget.style.transform = 'translateY(-1px)' }}
@@ -761,7 +765,7 @@ export default function ProfilePage() {
                       <polyline points="7 10 12 15 17 10"/>
                       <line x1="12" y1="15" x2="12" y2="3"/>
                     </svg>
-                    Export Data
+                    {t('gdpr.button')}
                   </button>
                 </div>
               </div>
@@ -797,16 +801,16 @@ export default function ProfilePage() {
                         <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
                         <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
                       </svg>
-                      Danger Zone &nbsp;·&nbsp; LapTheWorld Exit
+                      {t('danger.eyebrow')}
                     </p>
                     <h3
                       className="font-extrabold uppercase leading-tight"
                       style={{ fontSize: 'clamp(14px,2vw,18px)', color: '#fff', letterSpacing: '0.5px' }}
                     >
-                      Delete Account
+                      {t('danger.title')}
                     </h3>
                     <p className="text-[12px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.35)', maxWidth: 480 }}>
-                      Permanently delete your account and all associated data. This action cannot be undone.
+                      {t('danger.description')}
                     </p>
                   </div>
 
@@ -824,7 +828,7 @@ export default function ProfilePage() {
                       <path d="M10 11v6M14 11v6"/>
                       <path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>
                     </svg>
-                    Delete Account
+                    {t('danger.deleteButton')}
                   </button>
                 </div>
               </div>

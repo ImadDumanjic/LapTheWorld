@@ -9,23 +9,28 @@
     "email": "Email Address",
     "phone": "Phone Number",
     "username": "Username",
-    "memberSince": "Member since"
+    "memberSince": "Member since",
+    "passwordChanged": "Password changed"
   },
   "buttons": {
     "editProfile": "Edit Profile",
     "changePassword": "Change Password",
     "saveChanges": "Save Changes",
     "saving": "Saving…",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "close": "Close"
   },
   "gdpr": {
+    "eyebrow": "GDPR · Your Data",
     "title": "Download My Data",
-    "description": "Export a copy of all personal data we hold about you, in compliance with GDPR Article 20.",
+    "description": "Export a copy of all personal data we hold about you — your profile and blog posts — as a JSON file.",
     "button": "Export Data",
     "exporting": "Exporting…"
   },
   "danger": {
-    "title": "Danger Zone",
+    "eyebrow": "Danger Zone · LapTheWorld Exit",
+    "title": "Delete Account",
+    "description": "Permanently delete your account and all associated data. This action cannot be undone.",
     "deleteButton": "Delete Account"
   },
   "toasts": {
@@ -37,7 +42,9 @@
   },
   "changePassword": {
     "step1Title": "Verify Identity",
-    "step1Description": "To change your password, first confirm your current password.",
+    "step1Description": "Enter your current password to continue.",
+    "step2Description": "Choose a strong new password for your account.",
+    "stepIndicator": "Step {{step}} of 2",
     "currentPasswordPlaceholder": "Current password",
     "continueButton": "Continue",
     "verifying": "Verifying…",
@@ -58,11 +65,18 @@
       "number": "Number",
       "special": "Special character"
     },
-    "passwordMismatch": "Passwords don't match",
+    "passwordMismatch": "Passwords do not match",
     "updateButton": "Update Password",
     "updating": "Updating…",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "errors": {
+      "currentRequired": "Please enter your current password",
+      "incorrect": "Incorrect password",
+      "newRequired": "Please enter a new password",
+      "requirements": "Password must meet all requirements",
+      "failed": "Failed to change password"
+    }
   },
   "deleteModal": {
     "eyebrow": "Destructive Action",
@@ -71,5 +85,6 @@
     "confirmButton": "Yes, Delete My Account",
     "deleting": "Deleting…",
     "cancel": "Cancel"
-  }
+  },
+  "loading": "Loading..."
 }

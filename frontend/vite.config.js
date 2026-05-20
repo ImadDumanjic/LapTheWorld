@@ -8,6 +8,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      'react-i18next': fileURLToPath(new URL('./node_modules/react-i18next/dist/commonjs/index.js', import.meta.url)),
     },
   },
   server: {

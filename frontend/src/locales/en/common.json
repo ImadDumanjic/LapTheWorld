@@ -51,6 +51,7 @@
   },
   "footer": {
     "copyright": "© {{year}} LapTheWorld. All rights reserved.",
+    "allRightsReserved": "All rights reserved.",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service"
   },

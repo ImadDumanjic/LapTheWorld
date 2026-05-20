@@ -3,7 +3,10 @@
     "brand": "Admin portal",
     "credentials": {
       "title": "Admin prijava",
-      "continue": "Nastavi →"
+      "emailPlaceholder": "Email",
+      "passwordPlaceholder": "Lozinka",
+      "continue": "Nastavi →",
+      "verifying": "Provjera…"
     },
     "totp": {
       "title": "Potvrdi identitet",
@@ -14,14 +17,30 @@
     "setup": {
       "title": "Postavite autentifikator",
       "scanInstructions": "Skenirajte ovaj QR kod pomoću vaše aplikacije za autentifikaciju (Google Authenticator, Authy, itd.).",
-      "cantScan": "Ne možete skenirati?",
+      "cantScan": "Ne možete skenirati? Unesite ključ ručno ↓",
       "confirmInstructions": "Potvrdite kodom iz aplikacije",
       "submit": "Aktiviraj i prijavi se",
       "activating": "Aktivacija…"
     },
-    "backToLogin": "← Nazad na prijavu"
+    "backToLogin": "← Nazad na prijavu",
+    "showPassword": "Prikaži lozinku",
+    "hidePassword": "Sakrij lozinku",
+    "errors": {
+      "invalidCredentials": "Neispravni podaci za prijavu",
+      "invalidCode": "Neispravan kod"
+    },
+    "toasts": {
+      "accessGranted": "Pristup odobren",
+      "authenticatorConfigured": "Autentifikator konfigurisan. Pristup odobren."
+    }
   },
   "page": {
+    "title": "Admin",
+    "subtitle": "Upravljajte korisnicima i blog postovima",
+    "pendingBadge": "{{count}} na čekanju",
+    "forbiddenDescription": "Nemate dozvolu za pregled ove stranice.",
+    "retry": "Pokušaj ponovo",
+    "unknown": "Nepoznato",
     "tabs": {
       "users": "Korisnici",
       "blogs": "Blog postovi"
@@ -36,7 +55,11 @@
         "role": "Uloga",
         "status": "Status",
         "joined": "Datum registracije"
-      }
+      },
+      "empty": "Nema korisnika",
+      "banned": "Blokiran",
+      "active": "Aktivan",
+      "bannedBy": "od {{username}}"
     },
     "blogs": {
       "columns": {
@@ -46,7 +69,8 @@
         "status": "Status",
         "created": "Datum",
         "actions": "Akcije"
-      }
+      },
+      "empty": "Nema blog postova"
     },
     "status": {
       "draft": "Nacrt",
@@ -59,6 +83,11 @@
       "delete": "Obriši",
       "ban": "Blokiraj",
       "unban": "Odblokiraj",
+      "approve": "Odobri",
+      "reject": "Odbij",
+      "close": "Zatvori",
+      "logout": "Odjava",
+      "viewDetails": "Prikaži detalje",
       "confirm": "Potvrdi",
       "cancel": "Odustani"
     },

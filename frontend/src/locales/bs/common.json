@@ -51,6 +51,7 @@
   },
   "footer": {
     "copyright": "© {{year}} LapTheWorld. Sva prava zadržana.",
+    "allRightsReserved": "Sva prava zadržana.",
     "privacyPolicy": "Politika privatnosti",
     "termsOfService": "Uvjeti korištenja"
   },

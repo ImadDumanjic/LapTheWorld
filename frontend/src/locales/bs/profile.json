@@ -9,23 +9,28 @@
     "email": "Email adresa",
     "phone": "Broj telefona",
     "username": "Korisničko ime",
-    "memberSince": "Član od"
+    "memberSince": "Član od",
+    "passwordChanged": "Lozinka promijenjena"
   },
   "buttons": {
     "editProfile": "Uredi profil",
     "changePassword": "Promijeni lozinku",
     "saveChanges": "Spremi promjene",
     "saving": "Snimanje…",
-    "cancel": "Odustani"
+    "cancel": "Odustani",
+    "close": "Zatvori"
   },
   "gdpr": {
-    "title": "Preuzmi moje podatke",
-    "description": "Izvezite kopiju svih osobnih podataka koje čuvamo o vama, u skladu s GDPR-om, član 20.",
+    "eyebrow": "GDPR · Vaši podaci",
+    "title": "Preuzmi svoje podatke",
+    "description": "Izvezite kopiju svih ličnih podataka koje čuvamo o vama — vaš profil i blog postove — kao JSON datoteku.",
     "button": "Izvezi podatke",
     "exporting": "Izvoz u toku…"
   },
   "danger": {
-    "title": "Opasna zona",
+    "eyebrow": "Opasna zona · Izlaz iz LapTheWorld",
+    "title": "Obriši račun",
+    "description": "Trajno obrišite račun i sve povezane podatke. Ova radnja se ne može poništiti.",
     "deleteButton": "Obriši račun"
   },
   "toasts": {
@@ -37,7 +42,9 @@
   },
   "changePassword": {
     "step1Title": "Potvrdi identitet",
-    "step1Description": "Da biste promijenili lozinku, prvo potvrdite trenutnu lozinku.",
+    "step1Description": "Unesite trenutnu lozinku za nastavak.",
+    "step2Description": "Odaberite jaku novu lozinku za svoj račun.",
+    "stepIndicator": "Korak {{step}} od 2",
     "currentPasswordPlaceholder": "Trenutna lozinka",
     "continueButton": "Nastavi",
     "verifying": "Provjera…",
@@ -62,7 +69,14 @@
     "updateButton": "Ažuriraj lozinku",
     "updating": "Ažuriranje…",
     "showPassword": "Prikaži lozinku",
-    "hidePassword": "Sakrij lozinku"
+    "hidePassword": "Sakrij lozinku",
+    "errors": {
+      "currentRequired": "Unesite trenutnu lozinku",
+      "incorrect": "Netačna lozinka",
+      "newRequired": "Unesite novu lozinku",
+      "requirements": "Lozinka mora ispuniti sve zahtjeve",
+      "failed": "Promjena lozinke nije uspjela"
+    }
   },
   "deleteModal": {
     "eyebrow": "Destruktivna radnja",
@@ -71,5 +85,6 @@
     "confirmButton": "Da, obriši moj račun",
     "deleting": "Brisanje…",
     "cancel": "Odustani"
-  }
+  },
+  "loading": "Učitavanje..."
 }
