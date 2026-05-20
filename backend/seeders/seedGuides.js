@@ -1,9 +1,10 @@
 // One-time seed script — run with: npm run seed:guides
 // Re-running is safe; upsert won't duplicate rows.
+import { pathToFileURL } from 'node:url'
 import sequelize from '../config/database.js'
 import Guide from '../models/Guide.js'
 
-const guides = [
+export const guides = [
   {
     slug: 'canada', title: 'Canadian Grand Prix', country: 'Canada', city: 'Montreal',
     circuit: 'Circuit Gilles Villeneuve',
@@ -844,7 +845,9 @@ async function seed() {
   await sequelize.close()
 }
 
-seed().catch(err => {
-  console.error(err)
-  process.exit(1)
-})
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  seed().catch(err => {
+    console.error(err)
+    process.exit(1)
+  })
+}

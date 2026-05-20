@@ -54,6 +54,7 @@ function LoadingState() {
 
 export default function TravelGuidePage() {
   const { slug } = useParams()
+  const { i18n } = useTranslation()
   const { loadCircuit, stopCurrent } = useAudio()
 
   const [guide, setGuide]     = useState(null)
@@ -70,7 +71,7 @@ export default function TravelGuidePage() {
     setNotFound(false)
     setGuide(null)
 
-    fetchGuideBySlug(slug)
+    fetchGuideBySlug(slug, i18n.language)
       .then(data => {
         if (cancelled) return
         if (!data) { setNotFound(true) } else { setGuide(data) }
@@ -79,7 +80,7 @@ export default function TravelGuidePage() {
       .finally(() => { if (!cancelled) setLoading(false) })
 
     return () => { cancelled = true }
-  }, [slug])
+  }, [slug, i18n.language])
 
   useEffect(() => {
     if (!guide) return

@@ -179,12 +179,12 @@ export default function BlogPage() {
 
               {/* Headline */}
               <h1
-                className="font-extrabold uppercase leading-none mb-6"
-                style={{ fontSize: 'clamp(52px, 8vw, 94px)', letterSpacing: '-0.5px', lineHeight: 0.92 }}
+                className="font-extrabold uppercase mb-6"
+                style={{ fontSize: 'clamp(52px, 8vw, 94px)', letterSpacing: '-0.5px', lineHeight: 1.04 }}
               >
                 <span className="block text-white">{t('page.headlineTop')}</span>
                 <span
-                  className="block mt-1"
+                  className="block mt-2"
                   style={{ background: 'linear-gradient(135deg, #5ab3d4 0%, #2C5364 55%, #7dcae3 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
                 >
                   {t('page.headlineBottom')}

@@ -16,6 +16,27 @@ export async function runMigrations() {
       hotels           JSONB       NOT NULL DEFAULT '[]'
     );
   `)
+  await sequelize.query(`
+    CREATE TABLE IF NOT EXISTS guide_translations (
+      guide_slug       VARCHAR(64) NOT NULL REFERENCES guides(slug) ON UPDATE CASCADE ON DELETE CASCADE,
+      locale           VARCHAR(8)  NOT NULL,
+      title            TEXT,
+      country          TEXT,
+      city             TEXT,
+      circuit          TEXT,
+      weather_location TEXT,
+      circuit_info     JSONB,
+      guide_sections   JSONB,
+      hotels           JSONB,
+      created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      PRIMARY KEY (guide_slug, locale)
+    );
+  `)
+  await sequelize.query(`
+    CREATE INDEX IF NOT EXISTS guide_translations_locale_idx
+      ON guide_translations(locale);
+  `)
   await sequelize.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS "totpSecret" VARCHAR(255);`)
   await sequelize.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS "banned" BOOLEAN NOT NULL DEFAULT FALSE;`)
   await sequelize.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS "bannedBy" UUID REFERENCES users(id) ON DELETE SET NULL;`)

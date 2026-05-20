@@ -155,9 +155,19 @@ export default function TravelGuideHero({ guide }) {
 
   const flagUrl = getFlagUrl(country)
 
-  const gpIndex  = title.lastIndexOf(' Grand Prix')
-  const raceName = gpIndex !== -1 ? title.slice(0, gpIndex) : title
-  const suffix   = gpIndex !== -1 ? 'Grand Prix' : ''
+  const gpIndex = title.lastIndexOf(' Grand Prix')
+  const bsPrefix = 'Velika nagrada '
+  const titleParts = title.startsWith(bsPrefix)
+    ? [
+      { text: 'Velika nagrada', highlighted: true },
+      { text: title.slice(bsPrefix.length), highlighted: false },
+    ]
+    : gpIndex !== -1
+      ? [
+        { text: title.slice(0, gpIndex), highlighted: false },
+        { text: 'Grand Prix', highlighted: true },
+      ]
+      : [{ text: title, highlighted: false }]
 
   return (
     <div className="relative min-h-[94vh] flex flex-col justify-end overflow-hidden">
@@ -248,9 +258,9 @@ export default function TravelGuideHero({ guide }) {
               className="font-extrabold uppercase leading-none"
               style={{ fontSize: 'clamp(58px, 9.5vw, 118px)', letterSpacing: '-1px', lineHeight: 0.87 }}
             >
-              <span className="block text-white">{raceName.toUpperCase()}</span>
-              {suffix && (
+              {titleParts.map(({ text, highlighted }) => highlighted ? (
                 <span
+                  key={`${text}-highlighted`}
                   className="block"
                   style={{
                     background: 'linear-gradient(135deg, #5ab3d4 0%, #2C5364 58%, #7dcae3 100%)',
@@ -259,9 +269,11 @@ export default function TravelGuideHero({ guide }) {
                     backgroundClip: 'text',
                   }}
                 >
-                  {suffix.toUpperCase()}
+                  {text.toUpperCase()}
                 </span>
-              )}
+              ) : (
+                <span key={text} className="block text-white">{text.toUpperCase()}</span>
+              ))}
             </h1>
 
             {/* Circuit name */}
