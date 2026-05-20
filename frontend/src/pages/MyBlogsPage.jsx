@@ -1,35 +1,40 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { fetchMyBlogs, deleteBlog, getBlogImageUrl } from '../services/blogService'
+import { formatShortDate } from '../utils/format'
 import BlogEditModal from '../components/blog/BlogEditModal'
 
-const STATUS_CONFIG = {
-  pending:  { label: 'Pending Review', color: '#f59e0b', bg: 'rgba(245,158,11,0.12)', border: 'rgba(245,158,11,0.3)' },
-  approved: { label: 'Approved',       color: '#22c55e', bg: 'rgba(34,197,94,0.12)',  border: 'rgba(34,197,94,0.3)' },
-  rejected: { label: 'Rejected',       color: '#ef4444', bg: 'rgba(239,68,68,0.12)',  border: 'rgba(239,68,68,0.3)' },
-  draft:    { label: 'Draft',          color: 'rgba(255,255,255,0.4)', bg: 'rgba(255,255,255,0.06)', border: 'rgba(255,255,255,0.12)' },
+const STATUS_STYLES = {
+  pending:  { color: '#f59e0b', bg: 'rgba(245,158,11,0.12)', border: 'rgba(245,158,11,0.3)' },
+  approved: { color: '#22c55e', bg: 'rgba(34,197,94,0.12)',  border: 'rgba(34,197,94,0.3)' },
+  rejected: { color: '#ef4444', bg: 'rgba(239,68,68,0.12)',  border: 'rgba(239,68,68,0.3)' },
+  draft:    { color: 'rgba(255,255,255,0.4)', bg: 'rgba(255,255,255,0.06)', border: 'rgba(255,255,255,0.12)' },
+}
+
+const STATUS_LABEL_KEYS = {
+  pending:  'myBlogs.status.pendingReview',
+  approved: 'myBlogs.status.approved',
+  rejected: 'myBlogs.status.rejected',
+  draft:    'myBlogs.status.draft',
 }
 
 function StatusBadge({ status }) {
-  const cfg = STATUS_CONFIG[status] ?? STATUS_CONFIG.draft
+  const { t } = useTranslation('blog')
+  const cfg      = STATUS_STYLES[status]      ?? STATUS_STYLES.draft
+  const labelKey = STATUS_LABEL_KEYS[status]  ?? 'myBlogs.status.draft'
   return (
     <span
       className="inline-flex items-center rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-[1.5px]"
       style={{ color: cfg.color, background: cfg.bg, border: `1px solid ${cfg.border}` }}
     >
-      {cfg.label}
+      {t(labelKey)}
     </span>
   )
 }
 
-function formatDate(dateStr) {
-  if (!dateStr) return ''
-  return new Date(dateStr).toLocaleDateString('en-GB', {
-    day: '2-digit', month: 'short', year: 'numeric',
-  })
-}
-
 function DeleteButton({ onConfirm, disabled }) {
+  const { t } = useTranslation('blog')
   const [confirming, setConfirming] = useState(false)
 
   if (confirming) {
@@ -40,7 +45,7 @@ function DeleteButton({ onConfirm, disabled }) {
           className="font-extrabold uppercase tracking-[1px] transition-colors"
           style={{ color: '#ef4444' }}
         >
-          Delete
+          {t('myBlogs.actions.confirm')}
         </button>
         <span style={{ color: 'rgba(255,255,255,0.2)' }}>|</span>
         <button
@@ -48,7 +53,7 @@ function DeleteButton({ onConfirm, disabled }) {
           className="transition-colors"
           style={{ color: 'rgba(255,255,255,0.35)' }}
         >
-          Cancel
+          {t('myBlogs.actions.cancel')}
         </button>
       </span>
     )
@@ -69,13 +74,14 @@ function DeleteButton({ onConfirm, disabled }) {
         <path d="M10 11v6M14 11v6" />
         <path d="M9 6V4h6v2" />
       </svg>
-      Delete
+      {t('myBlogs.actions.delete')}
     </button>
   )
 }
 
 export default function MyBlogsPage() {
   const navigate = useNavigate()
+  const { t, i18n } = useTranslation('blog')
   const [data,        setData]        = useState(null)
   const [loading,     setLoading]     = useState(true)
   const [error,       setError]       = useState(null)
@@ -145,13 +151,13 @@ export default function MyBlogsPage() {
           <div className="mb-10">
             <p className="flex items-center gap-2 text-[10px] font-extrabold tracking-[4px] uppercase mb-3" style={{ color: 'rgba(100,168,200,0.6)' }}>
               <span aria-hidden="true" style={{ display: 'inline-block', width: 20, height: 1.5, borderRadius: 2, background: 'rgba(44,83,100,0.7)' }} />
-              Your Stories
+              {t('myBlogs.eyebrow')}
             </p>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-[2px]">
-              My Blog Posts
+              {t('myBlogs.title')}
             </h1>
             <p className="text-[13px] mt-2" style={{ color: 'rgba(255,255,255,0.35)' }}>
-              Manage your submitted posts and track their review status.
+              {t('myBlogs.subtitle')}
             </p>
           </div>
 
@@ -179,14 +185,18 @@ export default function MyBlogsPage() {
                 <path d="M12 20h9" />
                 <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
               </svg>
-              <p className="text-[11px] font-extrabold uppercase tracking-[3px] mb-2" style={{ color: 'rgba(100,168,200,0.5)' }}>No Stories Yet</p>
-              <p className="text-[13px]" style={{ color: 'rgba(255,255,255,0.3)' }}>You haven't submitted any blog posts yet.</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[3px] mb-2" style={{ color: 'rgba(100,168,200,0.5)' }}>
+                {t('myBlogs.empty.title')}
+              </p>
+              <p className="text-[13px]" style={{ color: 'rgba(255,255,255,0.3)' }}>
+                {t('myBlogs.empty.description')}
+              </p>
               <button
                 onClick={() => navigate('/blog')}
                 className="mt-6 py-2.5 px-6 rounded-[50px] text-white text-[11px] font-extrabold uppercase tracking-[2px] transition-all duration-300"
                 style={{ background: 'linear-gradient(135deg, #3d7a96, #2C5364, #1a3340)' }}
               >
-                Start Writing
+                {t('myBlogs.empty.cta')}
               </button>
             </div>
           )}
@@ -252,7 +262,7 @@ export default function MyBlogsPage() {
                       >
                         {blog.created_at && (
                           <p className="text-[10px] uppercase tracking-[1.5px]" style={{ color: 'rgba(255,255,255,0.25)' }}>
-                            {formatDate(blog.created_at)}
+                            {formatShortDate(blog.created_at, i18n.language)}
                           </p>
                         )}
 
@@ -268,7 +278,7 @@ export default function MyBlogsPage() {
                               <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                               <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                             </svg>
-                            Edit
+                            {t('myBlogs.actions.edit')}
                           </button>
 
                           <DeleteButton

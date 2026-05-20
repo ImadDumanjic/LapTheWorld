@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
+import { useTranslation } from 'react-i18next'
 import InputField from '../ui/InputField'
 import PhoneInputField from '../ui/PhoneInputField'
 import Button from '../ui/Button'
 import { useAuth } from '../../hooks/useAuth'
+import { translateError } from '../../utils/translateError'
 import GoogleSignIn from './GoogleSignIn'
 
 const UserIcon = () => (
@@ -44,6 +46,7 @@ export default function RegisterForm({ onSwitch, isRegister }) {
   })
   const { register, googleLogin, loading } = useAuth()
   const navigate = useNavigate()
+  const { t } = useTranslation('auth')
 
   const set = (field) => (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }))
   const setPhone = (value) => setForm((prev) => ({ ...prev, phone: value }))
@@ -53,10 +56,10 @@ export default function RegisterForm({ onSwitch, isRegister }) {
     try {
       await register(form)
       setForm({ username: '', email: '', password: '', firstName: '', lastName: '', phone: '' })
-      toast.success('Account created! Please sign in.')
+      toast.success(t('register.success'))
       onSwitch()
     } catch (err) {
-      toast.error(err.message || 'Registration failed')
+      toast.error(translateError(t, err.message) || t('register.failed'))
     }
   }
 
@@ -69,12 +72,12 @@ export default function RegisterForm({ onSwitch, isRegister }) {
           : 'opacity-0 pointer-events-none [transition:opacity_0.25s_ease-in-out] max-sm:hidden'
       }`}
     >
-      <h2 className="text-white text-2xl font-bold tracking-[3px] uppercase mb-[30px] mt-6">Register</h2>
+      <h2 className="text-white text-2xl font-bold tracking-[3px] uppercase mb-[30px] mt-6">{t('register.title')}</h2>
 
-      <InputField type="email"    placeholder="Email"    autoComplete="email"        icon={<MailIcon />} value={form.email}    onChange={set('email')} />
+      <InputField type="email"    placeholder={t('register.emailPlaceholder')}    autoComplete="email"        icon={<MailIcon />} value={form.email}    onChange={set('email')} />
       <InputField
         type={showPw ? 'text' : 'password'}
-        placeholder="Password"
+        placeholder={t('register.passwordPlaceholder')}
         autoComplete="new-password"
         icon={<LockIcon />}
         value={form.password}
@@ -85,7 +88,7 @@ export default function RegisterForm({ onSwitch, isRegister }) {
             className="bg-transparent border-0 text-white/35 cursor-pointer p-0 pr-[2px] flex items-center transition-colors duration-200 hover:text-white/70"
             onClick={() => setShowPw(v => !v)}
             tabIndex={-1}
-            aria-label={showPw ? 'Hide password' : 'Show password'}
+            aria-label={showPw ? t('register.hidePassword') : t('register.showPassword')}
           >
             <EyeIcon show={showPw} />
           </button>
@@ -93,33 +96,33 @@ export default function RegisterForm({ onSwitch, isRegister }) {
       />
 
       <div className="flex gap-[14px] w-full">
-        <InputField type="text" placeholder="First Name" autoComplete="given-name"  icon={<UserIcon />}  value={form.firstName} onChange={set('firstName')} />
-        <InputField type="text" placeholder="Last Name"  autoComplete="family-name" icon={<UserIcon />}  value={form.lastName}  onChange={set('lastName')} />
+        <InputField type="text" placeholder={t('register.firstNamePlaceholder')} autoComplete="given-name"  icon={<UserIcon />}  value={form.firstName} onChange={set('firstName')} />
+        <InputField type="text" placeholder={t('register.lastNamePlaceholder')}  autoComplete="family-name" icon={<UserIcon />}  value={form.lastName}  onChange={set('lastName')} />
       </div>
       <div className="flex gap-[14px] w-full">
-        <InputField type="text" placeholder="Username" autoComplete="username" icon={<UserIcon />} value={form.username} onChange={set('username')} />
+        <InputField type="text" placeholder={t('register.usernamePlaceholder')} autoComplete="username" icon={<UserIcon />} value={form.username} onChange={set('username')} />
         <PhoneInputField value={form.phone} onChange={setPhone} />
       </div>
 
       <Button type="submit" disabled={loading}>
-        {loading ? 'Creating account…' : 'Register'}
+        {loading ? t('register.submitting') : t('register.submit')}
       </Button>
 
       <div className="w-full mt-[18px]">
         <GoogleSignIn
           googleLogin={googleLogin}
-          onSuccess={() => { toast.success('Account created! Welcome aboard.'); navigate('/landing') }}
-          onError={(msg) => toast.error(msg || 'Google sign-in failed')}
+          onSuccess={() => { toast.success(t('register.googleSuccess')); navigate('/landing') }}
+          onError={(msg) => toast.error(translateError(t, msg) || t('register.failed'))}
         />
       </div>
 
       <p className="text-[11px] text-white/25 text-center leading-relaxed mt-4 px-1">
-        By creating a profile you agree to our{' '}
+        {t('register.agreeText')}{' '}
         <Link to="/privacy" className="text-[#5b8fa8] hover:text-[#7ab3c8] transition-colors duration-200 underline underline-offset-2">
-          Privacy Policy
-        </Link>{' '}and{' '}
+          {t('footer.privacyPolicy', { ns: 'common' })}
+        </Link>{' '}{t('register.agreeAnd')}{' '}
         <Link to="/terms" className="text-[#5b8fa8] hover:text-[#7ab3c8] transition-colors duration-200 underline underline-offset-2">
-          Terms of Service
+          {t('footer.termsOfService', { ns: 'common' })}
         </Link>.
       </p>
 

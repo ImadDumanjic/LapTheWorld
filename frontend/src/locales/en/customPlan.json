@@ -1,0 +1,19 @@
+{
+  "page": {
+    "eyebrow": "AI Race Weekend Planner",
+    "titleTop": "Your Race Weekend.",
+    "titleBottom": "Your Way.",
+    "subtitle": "Tell us your arrival date, budget, and interests — we'll build a personalized race weekend plan just for you.",
+    "back": "Back",
+    "send": "Send",
+    "circuitLabel": "{{circuit}} GP",
+    "planningLabel": "Planning your {{gpLabel}} weekend"
+  },
+  "chat": {
+    "placeholder": "Describe your trip — arrival date, budget, interests...",
+    "helperText": "Press Enter to send · Shift+Enter for new line",
+    "greeting": "Hey! I'm your personal race weekend planner 🏎️ Tell me when you're arriving, how long you're staying, and what you're most excited about — and I'll build your perfect {{gpLabel}} plan!",
+    "rateLimitError": "You've sent too many messages. Please wait a moment before trying again.",
+    "connectionError": "Something went wrong. Please check your connection and try again."
+  }
+}

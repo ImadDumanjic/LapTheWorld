@@ -1,6 +1,6 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
-// ── Icons ─────────────────────────────────────────────────────────────────────
 function CalendarIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -38,7 +38,6 @@ function ChevronDownIcon() {
   )
 }
 
-// ── CardShell ─────────────────────────────────────────────────────────────────
 function CardShell({ children, onClick }) {
   return (
     <div
@@ -51,7 +50,6 @@ function CardShell({ children, onClick }) {
         boxShadow: 'inset 0 1px 0 rgba(100,168,200,0.09)',
       }}
     >
-      {/* Top-right orb glow */}
       <div
         className="absolute pointer-events-none"
         style={{
@@ -62,7 +60,6 @@ function CardShell({ children, onClick }) {
           filter: 'blur(56px)',
         }}
       />
-      {/* Dot grid */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -70,7 +67,6 @@ function CardShell({ children, onClick }) {
           backgroundSize: '20px 20px',
         }}
       />
-      {/* Full-bleed circuit lines */}
       <svg
         aria-hidden="true"
         className="absolute inset-0 w-full h-full pointer-events-none"
@@ -99,7 +95,6 @@ function CardShell({ children, onClick }) {
           strokeLinecap="round"
         />
       </svg>
-      {/* Hover glow ring */}
       <div
         className="absolute inset-0 rounded-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200"
         style={{ boxShadow: 'inset 0 0 0 1px rgba(44,83,100,0.28)' }}
@@ -109,7 +104,6 @@ function CardShell({ children, onClick }) {
   )
 }
 
-// ── Single tip row ─────────────────────────────────────────────────────────────
 function TipRow({ number, text }) {
   return (
     <li
@@ -135,7 +129,6 @@ function TipRow({ number, text }) {
   )
 }
 
-// ── Animated tips panel ───────────────────────────────────────────────────────
 function TipsPanel({ tips, isOpen }) {
   return (
     <div
@@ -164,8 +157,8 @@ function TipsPanel({ tips, isOpen }) {
   )
 }
 
-// ── Reusable guide card ───────────────────────────────────────────────────────
 function GuideCard({ section, chapterLabel, icon, isOpen, onToggle }) {
+  const { t } = useTranslation('raceWeekend')
   if (!section) return null
 
   const tips    = section.tips ?? []
@@ -176,7 +169,6 @@ function GuideCard({ section, chapterLabel, icon, isOpen, onToggle }) {
   return (
     <CardShell onClick={onToggle}>
 
-      {/* Decorative circuit trace — bottom-right */}
       <svg
         aria-hidden="true"
         viewBox="0 0 220 200"
@@ -200,16 +192,12 @@ function GuideCard({ section, chapterLabel, icon, isOpen, onToggle }) {
         <circle cx="145" cy="115" r="2.5" fill="rgba(100,168,200,0.6)" />
       </svg>
 
-      {/* ── Card body ── */}
       <div className="relative z-10 p-5 sm:p-8 lg:p-12">
 
-        {/* Header: stacked on mobile, side-by-side on sm+ */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between sm:gap-6">
 
-          {/* Text: badge + title + description — full width on mobile */}
           <div className="flex-1 min-w-0">
 
-            {/* Chapter badge */}
             <div className="flex items-center gap-3 mb-4 sm:mb-6">
               <div
                 className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -225,7 +213,6 @@ function GuideCard({ section, chapterLabel, icon, isOpen, onToggle }) {
               </span>
             </div>
 
-            {/* Title */}
             <h3
               className="font-extrabold uppercase text-white"
               style={{ fontSize: 'clamp(24px, 6vw, 52px)', letterSpacing: '-0.5px', lineHeight: 0.92 }}
@@ -234,7 +221,6 @@ function GuideCard({ section, chapterLabel, icon, isOpen, onToggle }) {
               {lineTwo && <span className="block mt-[6px]">{lineTwo.toUpperCase()}</span>}
             </h3>
 
-            {/* Description */}
             {section.description && (
               <p
                 className="mt-3 sm:mt-5 text-[13px] sm:text-[14px] sm:max-w-2xl"
@@ -245,7 +231,6 @@ function GuideCard({ section, chapterLabel, icon, isOpen, onToggle }) {
             )}
           </div>
 
-          {/* Pill button — below text on mobile, top-right on sm+ */}
           {tips.length > 0 && (
             <button
               onClick={e => { e.stopPropagation(); onToggle() }}
@@ -259,7 +244,7 @@ function GuideCard({ section, chapterLabel, icon, isOpen, onToggle }) {
               onMouseEnter={e => { e.currentTarget.style.background = 'rgba(44,83,100,0.2)'; e.currentTarget.style.borderColor = 'rgba(44,83,100,0.65)' }}
               onMouseLeave={e => { e.currentTarget.style.background = 'rgba(44,83,100,0.08)'; e.currentTarget.style.borderColor = 'rgba(44,83,100,0.4)' }}
             >
-              {isOpen ? 'Hide' : `${tips.length} Tips`}
+              {isOpen ? t('guide.hide') : t('guide.tips', { count: tips.length })}
               <span
                 className="inline-flex transition-transform duration-300 ease-in-out"
                 style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
@@ -270,7 +255,6 @@ function GuideCard({ section, chapterLabel, icon, isOpen, onToggle }) {
           )}
         </div>
 
-        {/* Collapsible tips */}
         {tips.length > 0 && (
           <div style={{ borderTop: isOpen ? '1px solid rgba(255,255,255,0.055)' : 'none' }}>
             <TipsPanel tips={tips} isOpen={isOpen} />
@@ -282,11 +266,10 @@ function GuideCard({ section, chapterLabel, icon, isOpen, onToggle }) {
   )
 }
 
-// ── Section title ─────────────────────────────────────────────────────────────
 function SectionTitle({ title }) {
   return (
     <div className="mb-8">
-<h2
+      <h2
         className="text-[28px] sm:text-[32px] font-extrabold uppercase text-white tracking-[2px]"
         style={{ lineHeight: 1 }}
       >
@@ -296,35 +279,35 @@ function SectionTitle({ title }) {
   )
 }
 
-// ── RaceWeekendGuideSection ───────────────────────────────────────────────────
 export default function RaceWeekendGuideSection({ guide }) {
   const { beforeRace, duringRace, travelAdvice } = guide.guideSections ?? {}
+  const { t } = useTranslation('raceWeekend')
 
   const [openCards, setOpenCards] = useState({ before: false, during: false, travel: false })
   const toggle = key => setOpenCards(prev => ({ ...prev, [key]: !prev[key] }))
 
   return (
     <section>
-      <SectionTitle title="Your Race Weekend Guide" />
+      <SectionTitle title={t('guide.title')} />
 
       <div className="flex flex-col gap-4">
         <GuideCard
           section={beforeRace}
-          chapterLabel="Chapter 01"
+          chapterLabel={t('guide.chapter', { n: '01' })}
           icon={<CalendarIcon />}
           isOpen={openCards.before}
           onToggle={() => toggle('before')}
         />
         <GuideCard
           section={duringRace}
-          chapterLabel="Chapter 02"
+          chapterLabel={t('guide.chapter', { n: '02' })}
           icon={<FlagIcon />}
           isOpen={openCards.during}
           onToggle={() => toggle('during')}
         />
         <GuideCard
           section={travelAdvice}
-          chapterLabel="Chapter 03"
+          chapterLabel={t('guide.chapter', { n: '03' })}
           icon={<CompassIcon />}
           isOpen={openCards.travel}
           onToggle={() => toggle('travel')}

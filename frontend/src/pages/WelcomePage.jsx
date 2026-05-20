@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, useAnimation } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 import f1CarImg from '../assets/F1Car.webp'
 import globeImg from '../assets/Globe.webp'
 import redLightUrl from '../assets/sounds/RedLight.mp3'
@@ -65,6 +66,7 @@ const ORBIT = Array.from({ length: N + 1 }, (_, i) => {
 
 export default function WelcomePage() {
   const navigate  = useNavigate()
+  const { t } = useTranslation('common')
   const [phase, setPhase]       = useState('idle')   // idle | lighting | orbit | go
   const [lightsOn, setLightsOn] = useState(0)
   const carControls = useAnimation()
@@ -320,7 +322,7 @@ export default function WelcomePage() {
               textTransform: 'uppercase',
               fontFamily: '"Michroma", sans-serif',
             }}>
-              Lights Out &nbsp;·&nbsp; Season 2026
+              {t('welcome.label')}
             </span>
           </div>
 
@@ -337,7 +339,7 @@ export default function WelcomePage() {
               fontFamily: '"Orbitron", sans-serif',
               whiteSpace: 'nowrap',
             }}>
-              Welcome To
+              {t('welcome.welcomeTo')}
             </h1>
             <h1 style={{
               fontSize: 'clamp(1.5rem, 9.5vw, 7rem)',
@@ -365,7 +367,7 @@ export default function WelcomePage() {
             letterSpacing: '0.02em',
             fontFamily: '"Rajdhani", sans-serif',
           }}>
-            Your ultimate guide to experiencing Formula 1 around the world.
+            {t('welcome.subtitle')}
           </p>
 
           {/* CTA button */}

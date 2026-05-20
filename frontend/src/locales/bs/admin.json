@@ -1,0 +1,104 @@
+{
+  "login": {
+    "brand": "Admin portal",
+    "credentials": {
+      "title": "Admin prijava",
+      "emailPlaceholder": "Email",
+      "passwordPlaceholder": "Lozinka",
+      "continue": "Nastavi →",
+      "verifying": "Provjera…"
+    },
+    "totp": {
+      "title": "Potvrdi identitet",
+      "description": "Unesite 6-cifreni kod iz vaše aplikacije za autentifikaciju.",
+      "submit": "Verifikuj kod",
+      "verifying": "Provjera…"
+    },
+    "setup": {
+      "title": "Postavite autentifikator",
+      "scanInstructions": "Skenirajte ovaj QR kod pomoću vaše aplikacije za autentifikaciju (Google Authenticator, Authy, itd.).",
+      "cantScan": "Ne možete skenirati? Unesite ključ ručno ↓",
+      "confirmInstructions": "Potvrdite kodom iz aplikacije",
+      "submit": "Aktiviraj i prijavi se",
+      "activating": "Aktivacija…"
+    },
+    "backToLogin": "← Nazad na prijavu",
+    "showPassword": "Prikaži lozinku",
+    "hidePassword": "Sakrij lozinku",
+    "errors": {
+      "invalidCredentials": "Neispravni podaci za prijavu",
+      "invalidCode": "Neispravan kod"
+    },
+    "toasts": {
+      "accessGranted": "Pristup odobren",
+      "authenticatorConfigured": "Autentifikator konfigurisan. Pristup odobren."
+    }
+  },
+  "page": {
+    "title": "Admin",
+    "subtitle": "Upravljajte korisnicima i blog postovima",
+    "pendingBadge": "{{count}} na čekanju",
+    "forbiddenDescription": "Nemate dozvolu za pregled ove stranice.",
+    "retry": "Pokušaj ponovo",
+    "unknown": "Nepoznato",
+    "tabs": {
+      "users": "Korisnici",
+      "blogs": "Blog postovi"
+    },
+    "users": {
+      "columns": {
+        "number": "#",
+        "username": "Korisničko ime",
+        "email": "Email",
+        "name": "Ime",
+        "phone": "Telefon",
+        "role": "Uloga",
+        "status": "Status",
+        "joined": "Datum registracije"
+      },
+      "empty": "Nema korisnika",
+      "banned": "Blokiran",
+      "active": "Aktivan",
+      "bannedBy": "od {{username}}"
+    },
+    "blogs": {
+      "columns": {
+        "number": "#",
+        "title": "Naslov",
+        "author": "Autor",
+        "status": "Status",
+        "created": "Datum",
+        "actions": "Akcije"
+      },
+      "empty": "Nema blog postova"
+    },
+    "status": {
+      "draft": "Nacrt",
+      "pending": "Na čekanju",
+      "approved": "Odobreno",
+      "rejected": "Odbijeno",
+      "deleted": "Obrisano"
+    },
+    "actions": {
+      "delete": "Obriši",
+      "ban": "Blokiraj",
+      "unban": "Odblokiraj",
+      "approve": "Odobri",
+      "reject": "Odbij",
+      "close": "Zatvori",
+      "logout": "Odjava",
+      "viewDetails": "Prikaži detalje",
+      "confirm": "Potvrdi",
+      "cancel": "Odustani"
+    },
+    "toasts": {
+      "userDeleted": "Korisnik obrisan",
+      "userBanned": "Korisnik blokiran",
+      "userUnbanned": "Korisnik odblokiran",
+      "blogMarked": "Blog označen kao {{status}}"
+    },
+    "loading": "Učitavanje…",
+    "forbidden": "Pristup odbijen",
+    "errorLoading": "Greška pri učitavanju podataka"
+  }
+}

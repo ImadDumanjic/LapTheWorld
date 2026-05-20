@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { resetPassword } from '../services/authService'
 import InputField from '../components/ui/InputField'
 import Button from '../components/ui/Button'
@@ -25,23 +26,24 @@ const ClockIcon = () => (
   </svg>
 )
 
-const REQUIREMENTS = [
-  { label: 'At least 8 characters',        test: (p) => p.length >= 8 },
-  { label: 'One uppercase letter',          test: (p) => /[A-Z]/.test(p) },
-  { label: 'One lowercase letter',          test: (p) => /[a-z]/.test(p) },
-  { label: 'One number',                    test: (p) => /\d/.test(p) },
-  { label: 'One special character',         test: (p) => /[^A-Za-z0-9]/.test(p) },
-]
-
 export default function ResetPasswordPage() {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const token = searchParams.get('token')
+  const { t } = useTranslation('auth')
 
   const [password, setPassword]         = useState('')
   const [confirm, setConfirm]           = useState('')
   const [status, setStatus]             = useState('idle') // idle | loading | success | expired | error
   const [errorMessage, setErrorMessage] = useState('')
+
+  const REQUIREMENTS = [
+    { key: 'minLength',  test: (p) => p.length >= 8 },
+    { key: 'uppercase',  test: (p) => /[A-Z]/.test(p) },
+    { key: 'lowercase',  test: (p) => /[a-z]/.test(p) },
+    { key: 'number',     test: (p) => /\d/.test(p) },
+    { key: 'special',    test: (p) => /[^A-Za-z0-9]/.test(p) },
+  ]
 
   useEffect(() => {
     if (!token) setStatus('error')
@@ -64,7 +66,7 @@ export default function ResetPasswordPage() {
         setStatus('expired')
       } else {
         setStatus('error')
-        setErrorMessage(err.message || 'Something went wrong. Please try again.')
+        setErrorMessage(err.message || t('resetPassword.genericError'))
       }
     }
   }
@@ -93,12 +95,12 @@ export default function ResetPasswordPage() {
           <div className="flex flex-col items-center text-center">
             <span className="text-[#5b8fa8] mb-4"><CheckIcon /></span>
             <h2 className="text-white text-xl font-bold tracking-[3px] uppercase mb-3">
-              Password Updated
+              {t('resetPassword.success.title')}
             </h2>
             <p className="text-white/50 text-[13px] leading-relaxed mb-8">
-              Your password has been reset successfully. You can now log in with your new password.
+              {t('resetPassword.success.description')}
             </p>
-            <Button onClick={() => navigate('/auth')}>Go to Login</Button>
+            <Button onClick={() => navigate('/auth')}>{t('resetPassword.success.cta')}</Button>
           </div>
         )}
 
@@ -107,14 +109,12 @@ export default function ResetPasswordPage() {
           <div className="flex flex-col items-center text-center">
             <span className="text-amber-400/70 mb-4"><ClockIcon /></span>
             <h2 className="text-white text-xl font-bold tracking-[3px] uppercase mb-3">
-              Link Expired
+              {t('resetPassword.expired.title')}
             </h2>
             <p className="text-white/50 text-[13px] leading-relaxed mb-8">
-              This reset link has expired. Reset links are only valid for&nbsp;
-              <span className="text-white/70">15 minutes</span>.
-              Please request a new one.
+              {t('resetPassword.expired.description')}
             </p>
-            <Button onClick={() => navigate('/auth')}>Request New Link</Button>
+            <Button onClick={() => navigate('/auth')}>{t('resetPassword.expired.cta')}</Button>
           </div>
         )}
 
@@ -122,13 +122,12 @@ export default function ResetPasswordPage() {
         {status === 'error' && !errorMessage && (
           <div className="flex flex-col items-center text-center">
             <h2 className="text-white text-xl font-bold tracking-[3px] uppercase mb-3">
-              Invalid Link
+              {t('resetPassword.invalid.title')}
             </h2>
             <p className="text-white/50 text-[13px] leading-relaxed mb-8">
-              This reset link is invalid or has already been used.
-              Please request a new one from the login page.
+              {t('resetPassword.invalid.description')}
             </p>
-            <Button onClick={() => navigate('/auth')}>Back to Login</Button>
+            <Button onClick={() => navigate('/auth')}>{t('resetPassword.invalid.cta')}</Button>
           </div>
         )}
 
@@ -136,15 +135,15 @@ export default function ResetPasswordPage() {
         {(status === 'idle' || status === 'loading' || (status === 'error' && errorMessage)) && token && (
           <form onSubmit={handleSubmit}>
             <h2 className="text-white text-2xl font-bold tracking-[3px] uppercase mb-2">
-              New Password
+              {t('resetPassword.title')}
             </h2>
             <p className="text-white/40 text-[13px] leading-relaxed mb-7">
-              Choose a strong password for your account.
+              {t('resetPassword.description')}
             </p>
 
             <InputField
               type="password"
-              placeholder="New password"
+              placeholder={t('resetPassword.newPasswordPlaceholder')}
               autoComplete="new-password"
               icon={<LockIcon />}
               value={password}
@@ -153,7 +152,7 @@ export default function ResetPasswordPage() {
 
             <InputField
               type="password"
-              placeholder="Confirm new password"
+              placeholder={t('resetPassword.confirmPasswordPlaceholder')}
               autoComplete="new-password"
               icon={<LockIcon />}
               value={confirm}
@@ -165,7 +164,7 @@ export default function ResetPasswordPage() {
               <ul className="mb-5 space-y-1">
                 {REQUIREMENTS.map((r) => (
                   <li
-                    key={r.label}
+                    key={r.key}
                     className={`flex items-center gap-2 text-[12px] transition-colors duration-200 ${
                       r.test(password) ? 'text-emerald-400/80' : 'text-white/30'
                     }`}
@@ -182,7 +181,7 @@ export default function ResetPasswordPage() {
                         </svg>
                       )}
                     </span>
-                    {r.label}
+                    {t(`resetPassword.requirements.${r.key}`)}
                   </li>
                 ))}
               </ul>
@@ -191,7 +190,7 @@ export default function ResetPasswordPage() {
             {/* Confirm mismatch */}
             {confirm.length > 0 && !passwordsMatch && (
               <p className="text-red-400/70 text-[12px] mt-[-16px] mb-4 pl-1">
-                Passwords do not match
+                {t('resetPassword.passwordMismatch')}
               </p>
             )}
 
@@ -204,7 +203,7 @@ export default function ResetPasswordPage() {
               type="submit"
               disabled={status === 'loading' || !passwordMeetsAll || !passwordsMatch}
             >
-              {status === 'loading' ? 'Resetting…' : 'Reset Password'}
+              {status === 'loading' ? t('resetPassword.submitting') : t('resetPassword.submit')}
             </Button>
 
             <div className="mt-5 text-center">
@@ -213,7 +212,7 @@ export default function ResetPasswordPage() {
                 onClick={() => navigate('/auth')}
                 className="bg-transparent border-0 text-white/25 text-[12px] font-[inherit] cursor-pointer p-0 hover:text-white/50 transition-colors duration-200"
               >
-                Back to Login
+                {t('resetPassword.backToLogin')}
               </button>
             </div>
           </form>

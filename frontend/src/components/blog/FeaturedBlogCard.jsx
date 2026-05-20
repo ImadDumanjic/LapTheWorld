@@ -1,19 +1,17 @@
+import { useTranslation } from 'react-i18next'
 import { getBlogImageUrl } from '../../services/blogService'
+import { formatDate } from '../../utils/format'
 
-function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString('en-GB', {
-    day: 'numeric', month: 'long', year: 'numeric',
-  })
-}
-
-function authorName(author) {
-  if (!author) return 'Anonymous'
+function authorName(author, anonymous) {
+  if (!author) return anonymous
   const full = [author.firstName, author.lastName].filter(Boolean).join(' ')
   return full || author.username
 }
 
 export default function FeaturedBlogCard({ blog, onClick }) {
   const imageUrl = getBlogImageUrl(blog.image_url)
+  const { t, i18n } = useTranslation('blog')
+  const anon = t('anonymous', { ns: 'common' })
 
   return (
     <article
@@ -62,7 +60,7 @@ export default function FeaturedBlogCard({ blog, onClick }) {
             className="inline-flex items-center gap-2 text-[9px] font-extrabold uppercase tracking-[3px] px-3 py-1.5 rounded-full"
             style={{ color: 'rgba(100,168,200,0.9)', background: 'rgba(44,83,100,0.25)', border: '1px solid rgba(44,83,100,0.35)' }}
           >
-            Featured Story
+            {t('featured.badge')}
           </span>
         </div>
 
@@ -81,19 +79,18 @@ export default function FeaturedBlogCard({ blog, onClick }) {
             {blog.content.length > 180 ? blog.content.slice(0, 180) + '…' : blog.content}
           </p>
           <div className="flex items-center gap-4">
-            {/* Author avatar placeholder */}
             <div
               className="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-extrabold uppercase flex-shrink-0"
               style={{ background: 'linear-gradient(135deg, #3d7a96, #2C5364)', color: '#fff' }}
             >
-              {authorName(blog.author).charAt(0)}
+              {authorName(blog.author, anon).charAt(0)}
             </div>
             <div>
               <p className="text-[11px] font-extrabold text-white/70">
-                {authorName(blog.author)}
+                {authorName(blog.author, anon)}
               </p>
               <p className="text-[10px] uppercase tracking-[2px]" style={{ color: 'rgba(255,255,255,0.3)' }}>
-                {formatDate(blog.created_at)}
+                {formatDate(blog.created_at, i18n.language)}
               </p>
             </div>
           </div>

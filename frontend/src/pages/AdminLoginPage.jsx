@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Toaster, toast } from 'react-hot-toast'
 import InputField from '../components/ui/InputField'
 import Button from '../components/ui/Button'
@@ -31,6 +32,7 @@ const ShieldIcon = () => (
 
 export default function AdminLoginPage() {
   const navigate = useNavigate()
+  const { t } = useTranslation('admin')
   // step: 'credentials' | 'totp' | 'setup'
   const [step, setStep]           = useState('credentials')
   const [email, setEmail]         = useState('')
@@ -75,7 +77,7 @@ export default function AdminLoginPage() {
         setStep('totp')
       }
     } catch (err) {
-      setError(err.message || 'Invalid credentials')
+      setError(err.message || t('login.errors.invalidCredentials'))
     } finally {
       setLoading(false)
     }
@@ -90,10 +92,10 @@ export default function AdminLoginPage() {
       const res = await adminVerifyTotp({ tempToken, totpCode: code })
       localStorage.setItem('token', res.token)
       localStorage.setItem('role', 'Admin')
-      toast.success('Access granted')
+      toast.success(t('login.toasts.accessGranted'))
       navigate('/admin')
     } catch (err) {
-      setError(err.message || 'Invalid code')
+      setError(err.message || t('login.errors.invalidCode'))
       setCode('')
     } finally {
       setLoading(false)
@@ -109,10 +111,10 @@ export default function AdminLoginPage() {
       const res = await adminConfirmTotpSetup({ tempToken, totpCode: code })
       localStorage.setItem('token', res.token)
       localStorage.setItem('role', 'Admin')
-      toast.success('Authenticator configured. Access granted.')
+      toast.success(t('login.toasts.authenticatorConfigured'))
       navigate('/admin')
     } catch (err) {
-      setError(err.message || 'Invalid code')
+      setError(err.message || t('login.errors.invalidCode'))
       setCode('')
     } finally {
       setLoading(false)
@@ -138,7 +140,7 @@ export default function AdminLoginPage() {
     <button type="button" onClick={reset}
       className="bg-transparent border-0 text-[#5b8fa8] opacity-60 text-[12px] font-[inherit] cursor-pointer p-0 mt-4 transition-opacity duration-200 hover:opacity-100"
     >
-      ← Back to login
+      {t('login.backToLogin')}
     </button>
   )
 
@@ -157,18 +159,18 @@ export default function AdminLoginPage() {
         <div className="mb-8 flex flex-col items-center gap-2">
           <img src="/LapTheWorld.webp" alt="LapTheWorld" loading="eager" decoding="async" style={{ height: 44 }} />
           <span className="text-[10px] font-bold tracking-[4px] uppercase" style={{ color: '#2C5364' }}>
-            Admin Portal
+            {t('login.brand')}
           </span>
         </div>
 
         {/* ── Step: credentials ───────────────────────────────────────────── */}
         {step === 'credentials' && (
           <form onSubmit={handleCredentials} className="w-full flex flex-col items-center">
-            <h2 className="text-white text-xl font-bold tracking-[3px] uppercase mb-7">Admin Login</h2>
+            <h2 className="text-white text-xl font-bold tracking-[3px] uppercase mb-7">{t('login.credentials.title')}</h2>
 
             <InputField
               type="email"
-              placeholder="Email"
+              placeholder={t('login.credentials.emailPlaceholder')}
               autoComplete="email"
               icon={<EmailIcon />}
               value={email}
@@ -177,7 +179,7 @@ export default function AdminLoginPage() {
 
             <InputField
               type={showPw ? 'text' : 'password'}
-              placeholder="Password"
+              placeholder={t('login.credentials.passwordPlaceholder')}
               autoComplete="current-password"
               icon={<LockIcon />}
               value={password}
@@ -187,7 +189,7 @@ export default function AdminLoginPage() {
                 <button
                   type="button"
                   tabIndex={-1}
-                  aria-label={showPw ? 'Hide password' : 'Show password'}
+                  aria-label={showPw ? t('login.hidePassword') : t('login.showPassword')}
                   className="bg-transparent border-0 text-white/35 cursor-pointer p-0 pr-[2px] flex items-center transition-colors duration-200 hover:text-white/70"
                   onClick={() => setShowPw(v => !v)}
                 >
@@ -199,7 +201,7 @@ export default function AdminLoginPage() {
             {error && <p className="text-red-400 text-[12px] mb-3 self-start">{error}</p>}
 
             <Button type="submit" disabled={loading || !email || !password}>
-              {loading ? 'Verifying…' : 'Continue →'}
+              {loading ? t('login.credentials.verifying') : t('login.credentials.continue')}
             </Button>
           </form>
         )}
@@ -214,9 +216,9 @@ export default function AdminLoginPage() {
               <ShieldIcon />
             </div>
 
-            <h2 className="text-white text-xl font-bold tracking-[3px] uppercase mb-2">Verify Identity</h2>
+            <h2 className="text-white text-xl font-bold tracking-[3px] uppercase mb-2">{t('login.totp.title')}</h2>
             <p className="text-white/40 text-[13px] mb-7 text-center leading-relaxed">
-              Enter the 6-digit code from your authenticator app
+              {t('login.totp.description')}
             </p>
 
             {codeInput(handleVerifyTotp)}
@@ -224,7 +226,7 @@ export default function AdminLoginPage() {
             {error && <p className="text-red-400 text-[12px] mb-3 self-start">{error}</p>}
 
             <Button type="submit" disabled={loading || code.length < 6}>
-              {loading ? 'Verifying…' : 'Verify Code'}
+              {loading ? t('login.totp.verifying') : t('login.totp.submit')}
             </Button>
             {backLink}
           </form>
@@ -233,9 +235,9 @@ export default function AdminLoginPage() {
         {/* ── Step: first-time TOTP setup ──────────────────────────────────── */}
         {step === 'setup' && (
           <form onSubmit={handleConfirmSetup} className="w-full flex flex-col items-center">
-            <h2 className="text-white text-xl font-bold tracking-[3px] uppercase mb-2">Set Up Authenticator</h2>
+            <h2 className="text-white text-xl font-bold tracking-[3px] uppercase mb-2">{t('login.setup.title')}</h2>
             <p className="text-white/40 text-[13px] mb-6 text-center leading-relaxed">
-              Scan the QR code with Google Authenticator, Authy, or any TOTP app, then enter the code to confirm.
+              {t('login.setup.scanInstructions')}
             </p>
 
             {setupData?.qrDataUrl && (
@@ -246,7 +248,7 @@ export default function AdminLoginPage() {
 
             <details className="w-full mb-6 cursor-pointer group">
               <summary className="text-[#5b8fa8] text-[12px] opacity-60 transition-opacity duration-200 group-hover:opacity-100 list-none">
-                Can't scan? Enter the key manually ↓
+                {t('login.setup.cantScan')}
               </summary>
               <code className="block mt-2 text-[11px] text-white/35 break-all tracking-widest leading-relaxed">
                 {setupData?.manualSecret}
@@ -254,14 +256,14 @@ export default function AdminLoginPage() {
             </details>
 
             <p className="text-white/35 text-[11px] mb-3 self-start tracking-wider uppercase">
-              Confirm with a code from the app
+              {t('login.setup.confirmInstructions')}
             </p>
             {codeInput(handleConfirmSetup)}
 
             {error && <p className="text-red-400 text-[12px] mb-3 self-start">{error}</p>}
 
             <Button type="submit" disabled={loading || code.length < 6}>
-              {loading ? 'Activating…' : 'Activate & Sign In'}
+              {loading ? t('login.setup.activating') : t('login.setup.submit')}
             </Button>
             {backLink}
           </form>

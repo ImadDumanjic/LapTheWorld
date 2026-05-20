@@ -1,20 +1,18 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { getBlogImageUrl } from '../../services/blogService'
+import { formatDate } from '../../utils/format'
 
-function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString('en-GB', {
-    day: 'numeric', month: 'long', year: 'numeric',
-  })
-}
-
-function authorName(author) {
-  if (!author) return 'Anonymous'
+function authorName(author, anonymous) {
+  if (!author) return anonymous
   const full = [author.firstName, author.lastName].filter(Boolean).join(' ')
   return full || author.username
 }
 
 export default function BlogPreviewModal({ blog, onClose }) {
   const imageUrl = getBlogImageUrl(blog.image_url)
+  const { t, i18n } = useTranslation('common')
+  const anon = t('anonymous')
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose() }
@@ -49,7 +47,7 @@ export default function BlogPreviewModal({ blog, onClose }) {
         {/* Close button */}
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t('close')}
           className="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center rounded-full transition-colors duration-200"
           style={{ color: 'rgba(255,255,255,0.5)', background: 'rgba(15,32,39,0.85)', border: '1px solid rgba(255,255,255,0.1)' }}
           onMouseEnter={e => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.25)' }}
@@ -91,14 +89,14 @@ export default function BlogPreviewModal({ blog, onClose }) {
               className="w-9 h-9 rounded-full flex items-center justify-center text-[12px] font-extrabold uppercase flex-shrink-0"
               style={{ background: 'linear-gradient(135deg, #3d7a96, #2C5364)', color: '#fff' }}
             >
-              {authorName(blog.author).charAt(0)}
+              {authorName(blog.author, anon).charAt(0)}
             </div>
             <div>
               <p className="text-[12px] font-extrabold text-white/70">
-                {authorName(blog.author)}
+                {authorName(blog.author, anon)}
               </p>
               <p className="text-[10px] uppercase tracking-[2px]" style={{ color: 'rgba(255,255,255,0.3)' }}>
-                {formatDate(blog.created_at)}
+                {formatDate(blog.created_at, i18n.language)}
               </p>
             </div>
           </div>

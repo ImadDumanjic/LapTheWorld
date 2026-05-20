@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "scroll": "SCROLL"
+  },
+  "circuitInfo": {
+    "laps": "Laps",
+    "circuitLength": "Circuit Length",
+    "drsZones": "DRS Zones",
+    "firstGP": "First GP",
+    "fallback": "Circuit Info"
+  },
+  "weather": {
+    "title": "Race Weekend Forecast",
+    "unavailable": "Forecast temporarily unavailable",
+    "past": "Race weekend has passed",
+    "tooEarly": "Forecast available from {{date}}",
+    "generic": "Forecast unavailable"
+  },
+  "whereToStay": {
+    "title": "Where to Stay"
+  },
+  "guide": {
+    "title": "Your Race Weekend Guide",
+    "chapter": "Chapter {{n}}",
+    "hide": "Hide",
+    "tips": "{{count}} Tips"
+  },
+  "voiceAssistant": {
+    "speaking": "Speaking...",
+    "listening": "Listening...",
+    "getMoreInfo": "Get More Info",
+    "startAssistant": "Start voice assistant",
+    "stopAssistant": "Stop voice assistant",
+    "micError": "Microphone access is required to use the voice assistant",
+    "notSupported": "Voice assistant is not supported in this browser",
+    "connectionFailed": "Connection failed. Please try again."
+  },
+  "customPlan": {
+    "tooltip": "Create Your Own Plan",
+    "ariaLabel": "Create your own plan"
+  }
+}

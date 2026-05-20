@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { Globe } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { logout } from '../../services/authService'
 import { useAudio } from '../../context/AudioContext'
 import AuthRequiredModal from '../ui/AuthRequiredModal'
@@ -47,13 +49,9 @@ const PauseIcon = () => (
   </svg>
 )
 
-const NAV_ITEMS = [
-  { label: 'Blog Section',    to: '/blog',         icon: <BlogIcon /> },
-  { label: 'Standings',       to: '/championship', icon: <StandingsIcon /> },
-  { label: 'Calendar',        to: '/calendar',     icon: <CalendarIcon /> },
-  { label: 'Live Timing',     to: '/live-timing',  icon: <TimingIcon />, protected: true },
-  { label: 'GP Travel Guide', to: '/travel-guide', icon: <TravelIcon /> },
-  { label: 'Profile',         to: '/profile',      icon: <ProfileIcon />, authRequired: true },
+const LANGS = [
+  { code: 'en', label: 'EN', flagCode: 'gb', flagAlt: 'United Kingdom flag' },
+  { code: 'bs', label: 'BS', flagCode: 'ba', flagAlt: 'Bosnia and Herzegovina flag' },
 ]
 
 // Uses transform-box: fill-box so each bar rotates around its own center
@@ -99,19 +97,31 @@ function MenuIcon({ open }) {
 }
 
 export default function Header() {
-  const [open, setOpen]               = useState(false)
-  const [hoverMenu, setHoverMenu]     = useState(false)
-  const [hoverAudio, setHoverAudio]   = useState(false)
-  const [visible, setVisible]         = useState(true)
+  const [open, setOpen]                   = useState(false)
+  const [hoverMenu, setHoverMenu]         = useState(false)
+  const [hoverAudio, setHoverAudio]       = useState(false)
+  const [hoverLang, setHoverLang]         = useState(false)
+  const [langOpen, setLangOpen]           = useState(false)
+  const [visible, setVisible]             = useState(true)
   const [showAuthModal, setShowAuthModal] = useState(false)
-  const lastScrollY                   = useRef(0)
-  const navigate                      = useNavigate()
-  const { pathname }                  = useLocation()
-  const isAdmin                       = pathname === '/admin'
-  const isTravelGuide                 = /^\/travel-guide\/.+/.test(pathname)
-  const isLegal                       = pathname === '/privacy' || pathname === '/terms'
-  const isLoggedIn                    = !!localStorage.getItem('userId')
-  const { isPlaying, toggle }         = useAudio()
+  const lastScrollY                       = useRef(0)
+  const navigate                          = useNavigate()
+  const { pathname }                      = useLocation()
+  const { t, i18n }                       = useTranslation()
+  const isAdmin                           = pathname === '/admin'
+  const isTravelGuide                     = /^\/travel-guide\/.+/.test(pathname)
+  const isLegal                           = pathname === '/privacy' || pathname === '/terms'
+  const isLoggedIn                        = !!localStorage.getItem('userId')
+  const { isPlaying, toggle }             = useAudio()
+
+  const NAV_ITEMS = [
+    { label: t('nav.blog'),        to: '/blog',         icon: <BlogIcon /> },
+    { label: t('nav.standings'),   to: '/championship', icon: <StandingsIcon /> },
+    { label: t('nav.calendar'),    to: '/calendar',     icon: <CalendarIcon /> },
+    { label: t('nav.liveTiming'),  to: '/live-timing',  icon: <TimingIcon />, protected: true },
+    { label: t('nav.travelGuide'), to: '/travel-guide', icon: <TravelIcon /> },
+    { label: t('nav.profile'),     to: '/profile',      icon: <ProfileIcon />, authRequired: true },
+  ]
 
   const handleLogout = () => {
     setOpen(false)
@@ -205,14 +215,14 @@ export default function Header() {
                 onMouseEnter={e => { e.currentTarget.style.color = 'rgba(100,168,200,0.9)' }}
                 onMouseLeave={e => { e.currentTarget.style.color = 'rgba(100,168,200,0.55)' }}
               >
-                ← Back
+                {t('nav.back')}
               </Link>
             )}
 
             {/* Play/pause — visible only on individual travel guide pages */}
             {isTravelGuide && !isAdmin && (
               <button
-                aria-label={isPlaying ? 'Pause audio guide' : 'Play audio guide'}
+                aria-label={isPlaying ? t('nav.pauseAudio') : t('nav.playAudio')}
                 onClick={toggle}
                 onMouseEnter={() => setHoverAudio(true)}
                 onMouseLeave={() => setHoverAudio(false)}
@@ -239,6 +249,101 @@ export default function Header() {
               >
                 {isPlaying ? <PauseIcon /> : <PlayIcon />}
               </button>
+            )}
+
+            {/* Globe language switcher — hidden on admin page */}
+            {!isAdmin && (
+              <div style={{ position: 'relative' }}>
+                <button
+                  aria-label={t('nav.changeLanguage')}
+                  onClick={() => setLangOpen(v => !v)}
+                  onMouseEnter={() => setHoverLang(true)}
+                  onMouseLeave={() => setHoverLang(false)}
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                    border: '1px solid rgba(255,255,255,0.08)',
+                    cursor: 'pointer',
+                    transition: 'transform 0.2s ease, filter 0.2s ease, background 0.2s ease',
+                    background: langOpen
+                      ? 'rgba(255,255,255,0.14)'
+                      : hoverLang
+                        ? 'rgba(255,255,255,0.12)'
+                        : 'rgba(255,255,255,0.07)',
+                    transform: hoverLang ? 'scale(1.05)' : 'scale(1)',
+                    filter: hoverLang ? 'brightness(1.4)' : 'brightness(1)',
+                    color: 'rgba(255,255,255,0.8)',
+                  }}
+                >
+                  <Globe size={16} strokeWidth={2} />
+                </button>
+
+                {langOpen && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 'calc(100% + 8px)',
+                      right: 0,
+                      background: 'rgba(10,22,30,0.95)',
+                      backdropFilter: 'blur(20px)',
+                      WebkitBackdropFilter: 'blur(20px)',
+                      border: '1px solid rgba(255,255,255,0.08)',
+                      borderRadius: 12,
+                      overflow: 'hidden',
+                      boxShadow: '0 8px 28px rgba(0,0,0,0.4)',
+                    }}
+                  >
+                    {LANGS.map(({ code, label, flagCode, flagAlt }) => (
+                      <button
+                        key={code}
+                        onClick={() => { i18n.changeLanguage(code); setLangOpen(false) }}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 9,
+                          width: '100%',
+                          padding: '10px 18px',
+                          fontSize: 11,
+                          letterSpacing: '2px',
+                          textTransform: 'uppercase',
+                          color: i18n.language?.startsWith(code) ? '#fff' : 'rgba(255,255,255,0.55)',
+                          background: i18n.language?.startsWith(code) ? 'rgba(44,83,100,0.3)' : 'transparent',
+                          border: 'none',
+                          cursor: 'pointer',
+                          fontFamily: 'inherit',
+                          textAlign: 'left',
+                          transition: 'color 0.2s ease, background 0.2s ease',
+                          whiteSpace: 'nowrap',
+                        }}
+                        onMouseEnter={e => { if (!i18n.language?.startsWith(code)) { e.currentTarget.style.color = '#fff'; e.currentTarget.style.background = 'rgba(255,255,255,0.05)' } }}
+                        onMouseLeave={e => { if (!i18n.language?.startsWith(code)) { e.currentTarget.style.color = 'rgba(255,255,255,0.55)'; e.currentTarget.style.background = 'transparent' } }}
+                      >
+                        <img
+                          src={`https://flagcdn.com/w40/${flagCode}.png`}
+                          srcSet={`https://flagcdn.com/w80/${flagCode}.png 2x`}
+                          alt={flagAlt}
+                          loading="lazy"
+                          decoding="async"
+                          style={{
+                            width: 18,
+                            height: 12,
+                            borderRadius: 2,
+                            objectFit: 'cover',
+                            boxShadow: '0 0 0 1px rgba(255,255,255,0.18)',
+                            flexShrink: 0,
+                          }}
+                        />
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             )}
 
             {/* Admin: red logout button */}
@@ -268,12 +373,12 @@ export default function Header() {
                 onMouseEnter={e => { e.currentTarget.style.background = '#dc2626' }}
                 onMouseLeave={e => { e.currentTarget.style.background = '#ef4444' }}
               >
-                Log Out
+                {t('nav.logOut')}
               </button>
             ) : (
               /* Hamburger menu button */
               <button
-                aria-label="Toggle menu"
+                aria-label={t('nav.toggleMenu')}
                 onClick={() => setOpen(v => !v)}
                 onMouseEnter={() => setHoverMenu(true)}
                 onMouseLeave={() => setHoverMenu(false)}
@@ -403,7 +508,7 @@ export default function Header() {
               <polyline points="16 17 21 12 16 7"/>
               <line x1="21" y1="12" x2="9" y2="12"/>
             </svg>
-            Log Out
+            {t('nav.logOut')}
           </button>}
         </nav>}
 

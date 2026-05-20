@@ -1,9 +1,11 @@
+import { useTranslation } from 'react-i18next'
 import FeaturedBlogCard from './FeaturedBlogCard'
 import BlogCard from './BlogCard'
 
 // ─── Pagination ───────────────────────────────────────────────────────────────
 
 function Pagination({ page, totalPages, onPageChange }) {
+  const { t } = useTranslation('common')
   if (totalPages <= 1) return null
 
   return (
@@ -15,7 +17,7 @@ function Pagination({ page, totalPages, onPageChange }) {
         style={{ color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.1)', background: 'transparent' }}
         onMouseEnter={e => { if (page > 1) e.currentTarget.style.borderColor = 'rgba(44,83,100,0.6)' }}
         onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)' }}
-        aria-label="Previous page"
+        aria-label={t('pagination.previous')}
       >
         ←
       </button>
@@ -44,7 +46,7 @@ function Pagination({ page, totalPages, onPageChange }) {
         style={{ color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.1)', background: 'transparent' }}
         onMouseEnter={e => { if (page < totalPages) e.currentTarget.style.borderColor = 'rgba(44,83,100,0.6)' }}
         onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)' }}
-        aria-label="Next page"
+        aria-label={t('pagination.next')}
       >
         →
       </button>
@@ -55,16 +57,17 @@ function Pagination({ page, totalPages, onPageChange }) {
 // ─── Empty state ──────────────────────────────────────────────────────────────
 
 function EmptyState() {
+  const { t } = useTranslation('blog')
   return (
     <div
       className="rounded-2xl px-8 py-20 text-center"
       style={{ background: 'rgba(15,32,39,0.6)', border: '1px solid rgba(255,255,255,0.05)' }}
     >
       <p className="text-[10px] font-extrabold uppercase tracking-[4px] mb-3" style={{ color: 'rgba(44,83,100,0.8)' }}>
-        No Stories Yet
+        {t('list.empty.eyebrow')}
       </p>
       <p className="text-[13px]" style={{ color: 'rgba(255,255,255,0.3)' }}>
-        Be the first to share your race weekend story.
+        {t('list.empty.description')}
       </p>
     </div>
   )
@@ -73,6 +76,7 @@ function EmptyState() {
 // ─── Status ───────────────────────────────────────────────────────────────────
 
 function StatusBox({ type, message }) {
+  const { t } = useTranslation('blog')
   return (
     <div
       className="rounded-xl border border-white/[0.05] px-4 py-16 text-center"
@@ -80,11 +84,11 @@ function StatusBox({ type, message }) {
     >
       {type === 'loading' ? (
         <p className="text-[11px] font-extrabold uppercase tracking-[4px] text-white/30 animate-pulse">
-          Loading stories…
+          {t('list.loading')}
         </p>
       ) : (
         <>
-          <p className="text-[11px] font-extrabold uppercase tracking-[4px] text-white/40 mb-3">Unable to load stories</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[4px] text-white/40 mb-3">{t('list.errorTitle')}</p>
           <p className="text-[12px] text-white/25">{message}</p>
         </>
       )}

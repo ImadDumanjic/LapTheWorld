@@ -14,6 +14,7 @@ import request from 'supertest'
 
 import app from '../src/app.js'
 import Guide from '../models/Guide.js'
+import GuideTranslation from '../models/GuideTranslation.js'
 
 // A row as it comes out of the database (Sequelize model fields)
 const mockGuideRow = () => ({
@@ -68,6 +69,30 @@ describe('GET /api/guides', () => {
     expect(res.body).to.deep.equal([])
   })
 
+  it('overlays guide translations when a supported locale is requested', async () => {
+    sinon.stub(Guide, 'findAll').resolves([mockGuideRow()])
+    sinon.stub(GuideTranslation, 'findAll').resolves([{
+      guide_slug: 'monaco',
+      locale: 'bs',
+      title: 'Velika nagrada Monaka',
+      country: null,
+      city: null,
+      circuit: null,
+      weather_location: null,
+      circuit_info: null,
+      guide_sections: { gettingThere: 'Letite do Nice.' },
+      hotels: null,
+    }])
+
+    const res = await request(app).get('/api/guides?lang=bs')
+    expect(res.status).to.equal(200)
+    expect(res.body[0]).to.deep.include({
+      title: 'Velika nagrada Monaka',
+      country: 'Monaco',
+      guideSections: { gettingThere: 'Letite do Nice.' },
+    })
+  })
+
   it('returns 500 when the database query fails', async () => {
     sinon.stub(Guide, 'findAll').rejects(new Error('DB unavailable'))
 
@@ -91,6 +116,15 @@ describe('GET /api/guides/:slug', () => {
     expect(res.status).to.equal(200)
     expect(res.body).to.deep.include(expectedApiShape)
     expect(res.body.coordinates).to.deep.equal({ lat: 43.734722, lng: 7.420556 })
+  })
+
+  it('falls back to English fields when a requested translation is missing', async () => {
+    sinon.stub(Guide, 'findByPk').resolves(mockGuideRow())
+    sinon.stub(GuideTranslation, 'findOne').resolves(null)
+
+    const res = await request(app).get('/api/guides/monaco?lang=bs')
+    expect(res.status).to.equal(200)
+    expect(res.body).to.deep.include(expectedApiShape)
   })
 
   it('returns 404 when the slug does not match any guide', async () => {

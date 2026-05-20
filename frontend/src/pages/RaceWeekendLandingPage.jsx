@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { getFlagUrl } from '../components/calendar/countryFlags'
 import { fetchRaceCalendar } from '../services/calendarService'
 
@@ -32,15 +33,16 @@ const TRAVEL_GUIDE_SLUGS = {
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 const pad = (n) => String(n).padStart(2, '0')
 
-function getWeekendRange(raceDateStr) {
+function getWeekendRange(raceDateStr, lang) {
+  const locale = lang === 'bs' ? 'bs-BA' : 'en-GB'
   const race = new Date(`${raceDateStr}T12:00:00Z`)
   const fri  = new Date(race)
   fri.setUTCDate(fri.getUTCDate() - 2)
   const raceDay      = race.getUTCDate()
-  const raceMonthStr = race.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })
+  const raceMonthStr = race.toLocaleString(locale, { month: 'short', timeZone: 'UTC' })
   const raceYear     = race.getUTCFullYear()
   const friDay       = fri.getUTCDate()
-  const friMonthStr  = fri.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })
+  const friMonthStr  = fri.toLocaleString(locale, { month: 'short', timeZone: 'UTC' })
   return friMonthStr === raceMonthStr
     ? `${friDay}–${raceDay} ${raceMonthStr} ${raceYear}`
     : `${friDay} ${friMonthStr} – ${raceDay} ${raceMonthStr} ${raceYear}`
@@ -122,6 +124,7 @@ function HeroDecoration() {
 
 // ─── Hero section ─────────────────────────────────────────────────────────────
 function GridHero() {
+  const { t } = useTranslation('travel')
   return (
     <section className="relative min-h-[58vh] flex flex-col items-center justify-center overflow-hidden px-6 pt-32 pb-20">
 
@@ -158,7 +161,7 @@ function GridHero() {
           className="text-[9px] font-extrabold tracking-[6px] uppercase mb-8"
           style={{ color: 'rgba(77,208,225,0.62)' }}
         >
-          Formula 1 · 2026 Race Weekend Guide
+          {t('landing.eyebrow')}
         </p>
 
         {/* Main title */}
@@ -170,8 +173,8 @@ function GridHero() {
             lineHeight: 0.88,
           }}
         >
-          <span className="block">Your Grid.</span>
-          <span className="block">Your Journey.</span>
+          <span className="block">{t('landing.titleTop')}</span>
+          <span className="block">{t('landing.titleBottom')}</span>
         </h1>
 
         {/* Teal accent underline */}
@@ -191,8 +194,7 @@ function GridHero() {
           className="text-[14px] sm:text-[15px] leading-relaxed mx-auto"
           style={{ color: 'rgba(255,255,255,0.4)', maxWidth: 510 }}
         >
-          Every race weekend is a story waiting to be written.
-          Choose your Grand Prix and start planning.
+          {t('landing.subtitle')}
         </p>
       </div>
     </section>
@@ -208,9 +210,10 @@ function CardInner({ slug, children }) {
 
 // ─── Race card ────────────────────────────────────────────────────────────────
 function RaceCard({ race, isNext }) {
+  const { t, i18n } = useTranslation('travel')
   const [hovered, setHovered] = useState(false)
   const flagUrl = getFlagUrl(race.country)
-  const dateStr = getWeekendRange(race.raceDate)
+  const dateStr = getWeekendRange(race.raceDate, i18n.language)
   const hasGuide = Boolean(race.slug)
 
   const boxShadow = isNext
@@ -243,7 +246,7 @@ function RaceCard({ race, isNext }) {
             className="text-[8px] font-extrabold uppercase tracking-[3px]"
             style={{ color: 'rgba(255,255,255,0.26)' }}
           >
-            Round {pad(race.round)}
+            {t('landing.round', { n: pad(race.round) })}
           </span>
 
           {isNext && (
@@ -255,7 +258,7 @@ function RaceCard({ race, isNext }) {
                 background: 'rgba(77,208,225,0.07)',
               }}
             >
-              Next Race
+              {t('landing.nextRace')}
             </span>
           )}
         </div>
@@ -347,7 +350,7 @@ function RaceCard({ race, isNext }) {
             className="text-[9px] font-extrabold uppercase tracking-[2.5px]"
             style={{ color: race.slug ? '#4DD0E1' : 'rgba(255,255,255,0.2)' }}
           >
-            {race.slug ? 'View Guide →' : 'Guide Coming Soon'}
+            {race.slug ? t('landing.viewGuide') : t('landing.comingSoon')}
           </span>
         </div>
       </CardInner>
@@ -372,6 +375,7 @@ function SkeletonCard() {
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function RaceWeekendLandingPage() {
+  const { t } = useTranslation('travel')
   const [races, setRaces]     = useState([])
   const [season, setSeason]   = useState('')
   const [loading, setLoading] = useState(true)
@@ -422,10 +426,10 @@ export default function RaceWeekendLandingPage() {
               style={{ color: 'rgba(77,208,225,0.45)' }}
             >
               {loading
-                ? 'Loading season data…'
+                ? t('landing.status.loading')
                 : error
-                  ? 'F1 Calendar'
-                  : `${season} Season · ${races.length} Rounds`}
+                  ? t('landing.status.errorLabel')
+                  : t('landing.seasonRounds', { season, count: races.length })}
             </p>
             <div style={{ width: 36, height: 1, background: 'rgba(77,208,225,0.28)' }} />
           </div>
@@ -433,7 +437,7 @@ export default function RaceWeekendLandingPage() {
           {/* Error state */}
           {error && !loading && (
             <p className="text-[13px] text-center py-16" style={{ color: 'rgba(255,255,255,0.3)' }}>
-              Could not load race calendar. Please try again later.
+              {t('landing.status.errorMessage')}
             </p>
           )}
 

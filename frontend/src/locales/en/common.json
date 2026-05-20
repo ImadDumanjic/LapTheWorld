@@ -1,0 +1,75 @@
+{
+  "loading": "Loading…",
+  "error": "Something went wrong. Please try again.",
+  "retry": "Retry",
+  "close": "Close",
+  "cancel": "Cancel",
+  "save": "Save",
+  "anonymous": "Anonymous",
+  "pts": "pts",
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "invalidCredentials": "Invalid email or password",
+    "accountLocked": "Account locked. Try again in {{minutes}} minutes.",
+    "emailAlreadyExists": "An account with this email already exists",
+    "usernameTaken": "Username is already taken",
+    "userNotFound": "No account found with that email address",
+    "invalidResetToken": "Reset link is invalid or has expired",
+    "missingFields": "Missing required fields: {{fields}}",
+    "blogNotFound": "Blog post not found",
+    "unauthorized": "You are not authorized to perform this action",
+    "blogInvalidStatus": "Invalid blog status",
+    "exportFailed": "Export failed. Please try again.",
+    "downloadFailed": "Failed to initiate download",
+    "blogContentRequired": "Title and content cannot be empty",
+    "adminInvalidTotp": "Invalid verification code"
+  },
+  "countdown": {
+    "days": "Days",
+    "hours": "Hrs",
+    "minutes": "Min",
+    "seconds": "Sec"
+  },
+  "pagination": {
+    "previous": "Previous page",
+    "next": "Next page"
+  },
+  "nav": {
+    "blog": "Blog Section",
+    "standings": "Standings",
+    "calendar": "Calendar",
+    "liveTiming": "Live Timing",
+    "travelGuide": "GP Travel Guide",
+    "profile": "Profile",
+    "logOut": "Log Out",
+    "back": "← Back",
+    "toggleMenu": "Toggle menu",
+    "pauseAudio": "Pause audio guide",
+    "playAudio": "Play audio guide",
+    "changeLanguage": "Change language",
+    "goToProfile": "Go to profile"
+  },
+  "footer": {
+    "copyright": "© {{year}} LapTheWorld. All rights reserved.",
+    "allRightsReserved": "All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service"
+  },
+  "welcome": {
+    "label": "Lights Out · Season 2026",
+    "welcomeTo": "Welcome To",
+    "subtitle": "Your ultimate guide to experiencing Formula 1 around the world.",
+    "ctaButton": "Lights Out →"
+  },
+  "landing": {
+    "whereNext": "Where will you go next?",
+    "cards": {
+      "blog": { "title": "Share Your Race Weekend Story", "subtitle": "Blog Section" },
+      "calendar": { "title": "One Season. One Journey.", "subtitle": "Global calendar" },
+      "standings": { "title": "Every Point. Every Team. Every Driver.", "subtitle": "Championship Standings" },
+      "liveTiming": { "title": "The Action, As It Happens", "subtitle": "Live Timing" },
+      "travelGuide": { "title": "Everything You Need. One Place.", "subtitle": "Grand Prix Travel Guide" },
+      "profile": { "title": "Your Journey. Your Stats.", "subtitle": "My Profile" }
+    }
+  }
+}

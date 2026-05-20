@@ -1,3 +1,6 @@
+import { useTranslation } from 'react-i18next'
+import { formatLength } from '../../utils/format'
+
 // ── Shared card title spec — must match WeatherSection token-for-token ────────
 const CARD_TITLE = {
   fontSize:      18,
@@ -8,7 +11,6 @@ const CARD_TITLE = {
   textTransform: 'uppercase',
 }
 
-// Shared gradient divider — brighter on the left, fades right
 function CardDivider() {
   return (
     <div
@@ -22,9 +24,6 @@ function CardDivider() {
   )
 }
 
-// ── Subtle racing-line decoration ─────────────────────────────────────────────
-// Two thin parallel curves evoking a circuit track section.
-// Opacity kept at 9% so it never fights the text.
 function RacingLineDecoration() {
   return (
     <svg
@@ -36,14 +35,12 @@ function RacingLineDecoration() {
       aria-hidden="true"
       style={{ opacity: 0.09 }}
     >
-      {/* Outer edge of track */}
       <path
         d="M225 175 C205 162 182 138 160 112 C138 86 122 54 96 38 C70 22 38 28 22 50 C6 70 12 100 2 122"
         stroke="rgba(77,208,225,1)"
         strokeWidth="3"
         strokeLinecap="round"
       />
-      {/* Inner edge of track — offset inward ~12px */}
       <path
         d="M212 178 C193 165 172 142 151 117 C130 92 115 61 90 46 C65 31 36 37 21 59 C7 78 13 107 4 128"
         stroke="rgba(77,208,225,1)"
@@ -55,12 +52,10 @@ function RacingLineDecoration() {
   )
 }
 
-// ── Stat text-shadow glow ─────────────────────────────────────────────────────
 const NUM_GLOW = {
   textShadow: '0 0 24px rgba(77,208,225,0.22), 0 0 60px rgba(77,208,225,0.08)',
 }
 
-// ── Stat block ────────────────────────────────────────────────────────────────
 function StatBlock({ label, value, valueSize = 30 }) {
   return (
     <div>
@@ -80,14 +75,12 @@ function StatBlock({ label, value, valueSize = 30 }) {
   )
 }
 
-// ── CircuitInfoSection ────────────────────────────────────────────────────────
 export default function CircuitInfoSection({ guide }) {
   const { circuit, circuitInfo } = guide
   const { laps, length_km, drs_zones, first_gp } = circuitInfo ?? {}
+  const { t, i18n } = useTranslation('raceWeekend')
 
-  // 3.337 → "3,337"  (European decimal-comma matching screenshots)
-  const lengthNum =
-    length_km != null ? length_km.toFixed(3).replace('.', ',') : '—'
+  const lengthNum = formatLength(length_km, i18n.language)
 
   return (
     <div
@@ -101,7 +94,6 @@ export default function CircuitInfoSection({ guide }) {
           '0 0 0 1px rgba(44,83,100,0.15), 0 8px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04)',
       }}
     >
-      {/* Top-left radial ambient */}
       <div
         className="absolute top-0 left-0 pointer-events-none"
         style={{
@@ -112,19 +104,18 @@ export default function CircuitInfoSection({ guide }) {
         }}
       />
 
-      {/* Racing-line background decoration */}
       <RacingLineDecoration />
 
       {/* Title */}
       <div className="relative z-10 flex flex-col gap-4">
-        <h2 style={CARD_TITLE}>{circuit ?? 'Circuit Info'}</h2>
+        <h2 style={CARD_TITLE}>{circuit ?? t('circuitInfo.fallback')}</h2>
         <CardDivider />
       </div>
 
       {/* Stats — 2-column grid */}
       <div className="relative z-10 grid grid-cols-2 gap-x-8 gap-y-8">
 
-        <StatBlock label="Laps" value={laps} valueSize={32} />
+        <StatBlock label={t('circuitInfo.laps')} value={laps} valueSize={32} />
 
         {/* Circuit length — inline "km" unit */}
         <div>
@@ -132,7 +123,7 @@ export default function CircuitInfoSection({ guide }) {
             className="text-[9px] font-extrabold tracking-[3px] uppercase mb-2"
             style={{ color: 'rgba(100,168,200,0.5)' }}
           >
-            Circuit Length
+            {t('circuitInfo.circuitLength')}
           </p>
           <p
             className="font-bold text-white leading-none"
@@ -148,9 +139,9 @@ export default function CircuitInfoSection({ guide }) {
           </p>
         </div>
 
-        <StatBlock label="DRS Zones" value={drs_zones} valueSize={32} />
+        <StatBlock label={t('circuitInfo.drsZones')} value={drs_zones} valueSize={32} />
 
-        <StatBlock label="First GP" value={first_gp} valueSize={32} />
+        <StatBlock label={t('circuitInfo.firstGP')} value={first_gp} valueSize={32} />
 
       </div>
     </div>

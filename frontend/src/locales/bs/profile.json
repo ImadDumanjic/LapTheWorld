@@ -1,0 +1,90 @@
+{
+  "page": {
+    "eyebrow": "Moj račun",
+    "title": "Profil"
+  },
+  "fields": {
+    "firstName": "Ime",
+    "lastName": "Prezime",
+    "email": "Email adresa",
+    "phone": "Broj telefona",
+    "username": "Korisničko ime",
+    "memberSince": "Član od",
+    "passwordChanged": "Lozinka promijenjena"
+  },
+  "buttons": {
+    "editProfile": "Uredi profil",
+    "changePassword": "Promijeni lozinku",
+    "saveChanges": "Spremi promjene",
+    "saving": "Snimanje…",
+    "cancel": "Odustani",
+    "close": "Zatvori"
+  },
+  "gdpr": {
+    "eyebrow": "GDPR · Vaši podaci",
+    "title": "Preuzmi svoje podatke",
+    "description": "Izvezite kopiju svih ličnih podataka koje čuvamo o vama — vaš profil i blog postove — kao JSON datoteku.",
+    "button": "Izvezi podatke",
+    "exporting": "Izvoz u toku…"
+  },
+  "danger": {
+    "eyebrow": "Opasna zona · Izlaz iz LapTheWorld",
+    "title": "Obriši račun",
+    "description": "Trajno obrišite račun i sve povezane podatke. Ova radnja se ne može poništiti.",
+    "deleteButton": "Obriši račun"
+  },
+  "toasts": {
+    "updateSuccess": "Profil uspješno ažuriran",
+    "passwordSuccess": "Lozinka uspješno ažurirana",
+    "saveFailed": "Greška pri snimanju promjena",
+    "deleteFailed": "Brisanje računa nije uspjelo",
+    "exportFailed": "Izvoz nije uspio. Molimo pokušajte ponovo."
+  },
+  "changePassword": {
+    "step1Title": "Potvrdi identitet",
+    "step1Description": "Unesite trenutnu lozinku za nastavak.",
+    "step2Description": "Odaberite jaku novu lozinku za svoj račun.",
+    "stepIndicator": "Korak {{step}} od 2",
+    "currentPasswordPlaceholder": "Trenutna lozinka",
+    "continueButton": "Nastavi",
+    "verifying": "Provjera…",
+    "step2Title": "Postavite novu lozinku",
+    "newPasswordPlaceholder": "Nova lozinka",
+    "confirmPasswordPlaceholder": "Potvrdite novu lozinku",
+    "strength": {
+      "veryWeak": "Vrlo slaba",
+      "weak": "Slaba",
+      "fair": "Srednja",
+      "strong": "Jaka",
+      "veryStrong": "Vrlo jaka"
+    },
+    "rules": {
+      "minLength": "8+ znakova",
+      "uppercase": "Veliko slovo",
+      "lowercase": "Malo slovo",
+      "number": "Broj",
+      "special": "Specijalni znak"
+    },
+    "passwordMismatch": "Lozinke se ne podudaraju",
+    "updateButton": "Ažuriraj lozinku",
+    "updating": "Ažuriranje…",
+    "showPassword": "Prikaži lozinku",
+    "hidePassword": "Sakrij lozinku",
+    "errors": {
+      "currentRequired": "Unesite trenutnu lozinku",
+      "incorrect": "Netačna lozinka",
+      "newRequired": "Unesite novu lozinku",
+      "requirements": "Lozinka mora ispuniti sve zahtjeve",
+      "failed": "Promjena lozinke nije uspjela"
+    }
+  },
+  "deleteModal": {
+    "eyebrow": "Destruktivna radnja",
+    "title": "Obrisati vaš račun?",
+    "description": "Ova radnja je trajna. Svi vaši podaci — profil, blogovi i historija sesija — bit će izbrisani i ne mogu se povratiti.",
+    "confirmButton": "Da, obriši moj račun",
+    "deleting": "Brisanje…",
+    "cancel": "Odustani"
+  },
+  "loading": "Učitavanje..."
+}

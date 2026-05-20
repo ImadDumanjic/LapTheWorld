@@ -1,7 +1,7 @@
+import { useTranslation } from 'react-i18next'
 import useWeather from '../../hooks/useWeather'
 import { RACE_DATES } from '../../data/calendar'
 
-// ── Shared card title spec — must match CircuitInfoSection token-for-token ────
 const CARD_TITLE = {
   fontSize:      18,
   fontWeight:    700,
@@ -11,7 +11,6 @@ const CARD_TITLE = {
   textTransform: 'uppercase',
 }
 
-// Shared gradient divider — brighter on the left, fades right
 function CardDivider() {
   return (
     <div
@@ -25,7 +24,6 @@ function CardDivider() {
   )
 }
 
-// ── Weather icons ─────────────────────────────────────────────────────────────
 function WeatherIcon({ type }) {
   const base = {
     width: 26,
@@ -63,7 +61,6 @@ function WeatherIcon({ type }) {
     </svg>
   )
 
-  // partly-cloudy | cloudy | fallback
   return (
     <svg {...base} stroke="rgba(148,188,220,0.85)" style={{ filter: 'drop-shadow(0 0 5px rgba(148,188,220,0.25))' }}>
       <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
@@ -71,7 +68,6 @@ function WeatherIcon({ type }) {
   )
 }
 
-// ── Forecast row ──────────────────────────────────────────────────────────────
 function ForecastRow({ day, isLast }) {
   return (
     <div
@@ -105,7 +101,6 @@ function ForecastRow({ day, isLast }) {
   )
 }
 
-// ── Skeleton row ──────────────────────────────────────────────────────────────
 function SkeletonRow({ isLast }) {
   return (
     <div
@@ -117,8 +112,6 @@ function SkeletonRow({ isLast }) {
   )
 }
 
-// ── Placeholder forecast row (unavailable state) ──────────────────────────────
-// Mimics the real row layout so the card doesn't feel hollow.
 function PlaceholderRow({ isLast }) {
   return (
     <div
@@ -126,7 +119,6 @@ function PlaceholderRow({ isLast }) {
       style={{ borderBottom: isLast ? 'none' : '1px solid rgba(255,255,255,0.06)' }}
     >
       <div className="flex items-center gap-3.5 flex-1">
-        {/* Icon ghost */}
         <div
           className="rounded-full flex-shrink-0"
           style={{ width: 26, height: 26, background: 'rgba(44,83,100,0.18)' }}
@@ -143,7 +135,6 @@ function PlaceholderRow({ isLast }) {
   )
 }
 
-// ── WeatherSection ────────────────────────────────────────────────────────────
 export default function WeatherSection({ guide }) {
   const { coordinates, weather, slug } = guide
   const raceDate = RACE_DATES[slug] ?? null
@@ -152,6 +143,15 @@ export default function WeatherSection({ guide }) {
     lng: coordinates?.lng,
     raceDate,
   })
+  const { t } = useTranslation('raceWeekend')
+
+  const unavailableLabel = status === 'error'
+    ? t('weather.unavailable')
+    : data?.reason === 'past'
+      ? t('weather.past')
+      : data?.reason === 'too-early'
+        ? t('weather.tooEarly', { date: data.availableFrom })
+        : t('weather.generic')
 
   return (
     <div
@@ -165,7 +165,6 @@ export default function WeatherSection({ guide }) {
           '0 0 0 1px rgba(44,83,100,0.15), 0 8px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04)',
       }}
     >
-      {/* Inner radial glow — top-left teal ambient */}
       <div
         className="absolute top-0 left-0 pointer-events-none"
         style={{
@@ -178,7 +177,7 @@ export default function WeatherSection({ guide }) {
 
       {/* Title */}
       <div className="relative z-10 flex flex-col gap-4">
-        <h2 style={CARD_TITLE}>Race Weekend Forecast</h2>
+        <h2 style={CARD_TITLE}>{t('weather.title')}</h2>
         <CardDivider />
       </div>
 
@@ -226,13 +225,7 @@ export default function WeatherSection({ guide }) {
                 </p>
               )}
               <p className="text-[10px] font-extrabold tracking-[2.5px] uppercase" style={{ color: 'rgba(100,168,200,0.42)' }}>
-                {status === 'error'
-                  ? 'Forecast temporarily unavailable'
-                  : data?.reason === 'past'
-                    ? 'Race weekend has passed'
-                    : data?.reason === 'too-early'
-                      ? `Forecast available from ${data.availableFrom}`
-                      : 'Forecast unavailable'}
+                {unavailableLabel}
               </p>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import toast, { Toaster } from 'react-hot-toast'
 import { Trash2, Check, X, ShieldCheck, Eye, Ban, UserCheck, LogOut } from 'lucide-react'
 import { fetchAllUsers, removeUser, setBanStatus, fetchAllBlogs, changeBlogStatus } from '../services/adminService'
@@ -7,18 +8,19 @@ import { getBlogImageUrl } from '../services/blogService'
 import { logout } from '../services/authService'
 
 const STATUS_CONFIG = {
-  draft:    { label: 'Draft',    cls: 'bg-gray-100 text-gray-500' },
-  pending:  { label: 'Pending',  cls: 'bg-amber-100 text-amber-700' },
-  approved: { label: 'Approved', cls: 'bg-green-100 text-green-700' },
-  rejected: { label: 'Rejected', cls: 'bg-red-100 text-red-600' },
-  deleted:  { label: 'Deleted',  cls: 'bg-gray-200 text-gray-400' },
+  draft:    { key: 'draft', cls: 'bg-gray-100 text-gray-500' },
+  pending:  { key: 'pending', cls: 'bg-amber-100 text-amber-700' },
+  approved: { key: 'approved', cls: 'bg-green-100 text-green-700' },
+  rejected: { key: 'rejected', cls: 'bg-red-100 text-red-600' },
+  deleted:  { key: 'deleted', cls: 'bg-gray-200 text-gray-400' },
 }
 
 function StatusBadge({ status }) {
-  const cfg = STATUS_CONFIG[status] ?? { label: status, cls: 'bg-gray-100 text-gray-500' }
+  const { t } = useTranslation('admin')
+  const cfg = STATUS_CONFIG[status] ?? { key: status, cls: 'bg-gray-100 text-gray-500' }
   return (
     <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${cfg.cls}`}>
-      {cfg.label}
+      {t(`page.status.${cfg.key}`, { defaultValue: status })}
     </span>
   )
 }
@@ -35,25 +37,26 @@ function RoleBadge({ role }) {
   )
 }
 
-function formatDate(dateStr) {
+function formatDate(dateStr, locale = 'en-GB') {
   if (!dateStr) return '—'
-  return new Date(dateStr).toLocaleDateString('en-GB', {
+  return new Date(dateStr).toLocaleDateString(locale, {
     day: '2-digit', month: 'short', year: 'numeric',
   })
 }
 
 function DeleteButton({ onConfirm }) {
+  const { t } = useTranslation('admin')
   const [confirming, setConfirming] = useState(false)
 
   if (confirming) {
     return (
       <span className="flex items-center gap-1.5 text-xs">
         <button onClick={() => { onConfirm(); setConfirming(false) }} className="font-medium text-red-600 hover:text-red-700 transition-colors">
-          Confirm
+          {t('page.actions.confirm')}
         </button>
         <span className="text-gray-300">|</span>
         <button onClick={() => setConfirming(false)} className="text-gray-400 hover:text-gray-600 transition-colors">
-          Cancel
+          {t('page.actions.cancel')}
         </button>
       </span>
     )
@@ -63,7 +66,7 @@ function DeleteButton({ onConfirm }) {
     <button
       onClick={() => setConfirming(true)}
       className="p-1.5 rounded-md text-gray-300 hover:text-red-500 hover:bg-red-50 transition-colors"
-      title="Delete"
+      title={t('page.actions.delete')}
     >
       <Trash2 className="size-4" />
     </button>
@@ -71,6 +74,7 @@ function DeleteButton({ onConfirm }) {
 }
 
 function BanButton({ banned, onConfirm }) {
+  const { t } = useTranslation('admin')
   const [confirming, setConfirming] = useState(false)
 
   if (confirming) {
@@ -80,11 +84,11 @@ function BanButton({ banned, onConfirm }) {
           onClick={() => { onConfirm(); setConfirming(false) }}
           className={`font-medium transition-colors ${banned ? 'text-green-600 hover:text-green-700' : 'text-red-600 hover:text-red-700'}`}
         >
-          Confirm
+          {t('page.actions.confirm')}
         </button>
         <span className="text-gray-300">|</span>
         <button onClick={() => setConfirming(false)} className="text-gray-400 hover:text-gray-600 transition-colors">
-          Cancel
+          {t('page.actions.cancel')}
         </button>
       </span>
     )
@@ -94,7 +98,7 @@ function BanButton({ banned, onConfirm }) {
     <button
       onClick={() => setConfirming(true)}
       className="p-1.5 rounded-md text-green-400 hover:text-green-600 hover:bg-green-50 transition-colors"
-      title="Unban user"
+      title={t('page.actions.unban')}
     >
       <UserCheck className="size-4" />
     </button>
@@ -102,7 +106,7 @@ function BanButton({ banned, onConfirm }) {
     <button
       onClick={() => setConfirming(true)}
       className="p-1.5 rounded-md text-gray-300 hover:text-orange-500 hover:bg-orange-50 transition-colors"
-      title="Ban user"
+      title={t('page.actions.ban')}
     >
       <Ban className="size-4" />
     </button>
@@ -110,10 +114,11 @@ function BanButton({ banned, onConfirm }) {
 }
 
 function BlogDetailModal({ blog, onClose, onStatusChange }) {
+  const { t, i18n } = useTranslation('admin')
   const imageUrl = getBlogImageUrl(blog.image_url)
   const authorName = blog.author
     ? [[blog.author.firstName, blog.author.lastName].filter(Boolean).join(' '), blog.author.username].find(Boolean)
-    : 'Unknown'
+    : t('page.unknown')
 
   return (
     <div
@@ -155,12 +160,12 @@ function BlogDetailModal({ blog, onClose, onStatusChange }) {
           {/* Status + meta */}
           <div className="flex items-center gap-3 mb-4 flex-wrap">
             <StatusBadge status={blog.status} />
-            <span className="text-xs text-gray-400">{formatDate(blog.created_at)}</span>
+            <span className="text-xs text-gray-400">{formatDate(blog.created_at, i18n.language)}</span>
           </div>
 
           {/* Author */}
           <div className="mb-4 px-4 py-3 rounded-xl bg-gray-50 border border-gray-100">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400 mb-1">Author</p>
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400 mb-1">{t('page.blogs.columns.author')}</p>
             <p className="text-sm font-semibold text-gray-800">{authorName}</p>
             {blog.author?.email && (
               <p className="text-xs text-gray-500">{blog.author.email}</p>
@@ -185,7 +190,7 @@ function BlogDetailModal({ blog, onClose, onStatusChange }) {
                 className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-green-600 text-white hover:bg-green-700 transition-colors"
               >
                 <Check className="size-4" />
-                Approve
+                {t('page.actions.approve')}
               </button>
             )}
             {blog.status !== 'rejected' && blog.status !== 'deleted' && (
@@ -194,7 +199,7 @@ function BlogDetailModal({ blog, onClose, onStatusChange }) {
                 className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-red-50 text-red-600 hover:bg-red-100 border border-red-200 transition-colors"
               >
                 <X className="size-4" />
-                Reject
+                {t('page.actions.reject')}
               </button>
             )}
           </div>
@@ -202,7 +207,7 @@ function BlogDetailModal({ blog, onClose, onStatusChange }) {
             onClick={onClose}
             className="px-4 py-2 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors"
           >
-            Close
+            {t('page.actions.close')}
           </button>
         </div>
       </div>
@@ -215,6 +220,7 @@ const TD = 'px-4 py-3.5 text-sm'
 
 export default function AdminPage() {
   const navigate = useNavigate()
+  const { t, i18n } = useTranslation('admin')
   const [activeTab,   setActiveTab]   = useState('users')
   const [users,       setUsers]       = useState([])
   const [blogs,       setBlogs]       = useState([])
@@ -258,7 +264,7 @@ export default function AdminPage() {
     try {
       await removeUser(id)
       setUsers(prev => prev.filter(u => u.id !== id))
-      toast.success('User deleted')
+      toast.success(t('page.toasts.userDeleted'))
     } catch (err) {
       toast.error(err.message)
     }
@@ -268,7 +274,7 @@ export default function AdminPage() {
     try {
       const updated = await setBanStatus(id, banned)
       setUsers(prev => prev.map(u => u.id === id ? updated : u))
-      toast.success(banned ? 'User banned' : 'User unbanned')
+      toast.success(banned ? t('page.toasts.userBanned') : t('page.toasts.userUnbanned'))
     } catch (err) {
       toast.error(err.message)
     }
@@ -279,7 +285,7 @@ export default function AdminPage() {
       const updated = await changeBlogStatus(id, status)
       setBlogs(prev => prev.map(b => b.id === id ? updated : b))
       if (detailBlog?.id === id) setDetailBlog(updated)
-      toast.success(`Blog marked as ${status}`)
+      toast.success(t('page.toasts.blogMarked', { status: t(`page.status.${status}`) }))
     } catch (err) {
       toast.error(err.message)
     }
@@ -288,7 +294,7 @@ export default function AdminPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
-        <p className="text-sm text-gray-400">Loading...</p>
+        <p className="text-sm text-gray-400">{t('page.loading')}</p>
       </div>
     )
   }
@@ -297,8 +303,8 @@ export default function AdminPage() {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-lg font-semibold text-gray-900 mb-1">Access Denied</h2>
-          <p className="text-sm text-gray-500">You don&apos;t have permission to view this page.</p>
+          <h2 className="text-lg font-semibold text-gray-900 mb-1">{t('page.forbidden')}</h2>
+          <p className="text-sm text-gray-500">{t('page.forbiddenDescription')}</p>
         </div>
       </div>
     )
@@ -309,7 +315,7 @@ export default function AdminPage() {
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
           <p className="text-sm text-red-500 mb-3">{error}</p>
-          <button onClick={loadData} className="text-sm text-gray-500 underline hover:text-gray-700">Retry</button>
+          <button onClick={loadData} className="text-sm text-gray-500 underline hover:text-gray-700">{t('page.retry')}</button>
         </div>
       </div>
     )
@@ -318,8 +324,8 @@ export default function AdminPage() {
   const pendingCount = blogs.filter(b => b.status === 'pending').length
 
   const tabs = [
-    { id: 'users', label: 'Users', count: users.length },
-    { id: 'blogs', label: 'Blog Posts', count: blogs.length, badge: pendingCount > 0 ? pendingCount : null },
+    { id: 'users', label: t('page.tabs.users'), count: users.length },
+    { id: 'blogs', label: t('page.tabs.blogs'), count: blogs.length, badge: pendingCount > 0 ? pendingCount : null },
   ]
 
   return (
@@ -338,8 +344,8 @@ export default function AdminPage() {
 
         <div className="mb-8 flex items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold text-gray-900">Admin</h1>
-            <p className="text-sm text-gray-400 mt-1">Manage users and blog posts</p>
+            <h1 className="text-2xl font-semibold text-gray-900">{t('page.title')}</h1>
+            <p className="text-sm text-gray-400 mt-1">{t('page.subtitle')}</p>
           </div>
           <button
             type="button"
@@ -347,7 +353,7 @@ export default function AdminPage() {
             className="inline-flex h-9 items-center gap-2 rounded-md bg-red-500 px-4 text-[11px] font-semibold uppercase tracking-[2px] text-white transition-colors hover:bg-red-600"
           >
             <LogOut className="size-4" />
-            Log Out
+            {t('page.actions.logout')}
           </button>
         </div>
 
@@ -371,7 +377,7 @@ export default function AdminPage() {
               </span>
               {tab.badge && (
                 <span className="text-xs rounded-full px-2 py-0.5 bg-amber-100 text-amber-700 font-semibold">
-                  {tab.badge} pending
+                  {t('page.pendingBadge', { count: tab.badge })}
                 </span>
               )}
             </button>
@@ -385,20 +391,20 @@ export default function AdminPage() {
               <thead className="bg-gray-50 border-b border-gray-100">
                 <tr>
                   <th className={TH}>#</th>
-                  <th className={TH}>Username</th>
-                  <th className={TH}>Email</th>
-                  <th className={TH}>Name</th>
-                  <th className={TH}>Phone</th>
-                  <th className={TH}>Role</th>
-                  <th className={TH}>Status</th>
-                  <th className={TH}>Joined</th>
+                  <th className={TH}>{t('page.users.columns.username')}</th>
+                  <th className={TH}>{t('page.users.columns.email')}</th>
+                  <th className={TH}>{t('page.users.columns.name')}</th>
+                  <th className={TH}>{t('page.users.columns.phone')}</th>
+                  <th className={TH}>{t('page.users.columns.role')}</th>
+                  <th className={TH}>{t('page.users.columns.status')}</th>
+                  <th className={TH}>{t('page.users.columns.joined')}</th>
                   <th className={TH} />
                 </tr>
               </thead>
               <tbody>
                 {users.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="px-4 py-12 text-center text-sm text-gray-400">No users found</td>
+                    <td colSpan={9} className="px-4 py-12 text-center text-sm text-gray-400">{t('page.users.empty')}</td>
                   </tr>
                 ) : users.map((user, idx) => {
                   const banner = user.bannedBy ? users.find(u => u.id === user.bannedBy) : null
@@ -419,21 +425,21 @@ export default function AdminPage() {
                         {user.banned ? (
                           <div className="flex flex-col gap-0.5">
                             <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-red-100 text-red-600 w-fit">
-                              <Ban className="size-3" /> Banned
+                              <Ban className="size-3" /> {t('page.users.banned')}
                             </span>
                             {banner && (
                               <span className="text-[10px] text-gray-400 pl-0.5">
-                                by {banner.username}{user.bannedAt ? ` · ${formatDate(user.bannedAt)}` : ''}
+                                {t('page.users.bannedBy', { username: banner.username })}{user.bannedAt ? ` · ${formatDate(user.bannedAt, i18n.language)}` : ''}
                               </span>
                             )}
                           </div>
                         ) : (
                           <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-green-100 text-green-700">
-                            Active
+                            {t('page.users.active')}
                           </span>
                         )}
                       </td>
-                      <td className={`${TD} text-gray-400`}>{formatDate(user.createdAt)}</td>
+                      <td className={`${TD} text-gray-400`}>{formatDate(user.createdAt, i18n.language)}</td>
                       <td className={`${TD} text-right`}>
                         <div className="flex items-center justify-end gap-0.5">
                           {user.role !== 'Admin' && (
@@ -460,17 +466,17 @@ export default function AdminPage() {
               <thead className="bg-gray-50 border-b border-gray-100">
                 <tr>
                   <th className={TH}>#</th>
-                  <th className={TH}>Title</th>
-                  <th className={TH}>Author</th>
-                  <th className={TH}>Status</th>
-                  <th className={TH}>Created</th>
-                  <th className={TH}>Actions</th>
+                  <th className={TH}>{t('page.blogs.columns.title')}</th>
+                  <th className={TH}>{t('page.blogs.columns.author')}</th>
+                  <th className={TH}>{t('page.blogs.columns.status')}</th>
+                  <th className={TH}>{t('page.blogs.columns.created')}</th>
+                  <th className={TH}>{t('page.blogs.columns.actions')}</th>
                 </tr>
               </thead>
               <tbody>
                 {blogs.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-12 text-center text-sm text-gray-400">No blog posts found</td>
+                    <td colSpan={6} className="px-4 py-12 text-center text-sm text-gray-400">{t('page.blogs.empty')}</td>
                   </tr>
                 ) : blogs.map((blog, idx) => (
                   <tr
@@ -485,13 +491,13 @@ export default function AdminPage() {
                     </td>
                     <td className={`${TD} text-gray-500`}>{blog.author?.username || '—'}</td>
                     <td className={TD}><StatusBadge status={blog.status} /></td>
-                    <td className={`${TD} text-gray-400`}>{formatDate(blog.created_at)}</td>
+                    <td className={`${TD} text-gray-400`}>{formatDate(blog.created_at, i18n.language)}</td>
                     <td className={TD}>
                       <div className="flex items-center gap-0.5">
                         <button
                           onClick={() => setDetailBlog(blog)}
                           className="p-1.5 rounded-md text-gray-300 hover:text-blue-500 hover:bg-blue-50 transition-colors"
-                          title="View details"
+                          title={t('page.actions.viewDetails')}
                         >
                           <Eye className="size-4" />
                         </button>
@@ -499,7 +505,7 @@ export default function AdminPage() {
                           <button
                             onClick={() => handleBlogStatus(blog.id, 'approved')}
                             className="p-1.5 rounded-md text-gray-300 hover:text-green-600 hover:bg-green-50 transition-colors"
-                            title="Approve"
+                            title={t('page.actions.approve')}
                           >
                             <Check className="size-4" />
                           </button>
@@ -508,7 +514,7 @@ export default function AdminPage() {
                           <button
                             onClick={() => handleBlogStatus(blog.id, 'rejected')}
                             className="p-1.5 rounded-md text-gray-300 hover:text-red-500 hover:bg-red-50 transition-colors"
-                            title="Reject"
+                            title={t('page.actions.reject')}
                           >
                             <X className="size-4" />
                           </button>

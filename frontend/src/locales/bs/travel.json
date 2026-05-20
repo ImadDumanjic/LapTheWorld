@@ -1,0 +1,27 @@
+{
+  "landing": {
+    "eyebrow": "Formula 1 · Vodič za trkački vikend 2026",
+    "titleTop": "Vaša startna pozicija.",
+    "titleBottom": "Vaše putovanje.",
+    "subtitle": "Svaki trkački vikend je priča koja čeka da bude napisana. Odaberi svoju Grand Prix utrku i počni planirati.",
+    "round": "Runda {{n}}",
+    "nextRace": "Sljedeća trka",
+    "viewGuide": "Vidi vodič →",
+    "comingSoon": "Vodič uskoro",
+    "seasonRounds": "Sezona {{season}} · {{count}} rundi",
+    "status": {
+      "loading": "Učitavanje podataka o sezoni…",
+      "errorTitle": "Nije moguće učitati vodiče",
+      "errorLabel": "F1 Kalendar",
+      "errorMessage": "Nije moguće učitati kalendar trka. Molimo pokušajte ponovo."
+    }
+  },
+  "guide": {
+    "notFound": {
+      "eyebrow": "GP vodič za putovanje",
+      "title": "Vodič nije pronađen",
+      "description": "Ne postoji turistički vodič za \"{{slug}}\". Provjeri URL ili se vrati na početnu.",
+      "backToHome": "Nazad na početnu"
+    }
+  }
+}

@@ -4,7 +4,7 @@ const GUIDE_CACHE_HEADER = 'public, max-age=300, stale-while-revalidate=600'
 
 export async function getGuidesHandler(req, res) {
   try {
-    const guides = await getAllGuides()
+    const guides = await getAllGuides(req.query.lang)
     res.set('Cache-Control', GUIDE_CACHE_HEADER)
     res.json(guides)
   } catch (err) {
@@ -15,7 +15,7 @@ export async function getGuidesHandler(req, res) {
 
 export async function getGuideBySlugHandler(req, res) {
   try {
-    const guide = await getGuideBySlug(req.params.slug)
+    const guide = await getGuideBySlug(req.params.slug, req.query.lang)
     if (!guide) return res.status(404).json({ message: 'Guide not found' })
     res.set('Cache-Control', GUIDE_CACHE_HEADER)
     res.json(guide)

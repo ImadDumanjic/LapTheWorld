@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import blogHeroBanner from '../assets/BlogHeroBanner.webp'
 import BlogCreateModal from '../components/blog/BlogCreateModal'
 import BlogPreviewModal from '../components/blog/BlogPreviewModal'
@@ -10,6 +11,7 @@ import { useBlogs } from '../hooks/useBlogs'
 
 function AuthRequiredModal({ onClose }) {
   const navigate = useNavigate()
+  const { t } = useTranslation('blog')
 
   const handleRegister = () => {
     onClose()
@@ -38,7 +40,7 @@ function AuthRequiredModal({ onClose }) {
         {/* Close */}
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t('close', { ns: 'common' })}
           className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full transition-colors duration-200"
           style={{ color: 'rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}
           onMouseEnter={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.75)'; e.currentTarget.style.background = 'rgba(255,255,255,0.08)' }}
@@ -62,14 +64,15 @@ function AuthRequiredModal({ onClose }) {
         </div>
 
         <p className="text-[10px] font-extrabold tracking-[3.5px] uppercase mb-2" style={{ color: 'rgba(44,83,100,0.9)' }}>
-          Members Only
+          {t('authRequired.title')}
         </p>
         <h2 className="font-extrabold uppercase leading-tight mb-3" style={{ fontSize: 22, color: '#fff', letterSpacing: '0.5px' }}>
-          Sign in to<br />Start Writing
+          {t('authRequired.subtitle').split('\n').map((line, i, arr) => (
+            <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
+          ))}
         </h2>
         <p className="text-[13px] leading-relaxed mb-7" style={{ color: 'rgba(255,255,255,0.42)' }}>
-          Only registered LapTheWorld members can write and publish stories. Join our community
-          of F1 fans to share trackside moments, race analysis, and more.
+          {t('authRequired.description')}
         </p>
 
         <div className="flex flex-col gap-3">
@@ -80,7 +83,7 @@ function AuthRequiredModal({ onClose }) {
             onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 28px rgba(44,83,100,0.55)'; e.currentTarget.style.transform = 'translateY(-1px)' }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = ''; e.currentTarget.style.transform = '' }}
           >
-            Register Now
+            {t('authRequired.register')}
           </button>
           <button
             onClick={onClose}
@@ -89,7 +92,7 @@ function AuthRequiredModal({ onClose }) {
             onMouseEnter={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.65)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.16)' }}
             onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.38)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)' }}
           >
-            Maybe Later
+            {t('authRequired.maybeLater')}
           </button>
         </div>
       </div>
@@ -104,6 +107,7 @@ export default function BlogPage() {
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [previewBlog,     setPreviewBlog]     = useState(null)
   const blogSectionRef = useRef(null)
+  const { t } = useTranslation('blog')
 
   const isLoggedIn = !!localStorage.getItem('userId')
   const { data, loading, error, page, setPage, refresh } = useBlogs(1)
@@ -170,27 +174,26 @@ export default function BlogPage() {
               {/* Eyebrow */}
               <p className="flex items-center gap-3 text-[10px] font-extrabold tracking-[4px] uppercase mb-5" style={{ color: 'rgba(100,168,200,0.75)' }}>
                 <span aria-hidden="true" style={{ display: 'inline-block', width: 28, height: 1.5, borderRadius: 2, background: 'rgba(44,83,100,0.8)', flexShrink: 0 }} />
-                Dare the Stories
+                {t('page.eyebrow')}
               </p>
 
               {/* Headline */}
               <h1
-                className="font-extrabold uppercase leading-none mb-6"
-                style={{ fontSize: 'clamp(52px, 8vw, 94px)', letterSpacing: '-0.5px', lineHeight: 0.92 }}
+                className="font-extrabold uppercase mb-6"
+                style={{ fontSize: 'clamp(52px, 8vw, 94px)', letterSpacing: '-0.5px', lineHeight: 1.04 }}
               >
-                <span className="block text-white">Every Lap</span>
+                <span className="block text-white">{t('page.headlineTop')}</span>
                 <span
-                  className="block mt-1"
+                  className="block mt-2"
                   style={{ background: 'linear-gradient(135deg, #5ab3d4 0%, #2C5364 55%, #7dcae3 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
                 >
-                  Has a Story
+                  {t('page.headlineBottom')}
                 </span>
               </h1>
 
               {/* Subtitle */}
               <p className="text-[14px] leading-relaxed mb-9 max-w-[380px]" style={{ color: 'rgba(255,255,255,0.48)' }}>
-                Share your trackside moments, debate race strategies, and relive
-                every overtake with fans who live and breathe Formula&nbsp;1.
+                {t('page.subtitle')}
               </p>
 
               {/* CTAs */}
@@ -202,7 +205,7 @@ export default function BlogPage() {
                   onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 30px rgba(44,83,100,0.65)'; e.currentTarget.style.transform = 'translateY(-2px)' }}
                   onMouseLeave={e => { e.currentTarget.style.boxShadow = ''; e.currentTarget.style.transform = '' }}
                 >
-                  Start Writing
+                  {t('page.ctaWrite')}
                 </button>
                 <button
                   onClick={handleExplore}
@@ -211,7 +214,7 @@ export default function BlogPage() {
                   onMouseEnter={e => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.38)'; e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; e.currentTarget.style.transform = 'translateY(-2px)' }}
                   onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.58)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.18)'; e.currentTarget.style.background = 'transparent'; e.currentTarget.style.transform = '' }}
                 >
-                  Explore
+                  {t('page.ctaExplore')}
                 </button>
                 {isLoggedIn && (
                   <Link
@@ -221,7 +224,7 @@ export default function BlogPage() {
                     onMouseEnter={e => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.38)'; e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; e.currentTarget.style.transform = 'translateY(-2px)' }}
                     onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.58)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.18)'; e.currentTarget.style.background = 'transparent'; e.currentTarget.style.transform = '' }}
                   >
-                    My Blog Posts
+                    {t('page.ctaMyBlogs')}
                   </Link>
                 )}
               </div>
@@ -242,10 +245,10 @@ export default function BlogPage() {
           <div className="mb-8">
             <p className="flex items-center gap-2 text-[11px] font-extrabold tracking-[4px] uppercase mb-3" style={{ color: 'rgba(100,168,200,0.6)' }}>
               <span aria-hidden="true" style={{ display: 'inline-block', width: 20, height: 1.5, borderRadius: 2, background: 'rgba(44,83,100,0.7)' }} />
-              Community Stories
+              {t('page.sectionHeadingTop')}
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-[2px]">
-              From the Grid
+              {t('page.sectionHeadingBottom')}
             </h2>
           </div>
 

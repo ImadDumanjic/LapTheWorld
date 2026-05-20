@@ -1,4 +1,7 @@
+import { useTranslation } from 'react-i18next'
+
 export default function OverlayPanel({ isRegister }) {
+  const { t } = useTranslation('auth')
   const clipPath = isRegister
     ? 'polygon(0 0, 60% 0, 15% 100%, 0 100%)'
     : 'polygon(85% 0, 100% 0, 100% 100%, 40% 100%)'
@@ -29,10 +32,10 @@ export default function OverlayPanel({ isRegister }) {
         }`}
       >
         <h3 className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-[4px] uppercase leading-[1.15] mb-[14px] [text-shadow:0_2px_16px_rgba(0,0,0,0.2)]">
-          Welcome Back
+          {t('overlay.welcomeBack')}
         </h3>
         <p className="text-xs md:text-sm lg:text-base opacity-[0.82] max-w-[185px] leading-[1.6]">
-          Sign in to continue your journey
+          {t('overlay.signInToContinue')}
         </p>
       </div>
 
@@ -42,10 +45,10 @@ export default function OverlayPanel({ isRegister }) {
         }`}
       >
         <h3 className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-[4px] uppercase leading-[1.15] mb-[14px] [text-shadow:0_2px_16px_rgba(0,0,0,0.2)]">
-          Join the Grid
+          {t('overlay.joinTheGrid')}
         </h3>
         <p className="text-xs md:text-sm lg:text-base opacity-[0.82] max-w-[185px] leading-[1.6]">
-          Create your account and start planning your ultimate race weekend
+          {t('overlay.createAccountText')}
         </p>
       </div>
     </div>

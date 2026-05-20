@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
+import { useTranslation } from 'react-i18next'
 import InputField from '../ui/InputField'
 import Button from '../ui/Button'
 import { useAuth } from '../../hooks/useAuth'
+import { translateError } from '../../utils/translateError'
 import ForgotPasswordModal from './ForgotPasswordModal'
 import GoogleSignIn from './GoogleSignIn'
 
@@ -37,6 +39,7 @@ export default function LoginForm({ onSwitch, isRegister }) {
   const [showForgotModal, setShowForgotModal] = useState(false)
   const { login, googleLogin, loading } = useAuth()
   const navigate = useNavigate()
+  const { t } = useTranslation('auth')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -44,10 +47,10 @@ export default function LoginForm({ onSwitch, isRegister }) {
       await login({ email, password })
       setEmail('')
       setPassword('')
-      toast.success('Welcome back!')
+      toast.success(t('login.welcomeBack'))
       navigate('/landing')
     } catch (err) {
-      toast.error(err.message || 'Login failed')
+      toast.error(translateError(t, err.message) || t('login.failed'))
     }
   }
 
@@ -61,11 +64,11 @@ export default function LoginForm({ onSwitch, isRegister }) {
             : 'opacity-100 pointer-events-auto [transition:opacity_0.25s_ease-in-out_0.3s]'
         }`}
       >
-        <h2 className="text-white text-2xl font-bold tracking-[3px] uppercase mb-[30px]">Login</h2>
+        <h2 className="text-white text-2xl font-bold tracking-[3px] uppercase mb-[30px]">{t('login.title')}</h2>
 
         <InputField
           type="email"
-          placeholder="Email"
+          placeholder={t('login.emailPlaceholder')}
           autoComplete="email"
           icon={<EmailIcon />}
           value={email}
@@ -73,7 +76,7 @@ export default function LoginForm({ onSwitch, isRegister }) {
         />
         <InputField
           type={showPw ? 'text' : 'password'}
-          placeholder="Password"
+          placeholder={t('login.passwordPlaceholder')}
           autoComplete="current-password"
           icon={<LockIcon />}
           value={password}
@@ -86,7 +89,7 @@ export default function LoginForm({ onSwitch, isRegister }) {
                 className="bg-transparent border-0 text-white/35 cursor-pointer p-0 flex items-center transition-colors duration-200 hover:text-white/70"
                 onClick={() => setShowPw(v => !v)}
                 tabIndex={-1}
-                aria-label={showPw ? 'Hide password' : 'Show password'}
+                aria-label={showPw ? t('login.hidePassword') : t('login.showPassword')}
               >
                 <EyeIcon show={showPw} />
               </button>
@@ -95,41 +98,41 @@ export default function LoginForm({ onSwitch, isRegister }) {
                 className="bg-transparent border-0 text-[#5b8fa8] opacity-60 text-[11px] font-[inherit] cursor-pointer p-0 whitespace-nowrap transition-opacity duration-200 hover:opacity-100 hover:underline"
                 onClick={() => setShowForgotModal(true)}
               >
-                Forgot password?
+                {t('login.forgotPassword')}
               </button>
             </span>
           }
         />
 
         <Button type="submit" disabled={loading}>
-          {loading ? 'Logging in…' : 'Login'}
+          {loading ? t('login.submitting') : t('login.submit')}
         </Button>
 
         <div className="w-full mt-[22px]">
           <GoogleSignIn
             googleLogin={googleLogin}
-            onSuccess={() => { toast.success('Welcome back!'); navigate('/landing') }}
-            onError={(msg) => toast.error(msg || 'Google sign-in failed')}
+            onSuccess={() => { toast.success(t('login.welcomeBack')); navigate('/landing') }}
+            onError={(msg) => toast.error(translateError(t, msg) || t('login.failed'))}
           />
         </div>
 
         <p className="text-white/40 text-[13px] mt-7 text-center">
-          Don't have an account?{' '}
+          {t('login.noAccount')}{' '}
           <button
             type="button"
             className="bg-transparent border-0 text-[#5b8fa8] cursor-pointer text-[13px] font-[inherit] p-0 transition-colors duration-200 hover:text-[#7ab3c8] hover:underline"
             onClick={onSwitch}
           >
-            Sign Up
+            {t('login.signUp')}
           </button>
         </p>
-        <div className="text-[12px] text-white/25 mt-[18px] tracking-wider">── or ──</div>
+        <div className="text-[12px] text-white/25 mt-[18px] tracking-wider">{t('login.orDivider')}</div>
         <button
           type="button"
           className="bg-transparent border-0 text-[#5b8fa8] opacity-70 text-[13px] font-[inherit] cursor-pointer p-0 mt-[18px] ml-[7px] transition-opacity duration-200 hover:opacity-100"
           onClick={() => navigate('/landing')}
         >
-          Continue as Guest →
+          {t('login.continueAsGuest')}
         </button>
       </form>
 

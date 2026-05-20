@@ -1,16 +1,18 @@
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import GallerySection from '../components/landing/GallerySection'
 import VerticalTitle from '../components/landing/VerticalTitle'
 
 export default function LandingPage() {
   const navigate   = useNavigate()
+  const { t } = useTranslation('common')
   const isLoggedIn = !!localStorage.getItem('userId')
 
   return (
     <div className="bg-page-gradient h-svh overflow-y-auto flex flex-col justify-start sm:justify-center">
       {isLoggedIn && (
         <button
-          aria-label="Go to profile"
+          aria-label={t('nav.goToProfile')}
           onClick={() => navigate('/profile')}
           className="hidden sm:flex"
           style={{

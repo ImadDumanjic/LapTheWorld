@@ -1,18 +1,9 @@
 import { useState, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { createBlog } from '../../services/blogService'
 
 const MAX_IMAGE_SIZE = 8 * 1024 * 1024
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
-
-function validateImageFile(file) {
-  if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-    return 'Only JPEG, PNG, WEBP, or GIF images are allowed'
-  }
-  if (file.size > MAX_IMAGE_SIZE) {
-    return 'Image must be 8 MB or smaller'
-  }
-  return null
-}
 
 const XIcon = () => (
   <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -38,6 +29,13 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
   const [error,        setError]        = useState(null)
   const [submitted,    setSubmitted]    = useState(false)
   const fileInputRef = useRef(null)
+  const { t } = useTranslation('blog')
+
+  const validateImageFile = (file) => {
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) return t('create.errors.imageType')
+    if (file.size > MAX_IMAGE_SIZE) return t('create.errors.imageSize')
+    return null
+  }
 
   const handleImageChange = (e) => {
     const file = e.target.files?.[0]
@@ -77,7 +75,7 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (!title.trim() || !content.trim()) {
-      setError('Title and content are required')
+      setError(t('create.errors.titleAndContent'))
       return
     }
     setLoading(true)
@@ -119,7 +117,7 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
         {/* Close */}
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t('close', { ns: 'common' })}
           className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full transition-colors duration-200"
           style={{ color: 'rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}
           onMouseEnter={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.75)'; e.currentTarget.style.background = 'rgba(255,255,255,0.08)' }}
@@ -139,17 +137,17 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </div>
-            <p className="text-[10px] font-extrabold tracking-[3.5px] uppercase mb-2" style={{ color: 'rgba(44,83,100,0.9)' }}>Submitted</p>
-            <h2 className="font-extrabold uppercase mb-3" style={{ fontSize: 20, color: '#fff', letterSpacing: '0.5px' }}>Story Received!</h2>
+            <p className="text-[10px] font-extrabold tracking-[3.5px] uppercase mb-2" style={{ color: 'rgba(44,83,100,0.9)' }}>{t('create.success.eyebrow')}</p>
+            <h2 className="font-extrabold uppercase mb-3" style={{ fontSize: 20, color: '#fff', letterSpacing: '0.5px' }}>{t('create.success.title')}</h2>
             <p className="text-[13px] leading-relaxed mb-7" style={{ color: 'rgba(255,255,255,0.45)' }}>
-              Your story has been submitted and is now awaiting admin review. You will receive an email once it has been approved or rejected.
+              {t('create.success.description')}
             </p>
             <button
               onClick={onClose}
               className="py-3 px-8 rounded-[50px] text-white text-[11px] font-extrabold uppercase tracking-[2px] transition-all duration-300 cursor-pointer"
               style={{ background: 'linear-gradient(135deg, #3d7a96, #2C5364, #1a3340)' }}
             >
-              Close
+              {t('create.success.close')}
             </button>
           </div>
         ) : (
@@ -157,10 +155,10 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
 
         {/* Header */}
         <p className="text-[10px] font-extrabold tracking-[3.5px] uppercase mb-2" style={{ color: 'rgba(44,83,100,0.9)' }}>
-          New Post
+          {t('create.eyebrow')}
         </p>
         <h2 className="font-extrabold uppercase mb-6" style={{ fontSize: 22, color: '#fff', letterSpacing: '0.5px' }}>
-          Write Your Story
+          {t('create.title')}
         </h2>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -168,7 +166,7 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
           {/* Cover image upload */}
           <div>
             <label className="block text-[10px] font-extrabold uppercase tracking-[2.5px] mb-2" style={{ color: 'rgba(255,255,255,0.4)' }}>
-              Cover Image
+              {t('create.coverImageLabel')}
             </label>
             <div
               className="relative rounded-xl overflow-hidden cursor-pointer transition-all duration-200"
@@ -181,7 +179,7 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
               onDrop={handleDrop}
               onDragOver={e => e.preventDefault()}
               onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(44,83,100,0.7)'; e.currentTarget.style.background = 'rgba(44,83,100,0.1)' }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = imagePreview ? 'rgba(44,83,100,0.4)' : 'rgba(44,83,100,0.4)'; e.currentTarget.style.background = 'rgba(44,83,100,0.06)' }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(44,83,100,0.4)'; e.currentTarget.style.background = 'rgba(44,83,100,0.06)' }}
             >
               {imagePreview ? (
                 <>
@@ -199,7 +197,7 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
                 <div className="h-full flex flex-col items-center justify-center gap-2">
                   <ImageIcon />
                   <p className="text-[11px]" style={{ color: 'rgba(255,255,255,0.3)' }}>
-                    Click or drag &amp; drop to upload cover image
+                    {t('create.coverImageHint')}
                   </p>
                 </div>
               )}
@@ -217,7 +215,7 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
           <div>
             <div className="flex items-center justify-between mb-2">
               <label className="block text-[10px] font-extrabold uppercase tracking-[2.5px]" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                Title
+                {t('create.titleLabel')}
               </label>
               <span
                 className="text-[10px] font-extrabold tabular-nums"
@@ -230,7 +228,7 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
               type="text"
               value={title}
               onChange={e => setTitle(e.target.value)}
-              placeholder="Give your story a headline..."
+              placeholder={t('create.titlePlaceholder')}
               maxLength={200}
               className="w-full rounded-xl px-4 py-3 text-[14px] text-white placeholder-white/20 outline-none transition-all duration-200"
               style={{
@@ -246,7 +244,7 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
           <div>
             <div className="flex items-center justify-between mb-2">
               <label className="block text-[10px] font-extrabold uppercase tracking-[2.5px]" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                Story
+                {t('create.storyLabel')}
               </label>
               <span
                 className="text-[10px] font-extrabold tabular-nums"
@@ -258,7 +256,7 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
             <textarea
               value={content}
               onChange={e => setContent(e.target.value)}
-              placeholder="Share your race weekend experience, insights, and moments..."
+              placeholder={t('create.storyPlaceholder')}
               rows={7}
               maxLength={10000}
               className="w-full rounded-xl px-4 py-3 text-[14px] text-white placeholder-white/20 outline-none resize-none transition-all duration-200"
@@ -288,7 +286,7 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
               onMouseEnter={e => { if (!loading) { e.currentTarget.style.boxShadow = '0 0 28px rgba(44,83,100,0.55)'; e.currentTarget.style.transform = 'translateY(-1px)' } }}
               onMouseLeave={e => { e.currentTarget.style.boxShadow = ''; e.currentTarget.style.transform = '' }}
             >
-              {loading ? 'Submitting…' : 'Submit for Review'}
+              {loading ? t('create.submitting') : t('create.submit')}
             </button>
             <button
               type="button"
@@ -298,7 +296,7 @@ export default function BlogCreateModal({ onClose, onSuccess }) {
               onMouseEnter={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.65)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.16)' }}
               onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.35)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)' }}
             >
-              Cancel
+              {t('create.cancel')}
             </button>
           </div>
 

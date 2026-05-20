@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "scroll": "SCROLL"
+  },
+  "circuitInfo": {
+    "laps": "Krugovi",
+    "circuitLength": "Dužina staze",
+    "drsZones": "DRS Zones",
+    "firstGP": "Prva utrka",
+    "fallback": "Informacije o stazi"
+  },
+  "weather": {
+    "title": "Prognoza za trkački vikend",
+    "unavailable": "Prognoza privremeno nedostupna",
+    "past": "Trkački vikend je završio",
+    "tooEarly": "Prognoza dostupna od {{date}}",
+    "generic": "Prognoza nedostupna"
+  },
+  "whereToStay": {
+    "title": "Gdje odsjesti"
+  },
+  "guide": {
+    "title": "Vodič za trkački vikend",
+    "chapter": "Poglavlje {{n}}",
+    "hide": "Sakrij",
+    "tips": "{{count}} savjeta"
+  },
+  "voiceAssistant": {
+    "speaking": "Govori...",
+    "listening": "Sluša...",
+    "getMoreInfo": "Saznaj više",
+    "startAssistant": "Pokrenite glasovnog asistenta",
+    "stopAssistant": "Zaustavite glasovnog asistenta",
+    "micError": "Pristup mikrofonu je potreban za korištenje glasovnog asistenta",
+    "notSupported": "Glasovni asistent nije podržan u ovom pregledaču",
+    "connectionFailed": "Spajanje nije uspjelo. Molimo pokušajte ponovo."
+  },
+  "customPlan": {
+    "tooltip": "Kreirajte vlastiti plan",
+    "ariaLabel": "Kreirajte vlastiti plan"
+  }
+}

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 
 const GoogleIcon = () => (
   <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -12,6 +13,7 @@ const GoogleIcon = () => (
 
 export default function GoogleSignIn({ onSuccess, onError, googleLogin }) {
   const buttonDiv = useRef(null)
+  const { t } = useTranslation('auth')
 
   useEffect(() => {
     const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
@@ -56,7 +58,7 @@ export default function GoogleSignIn({ onSuccess, onError, googleLogin }) {
     <div className="relative w-full">
       <div className="w-full py-3 rounded-[50px] border border-white/20 bg-white/5 text-white text-[13px] font-extrabold tracking-[2px] uppercase flex items-center justify-center gap-2 pointer-events-none select-none">
         <GoogleIcon />
-        Continue with Google
+        {t('google.continueWithGoogle')}
       </div>
       <div
         ref={buttonDiv}

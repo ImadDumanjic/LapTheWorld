@@ -1,0 +1,24 @@
+{
+  "page": {
+    "title": "Šampionat",
+    "eyebrowSeason": "Formula 1 · Sezona {{season}}",
+    "eyebrowDefault": "Formula 1 · Trenutna sezona"
+  },
+  "tabs": {
+    "drivers": "Drivers",
+    "constructors": "Constructors"
+  },
+  "columns": {
+    "position": "#",
+    "driver": "Vozač",
+    "nationality": "Nacionalnost",
+    "team": "Tim",
+    "points": "Bodovi",
+    "wins": "Pobjede",
+    "constructor": "Konstruktor"
+  },
+  "status": {
+    "loading": "Učitavanje poretka…",
+    "errorTitle": "Nije moguće učitati poredak"
+  }
+}

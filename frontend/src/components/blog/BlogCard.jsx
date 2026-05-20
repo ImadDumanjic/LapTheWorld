@@ -1,19 +1,17 @@
+import { useTranslation } from 'react-i18next'
 import { getBlogImageUrl } from '../../services/blogService'
+import { formatShortDate } from '../../utils/format'
 
-function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString('en-GB', {
-    day: 'numeric', month: 'short', year: 'numeric',
-  })
-}
-
-function authorName(author) {
-  if (!author) return 'Anonymous'
+function authorName(author, anonymous) {
+  if (!author) return anonymous
   const full = [author.firstName, author.lastName].filter(Boolean).join(' ')
   return full || author.username
 }
 
 export default function BlogCard({ blog, onClick }) {
   const imageUrl = getBlogImageUrl(blog.image_url)
+  const { t, i18n } = useTranslation('common')
+  const anon = t('anonymous')
 
   return (
     <article
@@ -44,7 +42,6 @@ export default function BlogCard({ blog, onClick }) {
             style={{ background: 'linear-gradient(135deg, #0F2027 0%, #1a3d50 50%, #2C5364 100%)' }}
           />
         )}
-        {/* Subtle bottom fade into card */}
         <div
           className="absolute inset-0"
           style={{ background: 'linear-gradient(to top, rgba(15,32,39,0.7) 0%, transparent 50%)' }}
@@ -72,14 +69,14 @@ export default function BlogCard({ blog, onClick }) {
             className="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-extrabold uppercase flex-shrink-0"
             style={{ background: 'linear-gradient(135deg, #3d7a96, #2C5364)', color: '#fff' }}
           >
-            {authorName(blog.author).charAt(0)}
+            {authorName(blog.author, anon).charAt(0)}
           </div>
           <div className="min-w-0">
             <p className="text-[10px] font-extrabold text-white/60 truncate">
-              {authorName(blog.author)}
+              {authorName(blog.author, anon)}
             </p>
             <p className="text-[9px] uppercase tracking-[1.5px]" style={{ color: 'rgba(255,255,255,0.25)' }}>
-              {formatDate(blog.created_at)}
+              {formatShortDate(blog.created_at, i18n.language)}
             </p>
           </div>
         </div>

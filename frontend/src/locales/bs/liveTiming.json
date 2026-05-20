@@ -1,0 +1,47 @@
+{
+  "page": {
+    "eyebrow": "Formula 1 · Podaci o live sesiji",
+    "title": "Live Timing"
+  },
+  "table": {
+    "headers": {
+      "pos": "POS",
+      "driver": "DRIVER",
+      "team": "TEAM",
+      "gap": "GAP",
+      "lastLap": "LAST LAP",
+      "bestLap": "BEST LAP",
+      "tyre": "TYRE",
+      "pits": "PITS"
+    },
+    "fastest": "FASTEST",
+    "pit": "PIT",
+    "leader": "Leader"
+  },
+  "weather": {
+    "trackTemp": "TRACK TEMP",
+    "airTemp": "AIR TEMP",
+    "humidity": "HUMIDITY",
+    "rainfall": "RAINFALL",
+    "windSpeed": "WIND SPEED",
+    "yes": "Da",
+    "no": "Ne"
+  },
+  "badge": {
+    "live": "LIVE",
+    "noSession": "NO ACTIVE SESSION"
+  },
+  "session": {
+    "waiting": "Čekanje na podatke o vremenima…",
+    "updateNote": "Ažurira se svakih 5s · putem F1 Live Timing",
+    "lap": "LAP {{n}} / {{total}}",
+    "noSessionTitle": "Trenutno nema aktivne sesije",
+    "noSessionDescription": "Live timing podaci pojavit će se automatski kada F1 sesija počne.",
+    "lastSession": "Posljednja sesija:",
+    "checkingInterval": "Provjera nove sesije svakih 5 minuta"
+  },
+  "error": {
+    "message": "Greška pri spajanju s timing servisom",
+    "retry": "Pokušaj ponovo"
+  }
+}

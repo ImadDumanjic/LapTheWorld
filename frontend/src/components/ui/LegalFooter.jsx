@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 export default function LegalFooter() {
+  const { t } = useTranslation('common')
   return (
     <footer style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
       <div
@@ -12,12 +14,12 @@ export default function LegalFooter() {
           style={{ padding: '20px 0', gap: '10px' }}
         >
           <span className="sm:-ml-[45px]" style={{ fontSize: 11, color: 'rgba(255,255,255,0.2)', letterSpacing: '0.04em' }}>
-            © {new Date().getFullYear()} LapTheWorld. All rights reserved.
+            © {new Date().getFullYear()} LapTheWorld. {t('footer.allRightsReserved')}
           </span>
           <div className="sm:-mr-[40px]" style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
             {[
-              { label: 'Privacy Policy', to: '/privacy' },
-              { label: 'Terms of Service', to: '/terms' },
+              { label: t('footer.privacyPolicy'), to: '/privacy' },
+              { label: t('footer.termsOfService'), to: '/terms' },
             ].map(({ label, to }) => (
               <Link
                 key={to}

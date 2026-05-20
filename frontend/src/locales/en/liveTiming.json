@@ -1,0 +1,47 @@
+{
+  "page": {
+    "eyebrow": "Formula 1 · Live Session Data",
+    "title": "Live Timing"
+  },
+  "table": {
+    "headers": {
+      "pos": "POS",
+      "driver": "DRIVER",
+      "team": "TEAM",
+      "gap": "GAP",
+      "lastLap": "LAST LAP",
+      "bestLap": "BEST LAP",
+      "tyre": "TYRE",
+      "pits": "PITS"
+    },
+    "fastest": "FASTEST",
+    "pit": "PIT",
+    "leader": "Leader"
+  },
+  "weather": {
+    "trackTemp": "TRACK TEMP",
+    "airTemp": "AIR TEMP",
+    "humidity": "HUMIDITY",
+    "rainfall": "RAINFALL",
+    "windSpeed": "WIND SPEED",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "badge": {
+    "live": "LIVE",
+    "noSession": "NO ACTIVE SESSION"
+  },
+  "session": {
+    "waiting": "Waiting for timing data…",
+    "updateNote": "Updates every 5s · via F1 Live Timing",
+    "lap": "LAP {{n}} / {{total}}",
+    "noSessionTitle": "No Session Currently Active",
+    "noSessionDescription": "Live timing will appear here automatically when a Formula 1 session begins.",
+    "lastSession": "Last session:",
+    "checkingInterval": "Checking for new session every 5 minutes"
+  },
+  "error": {
+    "message": "Failed to connect to timing service",
+    "retry": "Retry"
+  }
+}

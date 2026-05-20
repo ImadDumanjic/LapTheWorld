@@ -1,0 +1,99 @@
+{
+  "page": {
+    "eyebrow": "Usudi se na priče",
+    "headlineTop": "Svaki krug",
+    "headlineBottom": "Ima svoju priču",
+    "subtitle": "Podijeli trenutke uz stazu, raspravljaj o strategijama trka i ponovo proživljava svaki preticaj s navijačima koji žive i dišu Formula 1.",
+    "ctaWrite": "Počni pisati",
+    "ctaExplore": "Istraži",
+    "ctaMyBlogs": "Moji blog postovi",
+    "sectionHeadingTop": "Priče zajednice",
+    "sectionHeadingBottom": "Sa staze"
+  },
+  "authRequired": {
+    "title": "Samo za članove",
+    "subtitle": "Prijavi se i\npočni pisati",
+    "description": "Samo registrovani članovi LapTheWorld platforme mogu pisati i objavljivati priče. Pridruži se zajednici F1 navijača i podijeli trenutke uz stazu, analize trka i još mnogo toga.",
+    "register": "Registruj se",
+    "maybeLater": "Možda kasnije"
+  },
+  "list": {
+    "loading": "Učitavanje priča…",
+    "errorTitle": "Nije moguće učitati priče",
+    "empty": {
+      "eyebrow": "Još nema priča",
+      "description": "Budite prvi koji će podijeliti priču s trkačkog vikenda."
+    }
+  },
+  "featured": {
+    "badge": "Istaknuta priča"
+  },
+  "create": {
+    "eyebrow": "Nova objava",
+    "title": "Napiši svoju priču",
+    "coverImageLabel": "Naslovna slika",
+    "coverImageHint": "Klikni ili prevuci datoteku za učitavanje naslovne slike",
+    "titleLabel": "Naslov",
+    "titlePlaceholder": "Daj svojoj priči naslov…",
+    "storyLabel": "Priča",
+    "storyPlaceholder": "Podijeli iskustvo s trkačkog vikenda, uvide i trenutke…",
+    "submit": "Pošalji na pregled",
+    "submitting": "Slanje…",
+    "cancel": "Odustani",
+    "success": {
+      "eyebrow": "Poslano",
+      "title": "Priča primljena!",
+      "description": "Vaša priča je poslana i čeka pregled admina. Primit ćete email kada bude odobrena ili odbijena.",
+      "close": "Zatvori"
+    },
+    "errors": {
+      "titleAndContent": "Naslov i sadržaj su obavezni",
+      "imageType": "Dozvoljeni su samo JPEG, PNG, WEBP ili GIF formati",
+      "imageSize": "Slika mora biti manja od 8 MB"
+    }
+  },
+  "edit": {
+    "eyebrow": "Uredi objavu",
+    "title": "Ažuriraj svoju priču",
+    "coverImageLabel": "Naslovna slika",
+    "coverImageHint": "Klikni ili prevuci datoteku za učitavanje naslovne slike",
+    "titleLabel": "Naslov",
+    "titlePlaceholder": "Daj svojoj priči naslov…",
+    "storyLabel": "Priča",
+    "storyPlaceholder": "Podijeli iskustvo s trkačkog vikenda, uvide i trenutke…",
+    "save": "Spremi i ponovo pošalji",
+    "saving": "Snimanje…",
+    "cancel": "Odustani",
+    "success": {
+      "eyebrow": "Ažurirano",
+      "title": "Izmjene poslane!",
+      "description": "Vaše izmjene su sačuvane i ponovo poslane na pregled admina. Primit ćete email kada objava bude odobrena ili odbijena.",
+      "close": "Zatvori"
+    },
+    "errors": {
+      "titleAndContent": "Naslov i sadržaj su obavezni"
+    }
+  },
+  "myBlogs": {
+    "eyebrow": "Vaše priče",
+    "title": "Moji blog postovi",
+    "subtitle": "Upravljaj poslanim objavama i prati status pregleda.",
+    "status": {
+      "pendingReview": "Na čekanju",
+      "approved": "Odobreno",
+      "rejected": "Odbijeno",
+      "draft": "Nacrt"
+    },
+    "empty": {
+      "title": "Još nema priča",
+      "description": "Još niste poslali nijedan blog post.",
+      "cta": "Počni pisati"
+    },
+    "actions": {
+      "edit": "Uredi",
+      "delete": "Obriši",
+      "confirm": "Obriši",
+      "cancel": "Odustani"
+    }
+  }
+}

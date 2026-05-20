@@ -1,0 +1,75 @@
+{
+  "loading": "Učitavanje…",
+  "error": "Nešto je pošlo naopako. Molimo pokušajte ponovo.",
+  "retry": "Pokušaj ponovo",
+  "close": "Zatvori",
+  "cancel": "Odustani",
+  "save": "Spremi",
+  "anonymous": "Anonimno",
+  "pts": "bod.",
+  "errors": {
+    "generic": "Nešto je pošlo naopako. Molimo pokušajte ponovo.",
+    "invalidCredentials": "Pogrešan email ili lozinka",
+    "accountLocked": "Račun je zaključan. Pokušajte ponovo za {{minutes}} minuta.",
+    "emailAlreadyExists": "Račun s ovom email adresom već postoji",
+    "usernameTaken": "Korisničko ime je zauzeto",
+    "userNotFound": "Nije pronađen račun s tom email adresom",
+    "invalidResetToken": "Link za reset je nevažeći ili je istekao",
+    "missingFields": "Nedostaju obavezna polja: {{fields}}",
+    "blogNotFound": "Blog post nije pronađen",
+    "unauthorized": "Nemate ovlasti za ovu radnju",
+    "blogInvalidStatus": "Nevažeći status bloga",
+    "exportFailed": "Izvoz nije uspio. Molimo pokušajte ponovo.",
+    "downloadFailed": "Pokretanje preuzimanja nije uspjelo",
+    "blogContentRequired": "Naslov i sadržaj ne mogu biti prazni",
+    "adminInvalidTotp": "Nevažeći verifikacijski kod"
+  },
+  "countdown": {
+    "days": "Dana",
+    "hours": "Sati",
+    "minutes": "Min",
+    "seconds": "Sek"
+  },
+  "pagination": {
+    "previous": "Prethodna stranica",
+    "next": "Sljedeća stranica"
+  },
+  "nav": {
+    "blog": "Blog sekcija",
+    "standings": "Standings",
+    "calendar": "Kalendar",
+    "liveTiming": "Live Timing",
+    "travelGuide": "GP vodič za putovanje",
+    "profile": "Profil",
+    "logOut": "Odjava",
+    "back": "← Nazad",
+    "toggleMenu": "Otvori/zatvori meni",
+    "pauseAudio": "Pauziraj audio vodič",
+    "playAudio": "Reprodukuj audio vodič",
+    "changeLanguage": "Promijeni jezik",
+    "goToProfile": "Idi na profil"
+  },
+  "footer": {
+    "copyright": "© {{year}} LapTheWorld. Sva prava zadržana.",
+    "allRightsReserved": "Sva prava zadržana.",
+    "privacyPolicy": "Politika privatnosti",
+    "termsOfService": "Uvjeti korištenja"
+  },
+  "welcome": {
+    "label": "Lights Out · Sezona 2026",
+    "welcomeTo": "Dobrodošli na",
+    "subtitle": "Vaš ultimativni vodič za doživljavanje Formule 1 širom svijeta.",
+    "ctaButton": "Lights Out →"
+  },
+  "landing": {
+    "whereNext": "Kamo putujete sljedeće?",
+    "cards": {
+      "blog": { "title": "Podijelite vašu priču s trkačkog vikenda", "subtitle": "Blog sekcija" },
+      "calendar": { "title": "Jedna sezona. Jedno putovanje.", "subtitle": "Globalni kalendar" },
+      "standings": { "title": "Svaki bod. Svaki tim. Svaki vozač.", "subtitle": "Poredak šampionata" },
+      "liveTiming": { "title": "Akcija, uživo.", "subtitle": "Live Timing" },
+      "travelGuide": { "title": "Sve što trebate. Na jednom mjestu.", "subtitle": "Grand Prix vodič" },
+      "profile": { "title": "Vaše putovanje. Vaša statistika.", "subtitle": "Moj profil" }
+    }
+  }
+}

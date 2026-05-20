@@ -1,0 +1,99 @@
+{
+  "page": {
+    "eyebrow": "Dare the Stories",
+    "headlineTop": "Every Lap",
+    "headlineBottom": "Has a Story",
+    "subtitle": "Share your trackside moments, debate race strategies, and relive every overtake with fans who live and breathe Formula 1.",
+    "ctaWrite": "Start Writing",
+    "ctaExplore": "Explore",
+    "ctaMyBlogs": "My Blog Posts",
+    "sectionHeadingTop": "Community Stories",
+    "sectionHeadingBottom": "From the Grid"
+  },
+  "authRequired": {
+    "title": "Members Only",
+    "subtitle": "Sign in to\nStart Writing",
+    "description": "Only registered LapTheWorld members can write and publish stories. Join our community of F1 fans to share trackside moments, race analysis, and more.",
+    "register": "Register Now",
+    "maybeLater": "Maybe Later"
+  },
+  "list": {
+    "loading": "Loading stories…",
+    "errorTitle": "Unable to load stories",
+    "empty": {
+      "eyebrow": "No Stories Yet",
+      "description": "Be the first to share your race weekend story."
+    }
+  },
+  "featured": {
+    "badge": "Featured Story"
+  },
+  "create": {
+    "eyebrow": "New Post",
+    "title": "Write Your Story",
+    "coverImageLabel": "Cover Image",
+    "coverImageHint": "Click or drag & drop to upload cover image",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Give your story a headline...",
+    "storyLabel": "Story",
+    "storyPlaceholder": "Share your race weekend experience, insights, and moments...",
+    "submit": "Submit for Review",
+    "submitting": "Submitting…",
+    "cancel": "Cancel",
+    "success": {
+      "eyebrow": "Submitted",
+      "title": "Story Received!",
+      "description": "Your story has been submitted and is now awaiting admin review. You will receive an email once it has been approved or rejected.",
+      "close": "Close"
+    },
+    "errors": {
+      "titleAndContent": "Title and content are required",
+      "imageType": "Only JPEG, PNG, WEBP, or GIF images are allowed",
+      "imageSize": "Image must be 8 MB or smaller"
+    }
+  },
+  "edit": {
+    "eyebrow": "Edit Post",
+    "title": "Update Your Story",
+    "coverImageLabel": "Cover Image",
+    "coverImageHint": "Click or drag & drop to upload cover image",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Give your story a headline...",
+    "storyLabel": "Story",
+    "storyPlaceholder": "Share your race weekend experience, insights, and moments...",
+    "save": "Save & Resubmit",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "success": {
+      "eyebrow": "Updated",
+      "title": "Changes Submitted!",
+      "description": "Your updates have been saved and resubmitted for admin review. You will receive an email once the post is approved or rejected.",
+      "close": "Close"
+    },
+    "errors": {
+      "titleAndContent": "Title and content are required"
+    }
+  },
+  "myBlogs": {
+    "eyebrow": "Your Stories",
+    "title": "My Blog Posts",
+    "subtitle": "Manage your submitted posts and track their review status.",
+    "status": {
+      "pendingReview": "Pending Review",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "draft": "Draft"
+    },
+    "empty": {
+      "title": "No Stories Yet",
+      "description": "You haven't submitted any blog posts yet.",
+      "cta": "Start Writing"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    }
+  }
+}

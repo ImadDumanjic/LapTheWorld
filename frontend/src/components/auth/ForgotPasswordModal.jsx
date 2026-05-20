@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { requestPasswordReset } from '../../services/authService'
 import InputField from '../ui/InputField'
 import Button from '../ui/Button'
@@ -27,6 +28,7 @@ export default function ForgotPasswordModal({ onClose }) {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle') // idle | loading | success | error
   const [errorMessage, setErrorMessage] = useState('')
+  const { t } = useTranslation('auth')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -38,7 +40,7 @@ export default function ForgotPasswordModal({ onClose }) {
       setStatus('success')
     } catch {
       setStatus('error')
-      setErrorMessage('Something went wrong. Please try again.')
+      setErrorMessage(t('forgotPassword.error'))
     }
   }
 
@@ -62,7 +64,7 @@ export default function ForgotPasswordModal({ onClose }) {
           type="button"
           onClick={onClose}
           className="absolute top-4 right-4 text-white/30 hover:text-white/70 transition-colors duration-200"
-          aria-label="Close"
+          aria-label={t('close', { ns: 'common' })}
         >
           <CloseIcon />
         </button>
@@ -74,36 +76,36 @@ export default function ForgotPasswordModal({ onClose }) {
               <CheckIcon />
             </span>
             <h3 className="text-white text-lg font-bold tracking-[2px] uppercase mb-3">
-              Check Your Email
+              {t('forgotPassword.success.title')}
             </h3>
             <p className="text-white/50 text-[13px] leading-relaxed mb-6">
-              If that email address is registered, we&apos;ve sent a reset link to it.
-              The link expires in&nbsp;<span className="text-white/70">15 minutes</span>.
+              {t('forgotPassword.success.body')}{' '}
+              <span className="text-white/70">{t('forgotPassword.success.expiryTime')}</span>.
             </p>
             <p className="text-white/30 text-[11px] mb-6">
-              Don&apos;t see it? Check your spam folder.
+              {t('forgotPassword.success.spamNote')}
             </p>
             <button
               type="button"
               onClick={onClose}
               className="text-[#5b8fa8] text-[13px] hover:underline hover:text-[#7ab3c8] transition-colors duration-200"
             >
-              Back to login
+              {t('forgotPassword.success.backToLogin')}
             </button>
           </div>
         ) : (
           /* ── Email input state ── */
           <form onSubmit={handleSubmit}>
             <h3 className="text-white text-xl font-bold tracking-[3px] uppercase mb-2">
-              Forgot Password
+              {t('forgotPassword.title')}
             </h3>
             <p className="text-white/40 text-[13px] leading-relaxed mb-7">
-              Enter your account email and we&apos;ll send you a reset link.
+              {t('forgotPassword.description')}
             </p>
 
             <InputField
               type="email"
-              placeholder="Email address"
+              placeholder={t('forgotPassword.emailPlaceholder')}
               autoComplete="email"
               icon={<EmailIcon />}
               value={email}
@@ -117,7 +119,7 @@ export default function ForgotPasswordModal({ onClose }) {
             )}
 
             <Button type="submit" disabled={status === 'loading' || !email.trim()}>
-              {status === 'loading' ? 'Sending…' : 'Send Reset Link'}
+              {status === 'loading' ? t('forgotPassword.submitting') : t('forgotPassword.submit')}
             </Button>
 
             <div className="mt-5 text-center">
@@ -126,7 +128,7 @@ export default function ForgotPasswordModal({ onClose }) {
                 onClick={onClose}
                 className="bg-transparent border-0 text-white/25 text-[12px] font-[inherit] cursor-pointer p-0 hover:text-white/50 transition-colors duration-200"
               >
-                Cancel
+                {t('forgotPassword.cancel')}
               </button>
             </div>
           </form>

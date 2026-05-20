@@ -1,0 +1,12 @@
+{
+  "title": "Your Privacy",
+  "gdprNotice": "GDPR Notice",
+  "body": "We use essential cookies to keep you signed in and the app functional. No tracking or advertising cookies are used.",
+  "essentialTitle": "Essential cookies (always active)",
+  "essentialDetail": "Authentication token — keeps you logged in during your session. Stored in localStorage, cleared on logout. No third-party services receive this data.",
+  "showDetails": "What do we store? ↓",
+  "hideDetails": "Show less ↑",
+  "acceptAll": "Accept All",
+  "essentialOnly": "Essential Only",
+  "ariaLabel": "Cookie consent"
+}

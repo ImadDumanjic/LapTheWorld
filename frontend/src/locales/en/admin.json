@@ -1,0 +1,104 @@
+{
+  "login": {
+    "brand": "Admin Portal",
+    "credentials": {
+      "title": "Admin Login",
+      "emailPlaceholder": "Email",
+      "passwordPlaceholder": "Password",
+      "continue": "Continue →",
+      "verifying": "Verifying…"
+    },
+    "totp": {
+      "title": "Verify Identity",
+      "description": "Enter the 6-digit code from your authenticator app.",
+      "submit": "Verify Code",
+      "verifying": "Verifying…"
+    },
+    "setup": {
+      "title": "Set Up Authenticator",
+      "scanInstructions": "Scan this QR code with your authenticator app (Google Authenticator, Authy, etc.).",
+      "cantScan": "Can't scan? Enter the key manually ↓",
+      "confirmInstructions": "Confirm with a code from the app",
+      "submit": "Activate & Sign In",
+      "activating": "Activating…"
+    },
+    "backToLogin": "← Back to login",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "errors": {
+      "invalidCredentials": "Invalid credentials",
+      "invalidCode": "Invalid code"
+    },
+    "toasts": {
+      "accessGranted": "Access granted",
+      "authenticatorConfigured": "Authenticator configured. Access granted."
+    }
+  },
+  "page": {
+    "title": "Admin",
+    "subtitle": "Manage users and blog posts",
+    "pendingBadge": "{{count}} pending",
+    "forbiddenDescription": "You don't have permission to view this page.",
+    "retry": "Retry",
+    "unknown": "Unknown",
+    "tabs": {
+      "users": "Users",
+      "blogs": "Blog Posts"
+    },
+    "users": {
+      "columns": {
+        "number": "#",
+        "username": "Username",
+        "email": "Email",
+        "name": "Name",
+        "phone": "Phone",
+        "role": "Role",
+        "status": "Status",
+        "joined": "Joined"
+      },
+      "empty": "No users found",
+      "banned": "Banned",
+      "active": "Active",
+      "bannedBy": "by {{username}}"
+    },
+    "blogs": {
+      "columns": {
+        "number": "#",
+        "title": "Title",
+        "author": "Author",
+        "status": "Status",
+        "created": "Created",
+        "actions": "Actions"
+      },
+      "empty": "No blog posts found"
+    },
+    "status": {
+      "draft": "Draft",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "deleted": "Deleted"
+    },
+    "actions": {
+      "delete": "Delete",
+      "ban": "Ban",
+      "unban": "Unban",
+      "approve": "Approve",
+      "reject": "Reject",
+      "close": "Close",
+      "logout": "Log Out",
+      "viewDetails": "View details",
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    },
+    "toasts": {
+      "userDeleted": "User deleted",
+      "userBanned": "User banned",
+      "userUnbanned": "User unbanned",
+      "blogMarked": "Blog marked as {{status}}"
+    },
+    "loading": "Loading…",
+    "forbidden": "Forbidden",
+    "errorLoading": "Error loading data"
+  }
+}

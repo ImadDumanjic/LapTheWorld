@@ -1,0 +1,90 @@
+{
+  "page": {
+    "eyebrow": "My Account",
+    "title": "Profile"
+  },
+  "fields": {
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "username": "Username",
+    "memberSince": "Member since",
+    "passwordChanged": "Password changed"
+  },
+  "buttons": {
+    "editProfile": "Edit Profile",
+    "changePassword": "Change Password",
+    "saveChanges": "Save Changes",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "gdpr": {
+    "eyebrow": "GDPR · Your Data",
+    "title": "Download My Data",
+    "description": "Export a copy of all personal data we hold about you — your profile and blog posts — as a JSON file.",
+    "button": "Export Data",
+    "exporting": "Exporting…"
+  },
+  "danger": {
+    "eyebrow": "Danger Zone · LapTheWorld Exit",
+    "title": "Delete Account",
+    "description": "Permanently delete your account and all associated data. This action cannot be undone.",
+    "deleteButton": "Delete Account"
+  },
+  "toasts": {
+    "updateSuccess": "Profile updated successfully",
+    "passwordSuccess": "Password updated successfully",
+    "saveFailed": "Failed to save changes",
+    "deleteFailed": "Failed to delete account",
+    "exportFailed": "Export failed. Please try again."
+  },
+  "changePassword": {
+    "step1Title": "Verify Identity",
+    "step1Description": "Enter your current password to continue.",
+    "step2Description": "Choose a strong new password for your account.",
+    "stepIndicator": "Step {{step}} of 2",
+    "currentPasswordPlaceholder": "Current password",
+    "continueButton": "Continue",
+    "verifying": "Verifying…",
+    "step2Title": "Set New Password",
+    "newPasswordPlaceholder": "New password",
+    "confirmPasswordPlaceholder": "Confirm new password",
+    "strength": {
+      "veryWeak": "Very Weak",
+      "weak": "Weak",
+      "fair": "Fair",
+      "strong": "Strong",
+      "veryStrong": "Very Strong"
+    },
+    "rules": {
+      "minLength": "8+ characters",
+      "uppercase": "Uppercase letter",
+      "lowercase": "Lowercase letter",
+      "number": "Number",
+      "special": "Special character"
+    },
+    "passwordMismatch": "Passwords do not match",
+    "updateButton": "Update Password",
+    "updating": "Updating…",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "errors": {
+      "currentRequired": "Please enter your current password",
+      "incorrect": "Incorrect password",
+      "newRequired": "Please enter a new password",
+      "requirements": "Password must meet all requirements",
+      "failed": "Failed to change password"
+    }
+  },
+  "deleteModal": {
+    "eyebrow": "Destructive Action",
+    "title": "Delete Your Account?",
+    "description": "This action is permanent. All your data — profile, blogs, and session history — will be erased and cannot be recovered.",
+    "confirmButton": "Yes, Delete My Account",
+    "deleting": "Deleting…",
+    "cancel": "Cancel"
+  },
+  "loading": "Loading..."
+}

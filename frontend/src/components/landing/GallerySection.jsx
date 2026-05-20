@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import blog from '../../assets/Blog.webp'
 import calendar from '../../assets/Calendar.webp'
 import standings from '../../assets/Standings.webp'
@@ -7,49 +8,6 @@ import liveTiming from '../../assets/LiveTiming.webp'
 import travelGuide from '../../assets/TravelGuideGrandPrix.webp'
 import profilePage from '../../assets/ProfilePage.webp'
 import AuthRequiredModal from '../ui/AuthRequiredModal'
-
-const CARDS = [
-  {
-    id: 1,
-    image: blog,
-    title: 'Share Your Race Weekend Story',
-    subtitle: 'Blog Section',
-    align: 'left',
-    to: '/blog',
-  },
-  {
-    id: 2,
-    image: calendar,
-    title: 'One Season. One Journey.',
-    subtitle: 'Global calendar',
-    align: 'right',
-    to: '/calendar',
-  },
-  {
-    id: 3,
-    image: standings,
-    title: 'Every Point. Every Team. Every Driver.',
-    subtitle: 'Championship Standings',
-    align: 'left',
-    to: '/championship',
-  },
-  {
-    id: 4,
-    image: liveTiming,
-    title: 'The Action, As It Happens',
-    subtitle: 'Live Timing',
-    align: 'right',
-    to: '/live-timing',
-  },
-  {
-    id: 5,
-    image: travelGuide,
-    title: 'Everything You Need. One Place.',
-    subtitle: 'Grand Prix Travel Guide',
-    align: 'left',
-    to: '/travel-guide',
-  },
-]
 
 function ImageCard({ image, title, subtitle, align = 'left', className = '', to, onClick }) {
   const inner = (
@@ -85,9 +43,19 @@ function ImageCard({ image, title, subtitle, align = 'left', className = '', to,
 }
 
 export default function GallerySection() {
-  const [c1, c2, c3, c4, c5] = CARDS
   const [showAuthModal, setShowAuthModal] = useState(false)
   const navigate = useNavigate()
+  const { t } = useTranslation('common')
+
+  const CARDS = [
+    { id: 1, image: blog,        title: t('landing.cards.blog.title'),        subtitle: t('landing.cards.blog.subtitle'),        align: 'left',  to: '/blog' },
+    { id: 2, image: calendar,    title: t('landing.cards.calendar.title'),    subtitle: t('landing.cards.calendar.subtitle'),    align: 'right', to: '/calendar' },
+    { id: 3, image: standings,   title: t('landing.cards.standings.title'),   subtitle: t('landing.cards.standings.subtitle'),   align: 'left',  to: '/championship' },
+    { id: 4, image: liveTiming,  title: t('landing.cards.liveTiming.title'), subtitle: t('landing.cards.liveTiming.subtitle'), align: 'right', to: '/live-timing' },
+    { id: 5, image: travelGuide, title: t('landing.cards.travelGuide.title'), subtitle: t('landing.cards.travelGuide.subtitle'), align: 'left',  to: '/travel-guide' },
+  ]
+
+  const [c1, c2, c3, c4, c5] = CARDS
 
   const handleLiveTimingClick = () => {
     if (localStorage.getItem('userId')) {
@@ -108,7 +76,7 @@ export default function GallerySection() {
       <section className="pt-16 sm:pt-4 pb-4 px-6">
 
         <div className="max-w-[620px] mx-auto mb-3">
-          <p className="text-[#5b8fa8] text-[12px] uppercase tracking-[4px]">Where will you go next?</p>
+          <p className="text-[#5b8fa8] text-[12px] uppercase tracking-[4px]">{t('landing.whereNext')}</p>
         </div>
 
         <div className="max-w-[620px] mx-auto">
@@ -136,8 +104,8 @@ export default function GallerySection() {
           <div className="sm:hidden mt-3">
             <ImageCard
               image={profilePage}
-              title="Your Journey. Your Stats."
-              subtitle="My Profile"
+              title={t('landing.cards.profile.title')}
+              subtitle={t('landing.cards.profile.subtitle')}
               align="right"
               className="w-full h-[200px]"
               to="/profile"
