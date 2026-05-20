@@ -7,15 +7,15 @@ import {
 } from '@elevenlabs/react'
 import toast from 'react-hot-toast'
 import { Mic, Square } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 export const VOICE_AGENT_ID = 'agent_0001kqad7r09f7j8yx9vw9b67k4t'
 
-// Renders just the status indicator + mic button, no fixed positioning.
-// Must be rendered inside a ConversationProvider.
 export function VoiceAssistantInner({ circuitName, autoStart = false }) {
   const { startSession, endSession, sendContextualUpdate } = useConversationControls()
   const { status } = useConversationStatus()
   const { mode } = useConversationMode()
+  const { t } = useTranslation('raceWeekend')
 
   const [hovered, setHovered] = useState(false)
   const [isStarting, setIsStarting] = useState(false)
@@ -30,15 +30,15 @@ export function VoiceAssistantInner({ circuitName, autoStart = false }) {
       stream.getTracks().forEach(track => track.stop())
       return true
     } catch {
-      if (showError) toast.error('Microphone access is required to use the voice assistant')
+      if (showError) toast.error(t('voiceAssistant.micError'))
       return false
     }
-  }, [])
+  }, [t])
 
   const startAssistant = useCallback(async ({ showMicError = true } = {}) => {
     if (isActive || isStarting) return
     if (!navigator.mediaDevices?.getUserMedia) {
-      toast.error('Voice assistant is not supported in this browser')
+      toast.error(t('voiceAssistant.notSupported'))
       return
     }
 
@@ -55,17 +55,16 @@ export function VoiceAssistantInner({ circuitName, autoStart = false }) {
       },
       onError: message => {
         setIsStarting(false)
-        toast.error(message || 'Connection failed. Please try again.')
+        toast.error(message || t('voiceAssistant.connectionFailed'))
       },
     })
-  }, [isActive, isStarting, requestMicrophone, startSession, sendContextualUpdate, circuitName])
+  }, [isActive, isStarting, requestMicrophone, startSession, sendContextualUpdate, circuitName, t])
 
   const handleClick = useCallback(() => {
     if (isActive) {
       endSession()
       return
     }
-
     startAssistant()
   }, [isActive, endSession, startAssistant])
 
@@ -107,7 +106,7 @@ export function VoiceAssistantInner({ circuitName, autoStart = false }) {
             pointerEvents: 'none',
           }}
         >
-          Get More Info
+          {t('voiceAssistant.getMoreInfo')}
         </div>
       )}
 
@@ -127,7 +126,7 @@ export function VoiceAssistantInner({ circuitName, autoStart = false }) {
             whiteSpace: 'nowrap',
           }}
         >
-          {mode === 'speaking' ? 'Speaking...' : 'Listening...'}
+          {mode === 'speaking' ? t('voiceAssistant.speaking') : t('voiceAssistant.listening')}
         </div>
       )}
 
@@ -153,7 +152,7 @@ export function VoiceAssistantInner({ circuitName, autoStart = false }) {
           outline: 'none',
           flexShrink: 0,
         }}
-        aria-label={isActive ? 'Stop voice assistant' : 'Start voice assistant'}
+        aria-label={isActive ? t('voiceAssistant.stopAssistant') : t('voiceAssistant.startAssistant')}
       >
         {isActive
           ? <Square size={18} fill="white" strokeWidth={0} />
@@ -164,7 +163,6 @@ export function VoiceAssistantInner({ circuitName, autoStart = false }) {
   )
 }
 
-// Standalone usage (backwards-compatible): renders its own fixed container.
 export default function VoiceAssistantButton({ circuitName }) {
   return (
     <div className="fixed bottom-6 right-6 z-[9999]">

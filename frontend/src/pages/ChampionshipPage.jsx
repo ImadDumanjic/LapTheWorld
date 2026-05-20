@@ -1,36 +1,16 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import StandingsTable from '../components/standings/StandingsTable'
 import useStandings from '../hooks/useStandings'
 import { fetchDriverStandings, fetchConstructorStandings } from '../services/standingsService'
 import { resolveTeamColor } from '../components/standings/teamColors'
-
-const TABS = [
-  { id: 'drivers',      label: 'Drivers' },
-  { id: 'constructors', label: 'Constructors' },
-]
-
-const driverColumns = [
-  { key: 'position',    label: '#' },
-  { key: 'name',        label: 'Driver',      colorBar: true },
-  { key: 'nationality', label: 'Nationality' },
-  { key: 'team',        label: 'Team' },
-  { key: 'points',      label: 'Points' },
-  { key: 'wins',        label: 'Wins' },
-]
-
-const constructorColumns = [
-  { key: 'position',    label: '#' },
-  { key: 'name',        label: 'Constructor', colorBar: true },
-  { key: 'nationality', label: 'Nationality' },
-  { key: 'points',      label: 'Points' },
-  { key: 'wins',        label: 'Wins' },
-]
 
 // Stable module-level resolvers — no re-creation on render
 const resolveDriverColor      = (row) => resolveTeamColor(row.teamId, row.team)
 const resolveConstructorColor = (row) => resolveTeamColor(null, row.name)
 
 export default function ChampionshipPage() {
+  const { t } = useTranslation('championship')
   const [activeTab, setActiveTab] = useState('drivers')
 
   // Both fetches fire simultaneously on mount — tab switches are instant
@@ -38,9 +18,32 @@ export default function ChampionshipPage() {
   const constructors = useStandings(fetchConstructorStandings)
 
   const active       = activeTab === 'drivers' ? drivers : constructors
-  const columns      = activeTab === 'drivers' ? driverColumns : constructorColumns
   const resolveColor = activeTab === 'drivers' ? resolveDriverColor : resolveConstructorColor
   const season       = drivers.data?.season ?? constructors.data?.season
+
+  const TABS = [
+    { id: 'drivers',      label: t('tabs.drivers') },
+    { id: 'constructors', label: t('tabs.constructors') },
+  ]
+
+  const driverColumns = [
+    { key: 'position',    label: t('columns.position') },
+    { key: 'name',        label: t('columns.driver'),      colorBar: true },
+    { key: 'nationality', label: t('columns.nationality') },
+    { key: 'team',        label: t('columns.team') },
+    { key: 'points',      label: t('columns.points') },
+    { key: 'wins',        label: t('columns.wins') },
+  ]
+
+  const constructorColumns = [
+    { key: 'position',    label: t('columns.position') },
+    { key: 'name',        label: t('columns.constructor'), colorBar: true },
+    { key: 'nationality', label: t('columns.nationality') },
+    { key: 'points',      label: t('columns.points') },
+    { key: 'wins',        label: t('columns.wins') },
+  ]
+
+  const columns = activeTab === 'drivers' ? driverColumns : constructorColumns
 
   return (
     <div
@@ -52,10 +55,15 @@ export default function ChampionshipPage() {
         <div className="mb-8">
           <p className="flex items-center gap-2 text-[11px] font-extrabold tracking-[4px] uppercase text-white/40 mb-3">
             <span>🏁</span>
-            <span>Formula 1 · {season ? `${season} Season` : 'Current Season'}</span>
+            <span>
+              {season
+                ? t('page.eyebrowSeason', { season })
+                : t('page.eyebrowDefault')
+              }
+            </span>
           </p>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-white uppercase tracking-[2px]">
-            Championship
+            {t('page.title')}
           </h1>
         </div>
 
@@ -92,6 +100,7 @@ export default function ChampionshipPage() {
 }
 
 function StandingsStatus({ type, message }) {
+  const { t } = useTranslation('championship')
   return (
     <div
       className="rounded-xl border border-white/[0.08] px-4 py-16 text-center"
@@ -99,12 +108,12 @@ function StandingsStatus({ type, message }) {
     >
       {type === 'loading' ? (
         <p className="text-[11px] font-extrabold uppercase tracking-[4px] text-white/30 animate-pulse">
-          Loading standings...
+          {t('status.loading')}
         </p>
       ) : (
         <>
           <p className="text-[11px] font-extrabold uppercase tracking-[4px] text-white/40 mb-3">
-            Unable to load standings
+            {t('status.errorTitle')}
           </p>
           <p className="text-[12px] text-white/25">{message}</p>
         </>

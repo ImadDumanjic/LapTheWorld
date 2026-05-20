@@ -1,0 +1,75 @@
+{
+  "login": {
+    "brand": "Admin Portal",
+    "credentials": {
+      "title": "Admin Login",
+      "continue": "Continue →"
+    },
+    "totp": {
+      "title": "Verify Identity",
+      "description": "Enter the 6-digit code from your authenticator app.",
+      "submit": "Verify Code",
+      "verifying": "Verifying…"
+    },
+    "setup": {
+      "title": "Set Up Authenticator",
+      "scanInstructions": "Scan this QR code with your authenticator app (Google Authenticator, Authy, etc.).",
+      "cantScan": "Can't scan?",
+      "confirmInstructions": "Confirm with a code from the app",
+      "submit": "Activate & Sign In",
+      "activating": "Activating…"
+    },
+    "backToLogin": "← Back to login"
+  },
+  "page": {
+    "tabs": {
+      "users": "Users",
+      "blogs": "Blog Posts"
+    },
+    "users": {
+      "columns": {
+        "number": "#",
+        "username": "Username",
+        "email": "Email",
+        "name": "Name",
+        "phone": "Phone",
+        "role": "Role",
+        "status": "Status",
+        "joined": "Joined"
+      }
+    },
+    "blogs": {
+      "columns": {
+        "number": "#",
+        "title": "Title",
+        "author": "Author",
+        "status": "Status",
+        "created": "Created",
+        "actions": "Actions"
+      }
+    },
+    "status": {
+      "draft": "Draft",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "deleted": "Deleted"
+    },
+    "actions": {
+      "delete": "Delete",
+      "ban": "Ban",
+      "unban": "Unban",
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    },
+    "toasts": {
+      "userDeleted": "User deleted",
+      "userBanned": "User banned",
+      "userUnbanned": "User unbanned",
+      "blogMarked": "Blog marked as {{status}}"
+    },
+    "loading": "Loading…",
+    "forbidden": "Forbidden",
+    "errorLoading": "Error loading data"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "page": {
+    "eyebrow": "AI planer trkačkog vikenda",
+    "titleTop": "Vaš trkački vikend.",
+    "titleBottom": "Na vaš način.",
+    "subtitle": "Recite nam datum dolaska, budžet i interesovanja — napravit ćemo personalizovan plan vikenda posebno za vas.",
+    "back": "Nazad",
+    "send": "Pošalji",
+    "circuitLabel": "{{circuit}} GP",
+    "planningLabel": "Planiranje vašeg {{gpLabel}} vikenda"
+  },
+  "chat": {
+    "placeholder": "Opišite vaše putovanje — datum dolaska, budžet, interesovanja...",
+    "helperText": "Enter za slanje · Shift+Enter za novi red",
+    "greeting": "Hej! Ja sam vaš personalni planer trkačkog vikenda 🏎️ Recite mi kada dolazite, koliko dugo ostajete i šta vas najviše zanima — i napravit ću vam savršen {{gpLabel}} plan!",
+    "rateLimitError": "Poslali ste previše poruka. Molimo pričekajte trenutak prije ponovnog pokušaja.",
+    "connectionError": "Nešto je pošlo naopako. Molimo provjerite vezu i pokušajte ponovo."
+  }
+}

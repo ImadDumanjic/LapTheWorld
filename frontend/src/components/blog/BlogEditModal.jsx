@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { updateBlog, getBlogImageUrl } from '../../services/blogService'
 
 const XIcon = () => (
@@ -26,6 +27,7 @@ export default function BlogEditModal({ blog, onClose, onSuccess }) {
   const [error,        setError]        = useState(null)
   const [submitted,    setSubmitted]    = useState(false)
   const fileInputRef = useRef(null)
+  const { t } = useTranslation('blog')
 
   const TITLE_MAX   = 200
   const CONTENT_MAX = 10000
@@ -58,7 +60,7 @@ export default function BlogEditModal({ blog, onClose, onSuccess }) {
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (!title.trim() || !content.trim()) {
-      setError('Title and content are required')
+      setError(t('edit.errors.titleAndContent'))
       return
     }
     setLoading(true)
@@ -104,7 +106,7 @@ export default function BlogEditModal({ blog, onClose, onSuccess }) {
         {/* Close */}
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t('close', { ns: 'common' })}
           className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full transition-colors duration-200"
           style={{ color: 'rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}
           onMouseEnter={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.75)'; e.currentTarget.style.background = 'rgba(255,255,255,0.08)' }}
@@ -123,26 +125,26 @@ export default function BlogEditModal({ blog, onClose, onSuccess }) {
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </div>
-            <p className="text-[10px] font-extrabold tracking-[3.5px] uppercase mb-2" style={{ color: 'rgba(44,83,100,0.9)' }}>Updated</p>
-            <h2 className="font-extrabold uppercase mb-3" style={{ fontSize: 20, color: '#fff', letterSpacing: '0.5px' }}>Changes Submitted!</h2>
+            <p className="text-[10px] font-extrabold tracking-[3.5px] uppercase mb-2" style={{ color: 'rgba(44,83,100,0.9)' }}>{t('edit.success.eyebrow')}</p>
+            <h2 className="font-extrabold uppercase mb-3" style={{ fontSize: 20, color: '#fff', letterSpacing: '0.5px' }}>{t('edit.success.title')}</h2>
             <p className="text-[13px] leading-relaxed mb-7" style={{ color: 'rgba(255,255,255,0.45)' }}>
-              Your updates have been saved and resubmitted for admin review. You will receive an email once the post is approved or rejected.
+              {t('edit.success.description')}
             </p>
             <button
               onClick={onClose}
               className="py-3 px-8 rounded-[50px] text-white text-[11px] font-extrabold uppercase tracking-[2px] transition-all duration-300 cursor-pointer"
               style={{ background: 'linear-gradient(135deg, #3d7a96, #2C5364, #1a3340)' }}
             >
-              Close
+              {t('edit.success.close')}
             </button>
           </div>
         ) : (
           <>
             <p className="text-[10px] font-extrabold tracking-[3.5px] uppercase mb-2" style={{ color: 'rgba(44,83,100,0.9)' }}>
-              Edit Post
+              {t('edit.eyebrow')}
             </p>
             <h2 className="font-extrabold uppercase mb-6" style={{ fontSize: 22, color: '#fff', letterSpacing: '0.5px' }}>
-              Update Your Story
+              {t('edit.title')}
             </h2>
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -150,7 +152,7 @@ export default function BlogEditModal({ blog, onClose, onSuccess }) {
               {/* Cover image */}
               <div>
                 <label className="block text-[10px] font-extrabold uppercase tracking-[2.5px] mb-2" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                  Cover Image
+                  {t('edit.coverImageLabel')}
                 </label>
                 <div
                   className="relative rounded-xl overflow-hidden cursor-pointer transition-all duration-200"
@@ -181,7 +183,7 @@ export default function BlogEditModal({ blog, onClose, onSuccess }) {
                     <div className="h-full flex flex-col items-center justify-center gap-2">
                       <ImageIcon />
                       <p className="text-[11px]" style={{ color: 'rgba(255,255,255,0.3)' }}>
-                        Click or drag &amp; drop to upload cover image
+                        {t('edit.coverImageHint')}
                       </p>
                     </div>
                   )}
@@ -199,7 +201,7 @@ export default function BlogEditModal({ blog, onClose, onSuccess }) {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className="block text-[10px] font-extrabold uppercase tracking-[2.5px]" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                    Title
+                    {t('edit.titleLabel')}
                   </label>
                   <span className="text-[10px] font-extrabold tabular-nums" style={{ color: title.length >= 180 ? '#f87171' : 'rgba(255,255,255,0.2)' }}>
                     {title.length}/{TITLE_MAX}
@@ -209,7 +211,7 @@ export default function BlogEditModal({ blog, onClose, onSuccess }) {
                   type="text"
                   value={title}
                   onChange={e => setTitle(e.target.value)}
-                  placeholder="Give your story a headline..."
+                  placeholder={t('edit.titlePlaceholder')}
                   maxLength={TITLE_MAX}
                   className="w-full rounded-xl px-4 py-3 text-[14px] text-white placeholder-white/20 outline-none transition-all duration-200"
                   style={{ background: 'rgba(44,83,100,0.08)', border: '1px solid rgba(44,83,100,0.25)' }}
@@ -222,7 +224,7 @@ export default function BlogEditModal({ blog, onClose, onSuccess }) {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className="block text-[10px] font-extrabold uppercase tracking-[2.5px]" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                    Story
+                    {t('edit.storyLabel')}
                   </label>
                   <span className="text-[10px] font-extrabold tabular-nums" style={{ color: content.length >= 9500 ? '#f87171' : 'rgba(255,255,255,0.2)' }}>
                     {content.length}/{CONTENT_MAX.toLocaleString()}
@@ -231,7 +233,7 @@ export default function BlogEditModal({ blog, onClose, onSuccess }) {
                 <textarea
                   value={content}
                   onChange={e => setContent(e.target.value)}
-                  placeholder="Share your race weekend experience, insights, and moments..."
+                  placeholder={t('edit.storyPlaceholder')}
                   rows={7}
                   maxLength={CONTENT_MAX}
                   className="w-full rounded-xl px-4 py-3 text-[14px] text-white placeholder-white/20 outline-none resize-none transition-all duration-200"
@@ -256,7 +258,7 @@ export default function BlogEditModal({ blog, onClose, onSuccess }) {
                   onMouseEnter={e => { if (!loading) { e.currentTarget.style.boxShadow = '0 0 28px rgba(44,83,100,0.55)'; e.currentTarget.style.transform = 'translateY(-1px)' } }}
                   onMouseLeave={e => { e.currentTarget.style.boxShadow = ''; e.currentTarget.style.transform = '' }}
                 >
-                  {loading ? 'Saving…' : 'Save & Resubmit'}
+                  {loading ? t('edit.saving') : t('edit.save')}
                 </button>
                 <button
                   type="button"
@@ -266,7 +268,7 @@ export default function BlogEditModal({ blog, onClose, onSuccess }) {
                   onMouseEnter={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.65)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.16)' }}
                   onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.35)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)' }}
                 >
-                  Cancel
+                  {t('edit.cancel')}
                 </button>
               </div>
 

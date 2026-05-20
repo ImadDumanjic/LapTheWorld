@@ -1,0 +1,75 @@
+{
+  "page": {
+    "eyebrow": "Moj račun",
+    "title": "Profil"
+  },
+  "fields": {
+    "firstName": "Ime",
+    "lastName": "Prezime",
+    "email": "Email adresa",
+    "phone": "Broj telefona",
+    "username": "Korisničko ime",
+    "memberSince": "Član od"
+  },
+  "buttons": {
+    "editProfile": "Uredi profil",
+    "changePassword": "Promijeni lozinku",
+    "saveChanges": "Spremi promjene",
+    "saving": "Snimanje…",
+    "cancel": "Odustani"
+  },
+  "gdpr": {
+    "title": "Preuzmi moje podatke",
+    "description": "Izvezite kopiju svih osobnih podataka koje čuvamo o vama, u skladu s GDPR-om, član 20.",
+    "button": "Izvezi podatke",
+    "exporting": "Izvoz u toku…"
+  },
+  "danger": {
+    "title": "Opasna zona",
+    "deleteButton": "Obriši račun"
+  },
+  "toasts": {
+    "updateSuccess": "Profil uspješno ažuriran",
+    "passwordSuccess": "Lozinka uspješno ažurirana",
+    "saveFailed": "Greška pri snimanju promjena",
+    "deleteFailed": "Brisanje računa nije uspjelo",
+    "exportFailed": "Izvoz nije uspio. Molimo pokušajte ponovo."
+  },
+  "changePassword": {
+    "step1Title": "Potvrdi identitet",
+    "step1Description": "Da biste promijenili lozinku, prvo potvrdite trenutnu lozinku.",
+    "currentPasswordPlaceholder": "Trenutna lozinka",
+    "continueButton": "Nastavi",
+    "verifying": "Provjera…",
+    "step2Title": "Postavite novu lozinku",
+    "newPasswordPlaceholder": "Nova lozinka",
+    "confirmPasswordPlaceholder": "Potvrdite novu lozinku",
+    "strength": {
+      "veryWeak": "Vrlo slaba",
+      "weak": "Slaba",
+      "fair": "Srednja",
+      "strong": "Jaka",
+      "veryStrong": "Vrlo jaka"
+    },
+    "rules": {
+      "minLength": "8+ znakova",
+      "uppercase": "Veliko slovo",
+      "lowercase": "Malo slovo",
+      "number": "Broj",
+      "special": "Specijalni znak"
+    },
+    "passwordMismatch": "Lozinke se ne podudaraju",
+    "updateButton": "Ažuriraj lozinku",
+    "updating": "Ažuriranje…",
+    "showPassword": "Prikaži lozinku",
+    "hidePassword": "Sakrij lozinku"
+  },
+  "deleteModal": {
+    "eyebrow": "Destruktivna radnja",
+    "title": "Obrisati vaš račun?",
+    "description": "Ova radnja je trajna. Svi vaši podaci — profil, blogovi i historija sesija — bit će izbrisani i ne mogu se povratiti.",
+    "confirmButton": "Da, obriši moj račun",
+    "deleting": "Brisanje…",
+    "cancel": "Odustani"
+  }
+}

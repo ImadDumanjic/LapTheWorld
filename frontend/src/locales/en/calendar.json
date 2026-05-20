@@ -1,0 +1,18 @@
+{
+  "page": {
+    "eyebrowSeason": "Formula 1 · {{season}} Season",
+    "eyebrowDefault": "Formula 1 · Current Season",
+    "title": "Race Calendar"
+  },
+  "race": {
+    "round": "Round {{n}}",
+    "nextRace": "Next Race",
+    "finished": "Finished",
+    "raceComplete": "Race complete",
+    "viewTravelGuide": "View Travel Guide →"
+  },
+  "status": {
+    "loading": "Loading calendar...",
+    "errorTitle": "Unable to load calendar"
+  }
+}

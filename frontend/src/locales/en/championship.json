@@ -1,0 +1,24 @@
+{
+  "page": {
+    "title": "Championship",
+    "eyebrowSeason": "Formula 1 · {{season}} Season",
+    "eyebrowDefault": "Formula 1 · Current Season"
+  },
+  "tabs": {
+    "drivers": "Drivers",
+    "constructors": "Constructors"
+  },
+  "columns": {
+    "position": "#",
+    "driver": "Driver",
+    "nationality": "Nationality",
+    "team": "Team",
+    "points": "Points",
+    "wins": "Wins",
+    "constructor": "Constructor"
+  },
+  "status": {
+    "loading": "Loading standings…",
+    "errorTitle": "Unable to load standings"
+  }
+}

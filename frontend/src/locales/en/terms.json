@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "lastUpdated": "Last updated: 16 May 2026",
+    "eyebrow": "Legal",
+    "title": "Terms of Service",
+    "privacyLink": "Privacy Policy →"
+  },
+  "s1": {
+    "heading": "1. Acceptance of Terms",
+    "p1": "By accessing or using LapTheWorld, you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree to these terms, please do not use our service.",
+    "p2": "These terms constitute a legally binding agreement between you and LapTheWorld. We reserve the right to modify these terms at any time, and your continued use of the service after such changes constitutes your acceptance of the updated terms."
+  },
+  "s2": {
+    "heading": "2. Description of Service",
+    "p1": "LapTheWorld is a Formula 1 travel planning platform that provides race weekend destination guides, race calendars, live timing data, championship standings, and a community blog feature.",
+    "p2": "The service is provided 'as is' and is intended for informational and entertainment purposes. We do not guarantee the accuracy, completeness, or timeliness of any information provided, including race schedules, weather forecasts, and travel information."
+  },
+  "s3": {
+    "heading": "3. Account Registration",
+    "p1": "To access certain features of LapTheWorld, you must create an account. When registering, you agree to:",
+    "b1": "Provide accurate, current, and complete information during registration.",
+    "b2": "Maintain and promptly update your account information to keep it accurate.",
+    "b3": "Keep your password confidential and not share it with any third party.",
+    "b4": "Notify us immediately of any unauthorised use of your account.",
+    "p2": "You are responsible for all activities that occur under your account. LapTheWorld reserves the right to suspend or terminate accounts that violate these terms."
+  },
+  "s4": {
+    "heading": "4. Acceptable Use",
+    "p1": "You agree not to use LapTheWorld to:",
+    "b1": "Post content that is unlawful, harmful, threatening, abusive, harassing, defamatory, or otherwise objectionable.",
+    "b2": "Impersonate any person or entity or misrepresent your affiliation with any person or entity.",
+    "b3": "Engage in any activity that interferes with or disrupts the service or servers connected to the service.",
+    "b4": "Attempt to gain unauthorised access to any part of the service or its related systems.",
+    "b5": "Use the service for any commercial purpose or for any public display without our express written consent.",
+    "p2": "We reserve the right to remove any content and suspend or terminate any account that we determine, in our sole discretion, violates these acceptable use standards."
+  },
+  "s5": {
+    "heading": "5. User-Generated Content",
+    "p1": "LapTheWorld allows users to submit blog posts and other content ('User Content'). By submitting User Content, you grant LapTheWorld a non-exclusive, royalty-free, worldwide licence to use, display, reproduce, and distribute your content in connection with the service.",
+    "p2": "You represent and warrant that you own or have the necessary rights to the content you submit, and that your content does not infringe the intellectual property rights, privacy rights, or any other rights of any third party.",
+    "p3": "All User Content is subject to review and approval by our administration team before publication. We reserve the right to reject, edit, or remove any content that violates these terms or our content standards."
+  },
+  "s6": {
+    "heading": "6. Intellectual Property",
+    "p1": "The LapTheWorld platform, including its design, code, graphics, and editorial content (excluding User Content), is the intellectual property of LapTheWorld and is protected by applicable copyright and intellectual property laws.",
+    "p2": "Formula 1, F1, and related marks are trademarks of Formula One Licensing B.V. LapTheWorld is not affiliated with, endorsed by, or sponsored by Formula One Management or any F1 team."
+  },
+  "s7": {
+    "heading": "7. Privacy",
+    "p1": "Your use of LapTheWorld is also governed by our Privacy Policy, which is incorporated into these Terms of Service by reference. By using our service, you consent to the collection and use of information as described in our Privacy Policy."
+  },
+  "s8": {
+    "heading": "8. Account Termination",
+    "p1": "You may delete your account at any time through your profile settings. Upon deletion, all your personal data — including profile information, blog posts, and session history — will be permanently removed from our systems within 30 days.",
+    "p2": "We reserve the right to suspend or permanently terminate your account without notice if we determine that you have violated these Terms of Service, engaged in fraudulent activity, or if required by law."
+  },
+  "s9": {
+    "heading": "9. Disclaimer of Warranties",
+    "p1": "LapTheWorld is provided on an 'as is' and 'as available' basis without warranties of any kind, either express or implied. We do not warrant that the service will be uninterrupted, error-free, or free of viruses or other harmful components.",
+    "p2": "We make no warranty regarding the accuracy or reliability of travel information, race schedules, weather data, hotel recommendations, or any other information provided through the service. You should independently verify all critical travel information before making bookings or travel arrangements."
+  },
+  "s10": {
+    "heading": "10. Limitation of Liability",
+    "p1": "To the maximum extent permitted by applicable law, LapTheWorld shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of, or inability to use, the service.",
+    "p2": "In no event shall LapTheWorld's total liability to you for all claims arising out of or related to the service exceed €100 (one hundred euros).",
+    "p3": "Some jurisdictions do not allow the exclusion of certain warranties or the limitation of liability for certain types of damages. In such jurisdictions, our liability shall be limited to the maximum extent permitted by law."
+  },
+  "s11": {
+    "heading": "11. Governing Law",
+    "p1": "These Terms of Service shall be governed by and construed in accordance with the laws of Bosnia and Herzegovina, without regard to its conflict of law provisions.",
+    "p2": "Any dispute arising from or relating to these terms or your use of LapTheWorld shall be subject to the exclusive jurisdiction of the courts of Bosnia and Herzegovina."
+  },
+  "s12": {
+    "heading": "12. Changes to Terms",
+    "p1": "We reserve the right to modify these Terms of Service at any time. When we make material changes, we will update the 'Last updated' date at the top of this page and, where appropriate, notify you by email.",
+    "p2": "Your continued use of LapTheWorld after any changes to these Terms of Service constitutes your acceptance of the updated terms. If you do not agree to the updated terms, you must stop using the service."
+  },
+  "s13": {
+    "heading": "13. Contact",
+    "p1": "If you have any questions about these Terms of Service, please contact us at:",
+    "email": "legal@laptheworld.com"
+  }
+}

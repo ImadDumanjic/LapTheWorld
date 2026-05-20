@@ -1,0 +1,27 @@
+{
+  "landing": {
+    "eyebrow": "Formula 1 · 2026 Race Weekend Guide",
+    "titleTop": "Your Grid.",
+    "titleBottom": "Your Journey.",
+    "subtitle": "Every race weekend is a story waiting to be written. Choose your Grand Prix and start planning.",
+    "round": "Round {{n}}",
+    "nextRace": "Next Race",
+    "viewGuide": "View Guide →",
+    "comingSoon": "Guide Coming Soon",
+    "seasonRounds": "{{season}} Season · {{count}} Rounds",
+    "status": {
+      "loading": "Loading season data…",
+      "errorTitle": "Unable to load race guides",
+      "errorLabel": "F1 Calendar",
+      "errorMessage": "Could not load race calendar. Please try again later."
+    }
+  },
+  "guide": {
+    "notFound": {
+      "eyebrow": "GP Travel Guide",
+      "title": "Guide Not Found",
+      "description": "No travel guide exists for \"{{slug}}\". Check the URL or head back home.",
+      "backToHome": "Back to Home"
+    }
+  }
+}

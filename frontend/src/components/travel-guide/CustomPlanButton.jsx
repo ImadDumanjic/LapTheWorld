@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { MessageSquare } from 'lucide-react'
 
 export default function CustomPlanButton({ guide }) {
   const navigate = useNavigate()
   const [hovered, setHovered] = useState(false)
+  const { t } = useTranslation('raceWeekend')
 
   const handleClick = () => {
     navigate(`/custom-plan?circuit=${encodeURIComponent(guide.country)}`)
@@ -33,7 +35,7 @@ export default function CustomPlanButton({ guide }) {
             pointerEvents: 'none',
           }}
         >
-          Create Your Own Plan
+          {t('customPlan.tooltip')}
         </div>
       )}
 
@@ -57,7 +59,7 @@ export default function CustomPlanButton({ guide }) {
           outline: 'none',
           flexShrink: 0,
         }}
-        aria-label="Create your own plan"
+        aria-label={t('customPlan.ariaLabel')}
       >
         <MessageSquare size={22} strokeWidth={2} />
       </button>

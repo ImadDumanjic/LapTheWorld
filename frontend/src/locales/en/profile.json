@@ -1,0 +1,75 @@
+{
+  "page": {
+    "eyebrow": "My Account",
+    "title": "Profile"
+  },
+  "fields": {
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "username": "Username",
+    "memberSince": "Member since"
+  },
+  "buttons": {
+    "editProfile": "Edit Profile",
+    "changePassword": "Change Password",
+    "saveChanges": "Save Changes",
+    "saving": "Saving…",
+    "cancel": "Cancel"
+  },
+  "gdpr": {
+    "title": "Download My Data",
+    "description": "Export a copy of all personal data we hold about you, in compliance with GDPR Article 20.",
+    "button": "Export Data",
+    "exporting": "Exporting…"
+  },
+  "danger": {
+    "title": "Danger Zone",
+    "deleteButton": "Delete Account"
+  },
+  "toasts": {
+    "updateSuccess": "Profile updated successfully",
+    "passwordSuccess": "Password updated successfully",
+    "saveFailed": "Failed to save changes",
+    "deleteFailed": "Failed to delete account",
+    "exportFailed": "Export failed. Please try again."
+  },
+  "changePassword": {
+    "step1Title": "Verify Identity",
+    "step1Description": "To change your password, first confirm your current password.",
+    "currentPasswordPlaceholder": "Current password",
+    "continueButton": "Continue",
+    "verifying": "Verifying…",
+    "step2Title": "Set New Password",
+    "newPasswordPlaceholder": "New password",
+    "confirmPasswordPlaceholder": "Confirm new password",
+    "strength": {
+      "veryWeak": "Very Weak",
+      "weak": "Weak",
+      "fair": "Fair",
+      "strong": "Strong",
+      "veryStrong": "Very Strong"
+    },
+    "rules": {
+      "minLength": "8+ characters",
+      "uppercase": "Uppercase letter",
+      "lowercase": "Lowercase letter",
+      "number": "Number",
+      "special": "Special character"
+    },
+    "passwordMismatch": "Passwords don't match",
+    "updateButton": "Update Password",
+    "updating": "Updating…",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "deleteModal": {
+    "eyebrow": "Destructive Action",
+    "title": "Delete Your Account?",
+    "description": "This action is permanent. All your data — profile, blogs, and session history — will be erased and cannot be recovered.",
+    "confirmButton": "Yes, Delete My Account",
+    "deleting": "Deleting…",
+    "cancel": "Cancel"
+  }
+}

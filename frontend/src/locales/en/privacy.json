@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "lastUpdated": "Last updated: 16 May 2026",
+    "eyebrow": "Legal",
+    "title": "Privacy Policy",
+    "termsLink": "Terms of Service →"
+  },
+  "s1": {
+    "heading": "1. Who We Are",
+    "p1": "LapTheWorld is a Formula 1 travel planning platform operated as a personal project. We help F1 fans plan race weekend travel with destination guides, race calendars, and community blog features.",
+    "p2": "For data protection purposes, the data controller is the individual operator of LapTheWorld. You can contact us at legal@laptheworld.com."
+  },
+  "s2": {
+    "heading": "2. Data We Collect",
+    "p1": "When you create an account, we collect your name, email address, username, and optionally your phone number. This information is stored in our database and used to provide you with a personalised experience.",
+    "p2": "When you use our blog feature, we store the content you submit, including text and images. We also store the date and time of submission and associate it with your account.",
+    "p3": "We collect technical data necessary for the operation of the service, including your authentication token stored in your browser's localStorage. We do not collect IP addresses, device fingerprints, or browsing behaviour beyond what is necessary for authentication."
+  },
+  "s3": {
+    "heading": "3. Legal Basis for Processing",
+    "p1": "We process your personal data on the following legal bases under the General Data Protection Regulation (GDPR):",
+    "p2": "Contract performance (Art. 6(1)(b) GDPR): Processing your name, email, username, and authentication data is necessary to provide you with the service you have signed up for, including account creation, login, and access to personalised features.",
+    "p3": "Legitimate interests (Art. 6(1)(f) GDPR): We process certain technical data — such as authentication tokens — to maintain the security and integrity of the service. This processing is in our legitimate interest and does not override your rights and freedoms.",
+    "p4": "Consent (Art. 6(1)(a) GDPR): Where we ask for your consent — for example, for optional analytics cookies — we will only process your data if you have clearly opted in. You may withdraw your consent at any time."
+  },
+  "s4": {
+    "heading": "4. Cookies & Local Storage",
+    "p1": "LapTheWorld uses localStorage — not traditional browser cookies — to store your authentication session and language preference. These are essential for the app to function and do not track you across other websites.",
+    "p2": "We do not use advertising cookies, tracking pixels, or third-party analytics services. If you choose to accept all cookies via our cookie banner, no additional data is collected — this option exists for forward compatibility only.",
+    "p3": "You can clear your localStorage at any time via your browser settings, which will log you out of LapTheWorld."
+  },
+  "s5": {
+    "heading": "5. Data Sharing",
+    "p1": "We do not sell, rent, or trade your personal data with third parties for marketing purposes.",
+    "p2": "Your data may be shared with the following categories of recipients only where strictly necessary:",
+    "p3": "Hosting and infrastructure providers who process data on our behalf under data processing agreements. These providers are contractually obligated to protect your data and may not use it for their own purposes.",
+    "p4": "Law enforcement or regulatory authorities where required by applicable law or a court order.",
+    "p5": "We do not transfer your personal data outside the European Economic Area (EEA) except where appropriate safeguards are in place, such as Standard Contractual Clauses approved by the European Commission."
+  },
+  "s6": {
+    "heading": "6. Your Rights Under GDPR",
+    "p1": "As a data subject under the GDPR, you have the following rights:",
+    "p2": "Right of access (Art. 15): You have the right to request a copy of the personal data we hold about you. You can exercise this right via the 'Export Data' feature in your profile settings.",
+    "p3": "Right to rectification (Art. 16): You have the right to request correction of inaccurate personal data. You can update your profile information directly in your account settings.",
+    "p4": "Right to erasure (Art. 17): You have the right to request deletion of your personal data where it is no longer necessary for the purposes for which it was collected. You can delete your account and all associated data via your profile settings.",
+    "p5": "Right to restriction of processing (Art. 18): You have the right to request that we restrict the processing of your personal data in certain circumstances.",
+    "p6": "Right to data portability (Art. 20): You have the right to receive your personal data in a structured, commonly used, and machine-readable format. Use the 'Export Data' feature in your profile to download your data.",
+    "p7": "Right to object (Art. 21): You have the right to object to processing of your personal data where we rely on legitimate interests as the legal basis.",
+    "p8": "Right to lodge a complaint: You have the right to lodge a complaint with a supervisory authority. In Bosnia and Herzegovina, the competent authority is the Personal Data Protection Agency (Agencija za zaštitu ličnih podataka).",
+    "p9": "To exercise any of these rights, please contact us at legal@laptheworld.com. We will respond to your request within 30 days."
+  },
+  "s7": {
+    "heading": "7. Data Retention",
+    "p1": "We retain your personal data for as long as your account remains active. If you delete your account, all associated personal data — including your profile information, blog posts, and session history — will be permanently erased from our systems within 30 days.",
+    "p2": "We may retain certain anonymised or aggregated data for statistical purposes after account deletion, but this data cannot be used to identify you."
+  },
+  "s8": {
+    "heading": "8. Security",
+    "p1": "We take the security of your personal data seriously. We implement appropriate technical and organisational measures to protect your data against unauthorised access, alteration, disclosure, or destruction.",
+    "p2": "These measures include password hashing using bcrypt, account lockout after multiple failed login attempts, time-limited password reset tokens, and two-factor authentication for administrative accounts.",
+    "p3": "However, no method of transmission over the internet or electronic storage is completely secure. While we strive to protect your data, we cannot guarantee absolute security."
+  },
+  "s9": {
+    "heading": "9. Changes to This Policy",
+    "p1": "We may update this Privacy Policy from time to time to reflect changes in our practices or applicable law. When we make material changes, we will update the 'Last updated' date at the top of this page.",
+    "p2": "We encourage you to review this Privacy Policy periodically. Your continued use of LapTheWorld after any changes constitutes your acceptance of the updated policy.",
+    "p3": "If you have any questions about this Privacy Policy or our data practices, please contact us at legal@laptheworld.com."
+  }
+}

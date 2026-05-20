@@ -1,4 +1,7 @@
+import { useTranslation } from 'react-i18next'
+
 export default function AuthRequiredModal({ onClose, onNavigate }) {
+  const { t } = useTranslation('auth')
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
       {/* Backdrop */}
@@ -15,7 +18,7 @@ export default function AuthRequiredModal({ onClose, onNavigate }) {
         {/* Close */}
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t('close', { ns: 'common' })}
           style={{
             position: 'absolute', top: 14, right: 14,
             background: 'none', border: 'none', cursor: 'pointer',
@@ -49,7 +52,7 @@ export default function AuthRequiredModal({ onClose, onNavigate }) {
           textAlign: 'center', color: '#fff', fontSize: 18, fontWeight: 800,
           letterSpacing: '3px', textTransform: 'uppercase', marginBottom: 12,
         }}>
-          Members Only
+          {t('authRequired.title')}
         </h3>
 
         {/* Description */}
@@ -57,7 +60,7 @@ export default function AuthRequiredModal({ onClose, onNavigate }) {
           textAlign: 'center', color: 'rgba(255,255,255,0.45)', fontSize: 13,
           lineHeight: 1.7, marginBottom: 28,
         }}>
-          Live Timing is available to registered users only. Create a free account or log in to access real-time F1 session data.
+          {t('authRequired.description')}
         </p>
 
         {/* CTA button */}
@@ -74,7 +77,7 @@ export default function AuthRequiredModal({ onClose, onNavigate }) {
           onMouseEnter={e => { e.currentTarget.style.filter = 'brightness(1.2)' }}
           onMouseLeave={e => { e.currentTarget.style.filter = 'brightness(1)' }}
         >
-          Log In / Register
+          {t('authRequired.loginRegister')}
         </button>
 
         {/* Dismiss link */}
@@ -89,7 +92,7 @@ export default function AuthRequiredModal({ onClose, onNavigate }) {
             onMouseEnter={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.5)' }}
             onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.25)' }}
           >
-            Maybe later
+            {t('authRequired.maybeLater')}
           </button>
         </div>
       </div>

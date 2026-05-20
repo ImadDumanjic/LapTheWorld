@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import useStandings from '../hooks/useStandings'
 import { fetchRaceCalendar } from '../services/calendarService'
 import { getFlagUrl } from '../components/calendar/countryFlags'
+import { formatShortDate } from '../utils/format'
 
 // ─── Travel guide slug map ────────────────────────────────────────────────────
 // Keyed by race.raceName (Ergast/Jolpica API value — stable across seasons).
@@ -65,12 +67,6 @@ function getCountdown(raceDate, now) {
   }
 }
 
-function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString('en-GB', {
-    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-  })
-}
-
 const pad = (n) => String(n).padStart(2, '0')
 
 // ─── Countdown unit ───────────────────────────────────────────────────────────
@@ -97,6 +93,7 @@ function CountdownUnit({ value, label, accent }) {
 // ─── Race card ────────────────────────────────────────────────────────────────
 
 function RaceCard({ race, now, isNext }) {
+  const { t, i18n } = useTranslation('calendar')
   const raceDate = getRaceDateTime(race)
   const { finished, days, hours, minutes, seconds } = getCountdown(raceDate, now)
   const country     = race.Circuit.Location.country
@@ -165,14 +162,14 @@ function RaceCard({ race, now, isNext }) {
         {/* Top row: round + finished badge */}
         <div className="flex items-start justify-between">
           <span className="text-white/35 text-[9px] uppercase tracking-[3px] font-semibold">
-            Round {race.round}
+            {t('race.round', { n: race.round })}
           </span>
           {finished && (
             <span
               className="text-[8px] uppercase tracking-[1.5px] font-bold px-2 py-0.5 rounded-full"
               style={{ color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.12)' }}
             >
-              Finished
+              {t('race.finished')}
             </span>
           )}
           {isNext && !finished && (
@@ -180,7 +177,7 @@ function RaceCard({ race, now, isNext }) {
               className="text-[8px] uppercase tracking-[1.5px] font-bold px-2 py-0.5 rounded-full"
               style={{ color: 'rgba(255,255,255,0.7)', border: '1px solid rgba(255,255,255,0.2)' }}
             >
-              Next Race
+              {t('race.nextRace')}
             </span>
           )}
         </div>
@@ -197,19 +194,19 @@ function RaceCard({ race, now, isNext }) {
             {locality} · {circuitName}
           </p>
           <p className="text-white/40 text-[11px] uppercase tracking-[1px] mb-3">
-            {formatDate(race.date)}
+            {formatShortDate(race.date, i18n.language)}
           </p>
 
           {finished ? (
             <p className="text-white/20 text-[9px] uppercase tracking-[2.5px] font-semibold">
-              Race complete
+              {t('race.raceComplete')}
             </p>
           ) : (
             <div className="flex gap-1.5 justify-center">
-              <CountdownUnit value={days}    label="Days" />
-              <CountdownUnit value={hours}   label="Hrs"  />
-              <CountdownUnit value={minutes} label="Min"  />
-              <CountdownUnit value={seconds} label="Sec"  accent />
+              <CountdownUnit value={days}    label={t('countdown.days',    { ns: 'common' })} />
+              <CountdownUnit value={hours}   label={t('countdown.hours',   { ns: 'common' })} />
+              <CountdownUnit value={minutes} label={t('countdown.minutes', { ns: 'common' })} />
+              <CountdownUnit value={seconds} label={t('countdown.seconds', { ns: 'common' })} accent />
             </div>
           )}
 
@@ -218,7 +215,7 @@ function RaceCard({ race, now, isNext }) {
               className="mt-3 text-[8px] font-extrabold uppercase tracking-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               style={{ color: 'rgba(100,168,200,0.85)' }}
             >
-              View Travel Guide →
+              {t('race.viewTravelGuide')}
             </p>
           )}
         </div>
@@ -231,6 +228,7 @@ function RaceCard({ race, now, isNext }) {
 // ─── Loading / error state ────────────────────────────────────────────────────
 
 function CalendarStatus({ type, message }) {
+  const { t } = useTranslation('calendar')
   return (
     <div
       className="rounded-xl border border-white/[0.08] px-4 py-16 text-center"
@@ -238,12 +236,12 @@ function CalendarStatus({ type, message }) {
     >
       {type === 'loading' ? (
         <p className="text-[11px] font-extrabold uppercase tracking-[4px] text-white/30 animate-pulse">
-          Loading calendar...
+          {t('status.loading')}
         </p>
       ) : (
         <>
           <p className="text-[11px] font-extrabold uppercase tracking-[4px] text-white/40 mb-3">
-            Unable to load calendar
+            {t('status.errorTitle')}
           </p>
           <p className="text-[12px] text-white/25">{message}</p>
         </>
@@ -255,6 +253,7 @@ function CalendarStatus({ type, message }) {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function CalendarPage() {
+  const { t } = useTranslation('calendar')
   const { data, loading, error } = useStandings(fetchRaceCalendar)
   const [now, setNow] = useState(() => Date.now())
 
@@ -279,10 +278,15 @@ export default function CalendarPage() {
         <div className="mb-8">
           <p className="flex items-center gap-2 text-[11px] font-extrabold tracking-[4px] uppercase text-white/40 mb-3">
             <span>🗓</span>
-            <span>Formula 1 · {data?.season ? `${data.season} Season` : 'Current Season'}</span>
+            <span>
+              {data?.season
+                ? t('page.eyebrowSeason', { season: data.season })
+                : t('page.eyebrowDefault')
+              }
+            </span>
           </p>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-white uppercase tracking-[2px]">
-            Race Calendar
+            {t('page.title')}
           </h1>
         </div>
 

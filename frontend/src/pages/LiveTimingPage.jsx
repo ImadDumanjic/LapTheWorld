@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { getUserAuthHeaders } from '../services/sessionAuth'
 
 const API = `${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/live`
@@ -72,6 +73,7 @@ function Spinner() {
 }
 
 function LiveBadge({ active }) {
+  const { t } = useTranslation('liveTiming')
   if (active) {
     return (
       <span style={{
@@ -84,7 +86,7 @@ function LiveBadge({ active }) {
           width: 7, height: 7, borderRadius: '50%', background: '#22c55e',
           animation: 'ltw-pulse 1.4s ease-in-out infinite', display: 'inline-block',
         }} />
-        LIVE
+        {t('badge.live')}
       </span>
     )
   }
@@ -97,19 +99,20 @@ function LiveBadge({ active }) {
       color: 'rgba(255,255,255,0.3)',
     }}>
       <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'rgba(255,255,255,0.3)', display: 'inline-block' }} />
-      NO ACTIVE SESSION
+      {t('badge.noSession')}
     </span>
   )
 }
 
 function WeatherStrip({ weather }) {
+  const { t } = useTranslation('liveTiming')
   if (!weather || !Object.keys(weather).length) return null
   const items = [
-    { label: 'TRACK TEMP', value: weather.TrackTemp    != null ? `${weather.TrackTemp}°C`    : '—' },
-    { label: 'AIR TEMP',   value: weather.AirTemp      != null ? `${weather.AirTemp}°C`      : '—' },
-    { label: 'HUMIDITY',   value: weather.Humidity     != null ? `${weather.Humidity}%`      : '—' },
-    { label: 'RAINFALL',   value: weather.Rainfall     != null ? (weather.Rainfall ? 'Yes' : 'No') : '—' },
-    { label: 'WIND SPEED', value: weather.WindSpeed    != null ? `${weather.WindSpeed} m/s`  : '—' },
+    { label: t('weather.trackTemp'), value: weather.TrackTemp    != null ? `${weather.TrackTemp}°C`    : '—' },
+    { label: t('weather.airTemp'),   value: weather.AirTemp      != null ? `${weather.AirTemp}°C`      : '—' },
+    { label: t('weather.humidity'),  value: weather.Humidity     != null ? `${weather.Humidity}%`      : '—' },
+    { label: t('weather.rainfall'),  value: weather.Rainfall     != null ? (weather.Rainfall ? t('weather.yes') : t('weather.no')) : '—' },
+    { label: t('weather.windSpeed'), value: weather.WindSpeed    != null ? `${weather.WindSpeed} m/s`  : '—' },
   ]
   return (
     <div style={{
@@ -190,7 +193,8 @@ function buildRows(driverList, timingData) {
 // ─── Main page ────────────────────────────────────────────────────────────────
 
 export default function LiveTimingPage() {
-  const navigate   = useNavigate()
+  const navigate    = useNavigate()
+  const { t }       = useTranslation('liveTiming')
   const intervalRef = useRef(null)
 
   const [data,    setData]    = useState(null)
@@ -223,7 +227,7 @@ export default function LiveTimingPage() {
         intervalRef.current = setInterval(doFetch, raw.sessionActive ? POLL_ACTIVE : POLL_INACTIVE)
       } catch (err) {
         if (cancelled) return
-        setError('Could not reach the live timing service. Please check your connection.')
+        setError(t('error.message'))
         setLoading(false)
         clearInterval(intervalRef.current)
         intervalRef.current = setInterval(doFetch, 30_000)
@@ -235,7 +239,7 @@ export default function LiveTimingPage() {
       cancelled = true
       clearInterval(intervalRef.current)
     }
-  }, [navigate])
+  }, [navigate, t])
 
   const sessionInfo  = data?.sessionInfo  ?? {}
   const driverList   = data?.driverList   ?? {}
@@ -253,6 +257,17 @@ export default function LiveTimingPage() {
 
   const totalLaps    = lapCount.TotalLaps ?? null
   const currentLap   = lapCount.CurrentLap ?? null
+
+  const TABLE_HEADERS = [
+    t('table.headers.pos'),
+    t('table.headers.driver'),
+    t('table.headers.team'),
+    t('table.headers.gap'),
+    t('table.headers.lastLap'),
+    t('table.headers.bestLap'),
+    t('table.headers.tyre'),
+    t('table.headers.pits'),
+  ]
 
   return (
     <>
@@ -275,13 +290,13 @@ export default function LiveTimingPage() {
               textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', marginBottom: 12,
             }}>
               <span>🏎</span>
-              <span>Formula 1 · Live Session Data</span>
+              <span>{t('page.eyebrow')}</span>
             </p>
             <h1 style={{
               fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 800,
               color: '#fff', textTransform: 'uppercase', letterSpacing: '2px', lineHeight: 1,
             }}>
-              Live Timing
+              {t('page.title')}
             </h1>
           </div>
 
@@ -304,7 +319,7 @@ export default function LiveTimingPage() {
                     marginLeft: 'auto', fontSize: 11, fontWeight: 700,
                     color: 'rgba(255,255,255,0.5)', letterSpacing: 1,
                   }}>
-                    LAP {currentLap} / {totalLaps}
+                    {t('session.lap', { n: currentLap, total: totalLaps })}
                   </span>
                 )}
               </>
@@ -331,7 +346,7 @@ export default function LiveTimingPage() {
                 onMouseEnter={e => e.currentTarget.style.background = 'rgba(0,210,255,0.15)'}
                 onMouseLeave={e => e.currentTarget.style.background = 'rgba(0,210,255,0.08)'}
               >
-                Retry
+                {t('error.retry')}
               </button>
             </div>
           )}
@@ -345,18 +360,18 @@ export default function LiveTimingPage() {
                 background: 'rgba(15, 32, 39, 0.6)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14,
               }}>
                 <p style={{ fontSize: 20, fontWeight: 800, color: '#fff', letterSpacing: 1, marginBottom: 10 }}>
-                  No Session Currently Active
+                  {t('session.noSessionTitle')}
                 </p>
                 <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.35)', maxWidth: 440, margin: '0 auto' }}>
-                  Live timing will appear here automatically when a Formula 1 session begins.
+                  {t('session.noSessionDescription')}
                 </p>
                 {sessionInfo.Type && (
                   <p style={{ marginTop: 24, fontSize: 11, color: 'rgba(255,255,255,0.25)', letterSpacing: '1px' }}>
-                    Last session: {sessionName}{circuitName !== '—' ? ` — ${circuitName}` : ''}
+                    {t('session.lastSession')} {sessionName}{circuitName !== '—' ? ` — ${circuitName}` : ''}
                   </p>
                 )}
                 <p style={{ marginTop: 16, fontSize: 10, color: 'rgba(255,255,255,0.18)', letterSpacing: '1px' }}>
-                  Checking for new session every 5 minutes
+                  {t('session.checkingInterval')}
                 </p>
               </div>
             </>
@@ -372,7 +387,7 @@ export default function LiveTimingPage() {
                   textAlign: 'center', padding: '60px 20px',
                   background: 'rgba(15, 32, 39, 0.6)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14,
                 }}>
-                  <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.35)' }}>Waiting for timing data…</p>
+                  <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.35)' }}>{t('session.waiting')}</p>
                 </div>
               ) : (
                 <div style={{ overflowX: 'auto' }}>
@@ -383,10 +398,10 @@ export default function LiveTimingPage() {
                   }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-                        {['POS', 'DRIVER', 'TEAM', 'GAP', 'LAST LAP', 'BEST LAP', 'TYRE', 'PITS'].map(h => (
-                          <th key={h} style={{
+                        {TABLE_HEADERS.map((h, i) => (
+                          <th key={i} style={{
                             padding: '11px 16px',
-                            textAlign: h === 'POS' || h === 'PITS' ? 'center' : 'left',
+                            textAlign: (i === 0 || i === 7) ? 'center' : 'left',
                             fontSize: 9, fontWeight: 800, letterSpacing: '2px',
                             textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', whiteSpace: 'nowrap',
                           }}>{h}</th>
@@ -425,12 +440,12 @@ export default function LiveTimingPage() {
                                   {row.fullName}
                                   {row.isFastest && (
                                     <span style={{ marginLeft: 8, fontSize: 9, color: '#c084fc', fontWeight: 800, letterSpacing: '1px' }}>
-                                      ⚡ FASTEST
+                                      ⚡ {t('table.fastest')}
                                     </span>
                                   )}
                                   {row.inPit && (
                                     <span style={{ marginLeft: 8, fontSize: 9, color: '#facc15', fontWeight: 800, letterSpacing: '1px' }}>
-                                      PIT
+                                      {t('table.pit')}
                                     </span>
                                   )}
                                 </div>
@@ -448,7 +463,7 @@ export default function LiveTimingPage() {
 
                           {/* Gap */}
                           <td style={{ padding: '12px 16px', fontSize: 12, fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: row.pos === 1 ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.7)' }}>
-                            {row.pos === 1 ? 'Leader' : (row.gap ? row.gap : '—')}
+                            {row.pos === 1 ? t('table.leader') : (row.gap ? row.gap : '—')}
                           </td>
 
                           {/* Last lap */}
@@ -476,7 +491,7 @@ export default function LiveTimingPage() {
                   </table>
 
                   <p style={{ marginTop: 10, fontSize: 10, color: 'rgba(255,255,255,0.2)', letterSpacing: '1px', textAlign: 'right' }}>
-                    Updates every 5s · via F1 Live Timing
+                    {t('session.updateNote')}
                   </p>
                 </div>
               )}

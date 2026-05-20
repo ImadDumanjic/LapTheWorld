@@ -1,0 +1,18 @@
+{
+  "page": {
+    "eyebrowSeason": "Formula 1 · Sezona {{season}}",
+    "eyebrowDefault": "Formula 1 · Trenutna sezona",
+    "title": "Kalendar trka"
+  },
+  "race": {
+    "round": "Runda {{n}}",
+    "nextRace": "Sljedeća trka",
+    "finished": "Završeno",
+    "raceComplete": "Trka završena",
+    "viewTravelGuide": "Vidi vodič →"
+  },
+  "status": {
+    "loading": "Učitavanje kalendara...",
+    "errorTitle": "Nije moguće učitati kalendar"
+  }
+}

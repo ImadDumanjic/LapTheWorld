@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 const CONSENT_KEY = 'cookieConsent'
 
@@ -18,12 +19,12 @@ export default function CookieConsentBanner() {
   const [visible, setVisible] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const { consent, acceptAll, acceptEssential } = useCookieConsent()
+  const { t } = useTranslation('cookie')
 
   useEffect(() => {
     if (!localStorage.getItem(CONSENT_KEY)) {
-      // Brief delay so it doesn't flash immediately on page load
-      const t = setTimeout(() => setVisible(true), 800)
-      return () => clearTimeout(t)
+      const timer = setTimeout(() => setVisible(true), 800)
+      return () => clearTimeout(timer)
     }
   }, [])
 
@@ -35,7 +36,7 @@ export default function CookieConsentBanner() {
   return (
     <div
       role="dialog"
-      aria-label="Cookie consent"
+      aria-label={t('ariaLabel')}
       aria-modal="false"
       style={{
         position: 'fixed',
@@ -82,17 +83,17 @@ export default function CookieConsentBanner() {
               </svg>
             </div>
             <span style={{ fontSize: 13, fontWeight: 700, color: '#fff', letterSpacing: '0.02em' }}>
-              Your Privacy
+              {t('title')}
             </span>
           </div>
           <span style={{ fontSize: 10, fontWeight: 700, color: 'rgba(100,168,200,0.45)', textTransform: 'uppercase', letterSpacing: '0.2em', paddingTop: 2 }}>
-            GDPR Notice
+            {t('gdprNotice')}
           </span>
         </div>
 
         {/* Body */}
         <p style={{ fontSize: 12.5, lineHeight: 1.65, color: 'rgba(255,255,255,0.45)', marginBottom: 6 }}>
-          We use essential cookies to keep you signed in and the app functional. No tracking or advertising cookies are used.
+          {t('body')}
         </p>
 
         {/* Expanded detail */}
@@ -102,8 +103,8 @@ export default function CookieConsentBanner() {
             background: 'rgba(44,83,100,0.08)', border: '1px solid rgba(44,83,100,0.2)',
           }}>
             <p style={{ fontSize: 11.5, lineHeight: 1.6, color: 'rgba(255,255,255,0.35)', margin: 0 }}>
-              <strong style={{ color: 'rgba(100,168,200,0.7)', display: 'block', marginBottom: 4 }}>Essential cookies (always active)</strong>
-              Authentication token — keeps you logged in during your session. Stored in localStorage, cleared on logout. No third-party services receive this data.
+              <strong style={{ color: 'rgba(100,168,200,0.7)', display: 'block', marginBottom: 4 }}>{t('essentialTitle')}</strong>
+              {t('essentialDetail')}
             </p>
           </div>
         )}
@@ -116,7 +117,7 @@ export default function CookieConsentBanner() {
             textDecoration: 'underline', textDecorationColor: 'rgba(100,168,200,0.25)',
           }}
         >
-          {expanded ? 'Show less ↑' : 'What do we store? ↓'}
+          {expanded ? t('hideDetails') : t('showDetails')}
         </button>
 
         {/* Actions */}
@@ -134,7 +135,7 @@ export default function CookieConsentBanner() {
             onMouseEnter={e => { e.currentTarget.style.background = '#00D2FF'; e.currentTarget.style.boxShadow = '0 0 30px rgba(0,210,255,0.45)' }}
             onMouseLeave={e => { e.currentTarget.style.background = 'rgba(0,210,255,0.9)'; e.currentTarget.style.boxShadow = '0 0 20px rgba(0,210,255,0.25)' }}
           >
-            Accept All
+            {t('acceptAll')}
           </button>
           <button
             onClick={handleEssential}
@@ -148,18 +149,18 @@ export default function CookieConsentBanner() {
             onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(44,83,100,0.75)'; e.currentTarget.style.color = 'rgba(255,255,255,0.8)' }}
             onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(44,83,100,0.45)'; e.currentTarget.style.color = 'rgba(255,255,255,0.55)' }}
           >
-            Essential Only
+            {t('essentialOnly')}
           </button>
         </div>
 
         {/* Footer link */}
         <p style={{ marginTop: 12, fontSize: 11, color: 'rgba(255,255,255,0.22)', textAlign: 'center' }}>
           <Link to="/privacy" style={{ color: 'rgba(100,168,200,0.45)', textDecoration: 'underline', textDecorationColor: 'rgba(100,168,200,0.2)' }}>
-            Privacy Policy
+            {t('footer.privacyPolicy', { ns: 'common' })}
           </Link>
           {' · '}
           <Link to="/terms" style={{ color: 'rgba(100,168,200,0.45)', textDecoration: 'underline', textDecorationColor: 'rgba(100,168,200,0.2)' }}>
-            Terms of Service
+            {t('footer.termsOfService', { ns: 'common' })}
           </Link>
         </p>
       </div>

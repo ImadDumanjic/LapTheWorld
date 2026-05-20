@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
@@ -238,6 +239,7 @@ function MessageBubble({ message }) {
 
 // ── Chat input ────────────────────────────────────────────────────────────────
 function ChatInput({ onSend, disabled }) {
+  const { t } = useTranslation('customPlan')
   const [value, setValue] = useState('')
   const textareaRef = useRef(null)
 
@@ -281,7 +283,7 @@ function ChatInput({ onSend, disabled }) {
           onChange={handleInput}
           onKeyDown={handleKeyDown}
           disabled={disabled}
-          placeholder="Describe your trip — arrival date, budget, interests..."
+          placeholder={t('chat.placeholder')}
           rows={1}
           style={{
             width: '100%',
@@ -302,7 +304,7 @@ function ChatInput({ onSend, disabled }) {
         <button
           onClick={submit}
           disabled={disabled || !value.trim()}
-          aria-label="Send"
+          aria-label={t('page.send')}
           style={{
             position: 'absolute',
             right: 10,
@@ -336,7 +338,7 @@ function ChatInput({ onSend, disabled }) {
         marginTop: 8,
         letterSpacing: '0.5px',
       }}>
-        Press Enter to send · Shift+Enter for new line
+        {t('chat.helperText')}
       </p>
     </div>
   )
@@ -344,13 +346,14 @@ function ChatInput({ onSend, disabled }) {
 
 // ── Back button ───────────────────────────────────────────────────────────────
 function BackButton({ onClick }) {
+  const { t } = useTranslation('customPlan')
   const [hovered, setHovered] = useState(false)
   return (
     <button
       onClick={onClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      aria-label="Go back"
+      aria-label={t('page.back')}
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -372,7 +375,7 @@ function BackButton({ onClick }) {
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="15 18 9 12 15 6"/>
       </svg>
-      Back
+      {t('page.back')}
     </button>
   )
 }
@@ -381,6 +384,7 @@ function BackButton({ onClick }) {
 export default function CustomPlanPage() {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
+  const { t } = useTranslation('customPlan')
   const circuit = searchParams.get('circuit') || ''
 
   const [messages, setMessages] = useState([])
@@ -393,10 +397,10 @@ export default function CustomPlanPage() {
   useEffect(() => {
     setMessages([{
       role: 'assistant',
-      content: `Hey! I'm your personal race weekend planner 🏎️ Tell me when you're arriving, how long you're staying, and what you're most excited about — and I'll build your perfect ${gpLabel} plan!`,
+      content: t('chat.greeting', { gpLabel }),
       isGreeting: true,
     }])
-  }, [gpLabel])
+  }, [gpLabel, t])
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -432,8 +436,8 @@ export default function CustomPlanPage() {
     } catch (err) {
       const msg = err?.message || ''
       const userFacingError = msg.includes('quota') || msg.includes('429')
-        ? `The AI planner is temporarily rate-limited. ${msg.replace('API quota exceeded.', '').trim() || 'Please try again in a moment.'}`
-        : "Sorry, I couldn't connect to the planner right now. Please check your internet connection and try again."
+        ? t('chat.rateLimitError')
+        : t('chat.connectionError')
 
       setMessages(prev => [
         ...prev,
@@ -442,7 +446,7 @@ export default function CustomPlanPage() {
     } finally {
       setIsTyping(false)
     }
-  }, [messages, isTyping, circuit])
+  }, [messages, isTyping, circuit, t])
 
   return (
     <>
@@ -478,7 +482,7 @@ export default function CustomPlanPage() {
                 borderRadius: 20,
                 padding: '4px 12px',
               }}>
-                {circuitDisplay} GP
+                {t('page.circuitLabel', { circuit: circuitDisplay })}
               </span>
             )}
           </div>
@@ -508,7 +512,7 @@ export default function CustomPlanPage() {
             marginBottom: 10,
             position: 'relative',
           }}>
-            AI Race Weekend Planner
+            {t('page.eyebrow')}
           </p>
 
           <h1 style={{
@@ -521,8 +525,8 @@ export default function CustomPlanPage() {
             marginBottom: 10,
             position: 'relative',
           }}>
-            Your Race Weekend.<br />
-            <span style={{ color: '#4DD0E1' }}>Your Way.</span>
+            {t('page.titleTop')}<br />
+            <span style={{ color: '#4DD0E1' }}>{t('page.titleBottom')}</span>
           </h1>
 
           <p style={{
@@ -533,7 +537,7 @@ export default function CustomPlanPage() {
             lineHeight: 1.5,
             position: 'relative',
           }}>
-            Tell us about your trip and we'll build your perfect race weekend plan.
+            {t('page.subtitle')}
           </p>
 
           {circuit && (
@@ -550,7 +554,7 @@ export default function CustomPlanPage() {
               letterSpacing: '1px',
               position: 'relative',
             }}>
-              Planning your {gpLabel} weekend
+              {t('page.planningLabel', { gpLabel })}
             </div>
           )}
 
@@ -571,7 +575,7 @@ export default function CustomPlanPage() {
           overflowY: 'auto',
           padding: '12px 20px 8px',
           scrollbarWidth: 'none',
-          msOverflowStyle: 'none', // IE/Edge
+          msOverflowStyle: 'none',
         }}>
           <div style={{ maxWidth: 860, margin: '0 auto' }}>
             {messages.map((msg, i) => (

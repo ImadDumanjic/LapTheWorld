@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AudioProvider } from './context/AudioContext'
 import WelcomePage from './pages/WelcomePage'
@@ -55,8 +57,13 @@ function AdminRoute({ children }) {
 
 function Layout() {
   const { pathname } = useLocation()
+  const { i18n } = useTranslation()
   const showHeader = !HIDE_HEADER_ON.includes(pathname)
   const showFooter = !HIDE_FOOTER_ON.includes(pathname)
+
+  useEffect(() => {
+    document.documentElement.lang = i18n.language?.split('-')[0] ?? 'en'
+  }, [i18n.language])
 
   return (
     <div className="bg-page-gradient">

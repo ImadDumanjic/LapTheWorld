@@ -1,0 +1,12 @@
+{
+  "title": "Vaša privatnost",
+  "gdprNotice": "GDPR obavijest",
+  "body": "Koristimo esencijalne kolačiće kako bismo vas zadržali prijavljenim i aplikaciju funkcionalnom. Ne koriste se kolačići za praćenje ili oglašavanje.",
+  "essentialTitle": "Esencijalni kolačići (uvijek aktivni)",
+  "essentialDetail": "Token za autentifikaciju — zadržava vas prijavljenim tokom sesije. Pohranjen u localStorage, briše se pri odjavi. Nijedna treća strana ne prima ove podatke.",
+  "showDetails": "Šta pohranjujemo? ↓",
+  "hideDetails": "Prikaži manje ↑",
+  "acceptAll": "Prihvati sve",
+  "essentialOnly": "Samo esencijalni",
+  "ariaLabel": "Pristanak na kolačiće"
+}

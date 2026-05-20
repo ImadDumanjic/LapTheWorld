@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import travelGuideImage   from '../../assets/TravelGuideGrandPrix.webp'
 import monacoHero         from '../../assets/MonacoHero.webp'
 import canadaHero         from '../../assets/CanadaHero.webp'
@@ -93,6 +94,7 @@ function CircuitDecoration() {
 
 // ── Scroll indicator ──────────────────────────────────────────────────────────
 function ScrollIndicator() {
+  const { t } = useTranslation('raceWeekend')
   return (
     <div
       className="absolute -bottom-10 sm:-bottom-2 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-4 select-none pointer-events-none"
@@ -108,7 +110,7 @@ function ScrollIndicator() {
           color: 'rgba(180,220,235,0.7)',
         }}
       >
-        SCROLL
+        {t('hero.scroll')}
       </span>
 
       {/* Glowing vertical line — layered for the halo effect */}

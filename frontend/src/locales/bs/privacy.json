@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "lastUpdated": "Posljednja izmjena: 16. maj 2026.",
+    "eyebrow": "Pravni dokumenti",
+    "title": "Politika privatnosti",
+    "termsLink": "Uvjeti korištenja →"
+  },
+  "s1": {
+    "heading": "1. Ko smo mi",
+    "p1": "LapTheWorld je platforma za planiranje putovanja na Formula 1 utrke, koja se vodi kao lični projekat. Pomažemo navijačima Formule 1 da planiraju putovanje za trkačke vikende uz vodiče o destinacijama, kalendare trka i funkcije zajedničkog bloga.",
+    "p2": "Za potrebe zaštite podataka, voditelj obrade podataka je individualni operater platforme LapTheWorld. Možete nas kontaktirati na legal@laptheworld.com."
+  },
+  "s2": {
+    "heading": "2. Podaci koje prikupljamo",
+    "p1": "Kada kreirate račun, prikupljamo vaše ime, email adresu, korisničko ime i, opciono, vaš broj telefona. Ove informacije se pohranjuju u našu bazu podataka i koriste se za pružanje personalizovanog iskustva.",
+    "p2": "Kada koristite funkciju bloga, pohranjujemo sadržaj koji podnosite, uključujući tekstove i slike. Također pohranjujemo datum i vrijeme podnošenja i povezujemo ih s vašim računom.",
+    "p3": "Prikupljamo tehničke podatke neophodne za rad servisa, uključujući vaš token za autentifikaciju pohranjen u localStorage vašeg pregledača. Ne prikupljamo IP adrese, otiske uređaja niti ponašanje pri pregledavanju osim onog što je neophodno za autentifikaciju."
+  },
+  "s3": {
+    "heading": "3. Pravna osnova za obradu",
+    "p1": "Vaše osobne podatke obrađujemo na sljedećim pravnim osnovama prema Općoj uredbi o zaštiti podataka (GDPR):",
+    "p2": "Izvršenje ugovora (čl. 6(1)(b) GDPR): Obrada vašeg imena, emaila, korisničkog imena i podataka za autentifikaciju neophodna je za pružanje usluge za koju ste se registrirali, uključujući kreiranje računa, prijavu i pristup personaliziranim funkcijama.",
+    "p3": "Legitimni interesi (čl. 6(1)(f) GDPR): Obrađujemo određene tehničke podatke — kao što su tokeni za autentifikaciju — kako bismo održali sigurnost i integritet servisa. Ova obrada je u našem legitimnom interesu i ne nadjačava vaša prava i slobode.",
+    "p4": "Pristanak (čl. 6(1)(a) GDPR): Gdje tražimo vaš pristanak — na primjer, za opcione analitičke kolačiće — obrađivat ćemo vaše podatke samo ako ste se jasno složili. Pristanak možete povući u bilo kojem trenutku."
+  },
+  "s4": {
+    "heading": "4. Kolačići i lokalna pohrana",
+    "p1": "LapTheWorld koristi localStorage — ne tradicionalne kolačiće pregledača — za pohranjivanje vaše autentifikacijske sesije i jezičnih postavki. Ovi podaci su neophodni za funkcioniranje aplikacije i ne prate vas na drugim web stranicama.",
+    "p2": "Ne koristimo kolačiće za oglašavanje, piksele za praćenje niti usluge analitike trećih strana. Ako odaberete prihvatiti sve kolačiće putem našeg bannera, ne prikupljaju se dodatni podaci — ova opcija postoji isključivo radi buduće kompatibilnosti.",
+    "p3": "localStorage možete obrisati u bilo kojem trenutku putem postavki vašeg pregledača, što će vas odjaviti s platforme LapTheWorld."
+  },
+  "s5": {
+    "heading": "5. Dijeljenje podataka",
+    "p1": "Ne prodajemo, ne iznajmljujemo niti ne trgujemo vašim osobnim podacima s trećim stranama u marketinške svrhe.",
+    "p2": "Vaši podaci mogu biti podijeljeni sa sljedećim kategorijama primatelja isključivo tamo gdje je to strogo neophodno:",
+    "p3": "Pružatelji usluga hostinga i infrastrukture koji obrađuju podatke u naše ime prema ugovorima o obradi podataka. Ti pružatelji su ugovorno obavezani zaštititi vaše podatke i ne mogu ih koristiti u vlastite svrhe.",
+    "p4": "Tijela kaznenog progona ili regulatorna tijela gdje to zahtijeva primjenjivo pravo ili sudska naredba.",
+    "p5": "Ne prenosimo vaše osobne podatke izvan Europskog ekonomskog prostora (EEP) osim ako su uspostavljene odgovarajuće zaštitne mjere, kao što su Standardne ugovorne klauzule koje je odobrila Europska komisija."
+  },
+  "s6": {
+    "heading": "6. Vaša prava prema GDPR-u",
+    "p1": "Kao ispitanik prema GDPR-u, imate sljedeća prava:",
+    "p2": "Pravo na pristup (čl. 15): Imate pravo zatražiti kopiju osobnih podataka koje čuvamo o vama. Ovo pravo možete ostvariti putem funkcije 'Izvezi podatke' u postavkama vašeg profila.",
+    "p3": "Pravo na ispravak (čl. 16): Imate pravo zatražiti ispravak netačnih osobnih podataka. Informacije profila možete ažurirati direktno u postavkama vašeg računa.",
+    "p4": "Pravo na brisanje (čl. 17): Imate pravo zatražiti brisanje vaših osobnih podataka kada više nisu potrebni za svrhe za koje su prikupljeni. Račun i sve povezane podatke možete obrisati putem postavki profila.",
+    "p5": "Pravo na ograničenje obrade (čl. 18): Imate pravo zatražiti da ograničimo obradu vaših osobnih podataka u određenim okolnostima.",
+    "p6": "Pravo na prenosivost podataka (čl. 20): Imate pravo primiti vaše osobne podatke u strukturiranom, uobičajeno korišćenom i mašinski čitljivom formatu. Koristite funkciju 'Izvezi podatke' u vašem profilu za preuzimanje podataka.",
+    "p7": "Pravo na prigovor (čl. 21): Imate pravo prigovoriti obradi vaših osobnih podataka u slučajevima kada se oslanjamo na legitimne interese kao pravnu osnovu.",
+    "p8": "Pravo na pritužbu: Imate pravo podnijeti pritužbu nadzornom tijelu. U Bosni i Hercegovini, nadležno tijelo je Agencija za zaštitu ličnih podataka.",
+    "p9": "Za ostvarivanje bilo kojeg od ovih prava, molimo kontaktirajte nas na legal@laptheworld.com. Na vaš zahtjev odgovorit ćemo u roku od 30 dana."
+  },
+  "s7": {
+    "heading": "7. Čuvanje podataka",
+    "p1": "Vaše osobne podatke čuvamo dok vaš račun ostaje aktivan. Ako obrišete račun, svi povezani osobni podaci — uključujući informacije profila, blog postove i historiju sesija — bit će trajno izbrisani iz naših sistema u roku od 30 dana.",
+    "p2": "Možemo čuvati određene anonimizirane ili agregirane podatke u statističke svrhe nakon brisanja računa, ali ti podaci ne mogu biti korišćeni za vašu identifikaciju."
+  },
+  "s8": {
+    "heading": "8. Sigurnost",
+    "p1": "Ozbiljno shvaćamo sigurnost vaših osobnih podataka. Implementiramo odgovarajuće tehničke i organizacione mjere za zaštitu vaših podataka od neovlaštenog pristupa, izmjene, otkrivanja ili uništavanja.",
+    "p2": "Ove mjere uključuju hešovanje lozinki pomoću bcrypt algoritma, zaključavanje računa nakon više neuspješnih pokušaja prijave, vremenski ograničene tokene za reset lozinke i dvofaktorsku autentifikaciju za administratorske račune.",
+    "p3": "Međutim, nijedna metoda prijenosa putem interneta ili elektronske pohrane nije potpuno sigurna. Iako nastojimo zaštititi vaše podatke, ne možemo garantovati apsolutnu sigurnost."
+  },
+  "s9": {
+    "heading": "9. Izmjene ove politike",
+    "p1": "Možemo povremeno ažurirati ovu Politiku privatnosti kako bismo odrazili promjene u našim praksama ili primjenjivom pravu. Kada napravimo značajne izmjene, ažurirat ćemo datum 'Posljednje izmjene' na vrhu ove stranice.",
+    "p2": "Preporučujemo da povremeno pregledate ovu Politiku privatnosti. Vaše dalje korišćenje platforme LapTheWorld nakon bilo kakvih izmjena predstavlja vaše prihvatanje ažurirane politike.",
+    "p3": "Ako imate pitanja o ovoj Politici privatnosti ili našim praksama obrade podataka, molimo kontaktirajte nas na legal@laptheworld.com."
+  }
+}
