@@ -126,6 +126,17 @@ export default function RegisterForm({ onSwitch, isRegister }) {
         </Link>.
       </p>
 
+      <p className="text-[12px] text-white/30 mt-[24px] tracking-wider">
+        {t('register.alreadyHaveAccount')}{' '}
+        <button
+          type="button"
+          onClick={onSwitch}
+          className="bg-transparent border-0 text-[#5b8fa8] font-bold cursor-pointer tracking-wider uppercase hover:text-[#7ab3c8] transition-colors duration-200"
+        >
+          {t('register.signIn')}
+        </button>
+      </p>
+
     </form>
   )
 }
