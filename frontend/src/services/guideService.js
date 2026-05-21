@@ -1,5 +1,6 @@
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 const GUIDE_CACHE_TTL = 10 * 60 * 1000
+const GUIDE_CACHE_VERSION = 'v2'
 
 function normalizeLang(lang) {
   return String(lang ?? 'en').toLowerCase().split('-')[0]
@@ -7,7 +8,7 @@ function normalizeLang(lang) {
 
 function readCachedGuide(slug, lang) {
   try {
-    const raw = sessionStorage.getItem(`guide:${normalizeLang(lang)}:${slug}`)
+    const raw = sessionStorage.getItem(`guide:${GUIDE_CACHE_VERSION}:${normalizeLang(lang)}:${slug}`)
     if (!raw) return null
 
     const cached = JSON.parse(raw)
@@ -20,7 +21,7 @@ function readCachedGuide(slug, lang) {
 
 function cacheGuide(slug, lang, data) {
   try {
-    sessionStorage.setItem(`guide:${normalizeLang(lang)}:${slug}`, JSON.stringify({
+    sessionStorage.setItem(`guide:${GUIDE_CACHE_VERSION}:${normalizeLang(lang)}:${slug}`, JSON.stringify({
       savedAt: Date.now(),
       data,
     }))

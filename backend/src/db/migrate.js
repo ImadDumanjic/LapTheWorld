@@ -1,4 +1,69 @@
 import sequelize from '../../config/database.js'
+import { guideTranslationsBs } from '../data/guideTranslationsBs.js'
+
+async function seedGuideTranslations() {
+  for (const translation of guideTranslationsBs) {
+    await sequelize.query(
+      `
+        INSERT INTO guide_translations (
+          guide_slug,
+          locale,
+          title,
+          country,
+          city,
+          circuit,
+          weather_location,
+          circuit_info,
+          guide_sections,
+          hotels,
+          created_at,
+          updated_at
+        )
+        SELECT
+          :guideSlug,
+          :locale,
+          :title,
+          :country,
+          :city,
+          :circuit,
+          :weatherLocation,
+          CAST(:circuitInfo AS JSONB),
+          CAST(:guideSections AS JSONB),
+          CAST(:hotels AS JSONB),
+          NOW(),
+          NOW()
+        WHERE EXISTS (
+          SELECT 1 FROM guides WHERE slug = :guideSlug
+        )
+        ON CONFLICT (guide_slug, locale) DO UPDATE SET
+          title = EXCLUDED.title,
+          country = EXCLUDED.country,
+          city = EXCLUDED.city,
+          circuit = EXCLUDED.circuit,
+          weather_location = EXCLUDED.weather_location,
+          circuit_info = EXCLUDED.circuit_info,
+          guide_sections = EXCLUDED.guide_sections,
+          hotels = EXCLUDED.hotels,
+          updated_at = NOW();
+      `,
+      {
+        logging: false,
+        replacements: {
+          guideSlug: translation.guide_slug,
+          locale: translation.locale,
+          title: translation.title,
+          country: translation.country,
+          city: translation.city,
+          circuit: translation.circuit,
+          weatherLocation: translation.weather_location,
+          circuitInfo: translation.circuit_info ? JSON.stringify(translation.circuit_info) : null,
+          guideSections: translation.guide_sections ? JSON.stringify(translation.guide_sections) : null,
+          hotels: translation.hotels ? JSON.stringify(translation.hotels) : null,
+        },
+      }
+    )
+  }
+}
 
 export async function runMigrations() {
   await sequelize.query(`
@@ -37,6 +102,8 @@ export async function runMigrations() {
     CREATE INDEX IF NOT EXISTS guide_translations_locale_idx
       ON guide_translations(locale);
   `)
+  await seedGuideTranslations()
+
   await sequelize.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS "totpSecret" VARCHAR(255);`)
   await sequelize.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS "banned" BOOLEAN NOT NULL DEFAULT FALSE;`)
   await sequelize.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS "bannedBy" UUID REFERENCES users(id) ON DELETE SET NULL;`)
