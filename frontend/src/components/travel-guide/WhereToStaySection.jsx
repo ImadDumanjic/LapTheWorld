@@ -36,7 +36,7 @@ const markerStyles = `
     color: inherit !important;
   }
   .leaflet-popup-content {
-    margin: 12px 14px !important;
+    margin: 14px 16px !important;
     width: auto !important;
   }
   .leaflet-popup-tip-container {
@@ -47,18 +47,35 @@ const markerStyles = `
     box-shadow: none !important;
   }
   .leaflet-popup-close-button {
-    color: rgba(255,255,255,0.28) !important;
-    font-size: 18px !important;
-    line-height: 22px !important;
-    right: 6px !important;
-    top: 4px !important;
+    color: rgba(255,180,50,0.85) !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+    width: 20px !important;
+    height: 20px !important;
+    right: 8px !important;
+    top: 8px !important;
     padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(255,180,50,0.10) !important;
+    border: 1px solid rgba(255,180,50,0.30) !important;
+    border-radius: 6px !important;
   }
   .leaflet-popup-close-button:hover {
-    color: rgba(255,255,255,0.70) !important;
-    background: transparent !important;
+    color: rgba(255,180,50,1) !important;
+    background: rgba(255,180,50,0.20) !important;
+    border-color: rgba(255,180,50,0.55) !important;
   }
 `
+
+function extractCity(address, fallback) {
+  if (!address) return fallback ?? ''
+  const parts = address.split(', ')
+  const last = parts[parts.length - 1]?.trim()
+  if (!last) return fallback ?? ''
+  return last.replace(/^\d+\s*/, '') || (fallback ?? '')
+}
 
 function CircuitPin() {
   return (
@@ -119,14 +136,15 @@ function HotelPin() {
   )
 }
 
-function LiveMap({ coordinates, city, country, hotels }) {
+function LiveMap({ coordinates, city, country, hotels, guideCity }) {
+  const { t } = useTranslation('accommodation')
   const { lat, lng } = coordinates
   const DARK_TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'
 
   return (
     <div
       className="relative w-full rounded-2xl overflow-hidden"
-      style={{ height: 380, border: '1px solid rgba(255,255,255,0.06)' }}
+      style={{ height: 420, border: '1px solid rgba(255,255,255,0.06)' }}
     >
       <style>{markerStyles}</style>
 
@@ -141,24 +159,108 @@ function LiveMap({ coordinates, city, country, hotels }) {
 
         <MapMarker position={[lat, lng]} icon={<CircuitPin />} iconAnchor={[18, 18]} />
 
-        {hotels.map(hotel => (
-          <MapMarker
-            key={`${hotel.lat},${hotel.lng}`}
-            position={[hotel.lat, hotel.lng]}
-            icon={<HotelPin />}
-            iconAnchor={[15, 15]}
-            popupAnchor={[0, -15]}
-          >
-            <MapPopup minWidth={180} maxWidth={220}>
-              <p style={{ fontSize: 12, fontWeight: 700, color: 'rgba(255,255,255,0.88)', marginBottom: 4, lineHeight: 1.3 }}>
-                {hotel.name}
-              </p>
-              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.42)', lineHeight: 1.45, margin: 0 }}>
-                {hotel.address}
-              </p>
-            </MapPopup>
-          </MapMarker>
-        ))}
+        {hotels.map(hotel => {
+          const typeLabel = hotel.type
+            ? t(`type.${hotel.type}`, { defaultValue: hotel.type })
+            : null
+          const city = extractCity(hotel.address, guideCity)
+          const bookingUrl = `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(hotel.name + ' ' + city)}`
+
+          return (
+            <MapMarker
+              key={hotel.id ?? `${hotel.lat},${hotel.lng}`}
+              position={[hotel.lat, hotel.lng]}
+              icon={<HotelPin />}
+              iconAnchor={[15, 15]}
+              popupAnchor={[0, -15]}
+            >
+              <MapPopup minWidth={220} maxWidth={280}>
+
+                {/* Type chip */}
+                {typeLabel && (
+                  <div style={{ marginBottom: 8 }}>
+                    <span style={{
+                      display: 'inline-block',
+                      fontSize: 9,
+                      fontWeight: 800,
+                      letterSpacing: '2px',
+                      textTransform: 'uppercase',
+                      color: 'rgba(255,180,50,0.72)',
+                      background: 'rgba(255,180,50,0.10)',
+                      border: '1px solid rgba(255,180,50,0.20)',
+                      borderRadius: 5,
+                      padding: '2px 7px',
+                    }}>
+                      {typeLabel}
+                    </span>
+                  </div>
+                )}
+
+                {/* Name */}
+                <p style={{ fontSize: 13, fontWeight: 700, color: 'rgba(255,255,255,0.92)', lineHeight: 1.3, marginBottom: 6 }}>
+                  {hotel.name}
+                </p>
+
+                {/* Stars */}
+                {hotel.stars > 0 && (
+                  <div style={{ marginBottom: 6, display: 'flex', alignItems: 'center', gap: 2 }}>
+                    {Array.from({ length: hotel.stars }).map((_, i) => (
+                      <span key={i} style={{ color: 'rgba(255,200,75,0.82)', fontSize: 11, lineHeight: 1 }}>★</span>
+                    ))}
+                    <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.28)', marginLeft: 4 }}>
+                      {t('stars', { count: hotel.stars })}
+                    </span>
+                  </div>
+                )}
+
+                {/* Distance */}
+                {hotel.distance_km != null && (
+                  <p style={{ fontSize: 11, color: 'rgba(100,168,200,0.75)', marginBottom: 5 }}>
+                    {t('distance', { km: hotel.distance_km })}
+                  </p>
+                )}
+
+                {/* Address */}
+                {hotel.address && (
+                  <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)', lineHeight: 1.5, marginBottom: 12 }}>
+                    {hotel.address}
+                  </p>
+                )}
+
+                {/* Divider */}
+                <div style={{ height: 1, background: 'rgba(255,255,255,0.07)', marginBottom: 10 }} />
+
+                {/* Booking CTA */}
+                <a
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    padding: '8px 10px',
+                    background: 'linear-gradient(135deg, rgba(44,83,100,0.7), rgba(28,55,70,0.9))',
+                    border: '1px solid rgba(44,83,100,0.5)',
+                    borderRadius: 7,
+                    fontSize: 10,
+                    fontWeight: 800,
+                    letterSpacing: '0.8px',
+                    textTransform: 'uppercase',
+                    color: 'rgba(255,255,255,0.85)',
+                    textDecoration: 'none',
+                    textAlign: 'center',
+                    marginBottom: 7,
+                  }}
+                >
+                  {t('viewOnBooking')} →
+                </a>
+
+
+              </MapPopup>
+            </MapMarker>
+          )
+        })}
       </Map>
 
       <div
@@ -187,17 +289,33 @@ function SectionTitle({ title }) {
   )
 }
 
-export default function WhereToStaySection({ guide }) {
-  const { t } = useTranslation('raceWeekend')
+export default function WhereToStaySection({ guide, accommodation }) {
+  const { t: tRaceWeekend } = useTranslation('raceWeekend')
+  const { t } = useTranslation('accommodation')
+  const hotels = accommodation ?? guide.hotels ?? []
+
   return (
-    <section>
-      <SectionTitle title={t('whereToStay.title')} />
+    <section id="where-to-stay-map">
+      <SectionTitle title={tRaceWeekend('whereToStay.title')} />
       <LiveMap
         coordinates={guide.coordinates}
         city={guide.city}
         country={guide.country}
-        hotels={guide.hotels ?? []}
+        guideCity={guide.city}
+        hotels={hotels}
       />
+      {accommodation && (
+        <p className="mt-3 text-right text-[10px]" style={{ color: 'rgba(255,255,255,0.22)' }}>
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: 'rgba(100,168,200,0.38)' }}
+          >
+            {t('dataSource')}
+          </a>
+        </p>
+      )}
     </section>
   )
 }

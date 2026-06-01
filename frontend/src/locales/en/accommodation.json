@@ -1,0 +1,22 @@
+{
+  "sectionTitle": "Nearby Accommodation",
+  "sectionSubtitle": "Hotels and stays within 10 km of the circuit",
+  "loading": "Finding nearby places to stay...",
+  "errorTitle": "Couldn't load accommodation",
+  "errorMessage": "Please try again in a moment.",
+  "emptyState": "No accommodation listings found near this circuit.",
+  "distance": "{{km}} km from circuit",
+  "viewOnBooking": "View on Booking.com",
+  "openInMaps": "Open in Maps",
+  "viewOnMap": "View on map ↑",
+  "type": {
+    "hotel": "Hotel",
+    "hostel": "Hostel",
+    "guest_house": "Guest House",
+    "apartment": "Apartment",
+    "motel": "Motel"
+  },
+  "dataSource": "Data from OpenStreetMap contributors",
+  "stars_one": "{{count}} star",
+  "stars_other": "{{count}} stars"
+}
