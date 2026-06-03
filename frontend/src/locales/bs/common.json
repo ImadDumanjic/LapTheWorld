@@ -61,6 +61,12 @@
     "subtitle": "Vaš ultimativni vodič za doživljavanje Formule 1 širom svijeta.",
     "ctaButton": "Lights Out →"
   },
+  "companionModal": {
+    "eyebrow": "Još od nas",
+    "description": "Idete na utrku? Pratite svaku sesiju, upravljajte svojim fantasy odabirima i pratite akciju uživo — na jednom mjestu.",
+    "cta": "Isprobajte besplatno",
+    "maybeLater": "Možda kasnije"
+  },
   "landing": {
     "whereNext": "Kamo putujete sljedeće?",
     "cards": {

@@ -61,6 +61,12 @@
     "subtitle": "Your ultimate guide to experiencing Formula 1 around the world.",
     "ctaButton": "Lights Out →"
   },
+  "companionModal": {
+    "eyebrow": "Also by us",
+    "description": "Going to the race? Track every session, manage your fantasy picks, and follow the action live — all in one place.",
+    "cta": "Try it free",
+    "maybeLater": "Maybe later"
+  },
   "landing": {
     "whereNext": "Where will you go next?",
     "cards": {

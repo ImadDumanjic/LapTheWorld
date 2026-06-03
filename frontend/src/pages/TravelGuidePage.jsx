@@ -75,12 +75,14 @@ export default function TravelGuidePage() {
     setNotFound(false)
     setGuide(null)
 
-    fetchGuideBySlug(slug, i18n.language)
-      .then(data => {
-        if (cancelled) return
-        if (!data) { setNotFound(true) } else { setGuide(data) }
-      })
-      .catch(() => { if (!cancelled) setNotFound(true) })
+    Promise.all([
+      fetchGuideBySlug(slug, i18n.language),
+      getAccommodation(slug).catch(() => null),
+    ]).then(([guideData, accommodationData]) => {
+      if (cancelled) return
+      if (!guideData) { setNotFound(true) } else { setGuide(guideData) }
+      setAccommodation(accommodationData)
+    }).catch(() => { if (!cancelled) setNotFound(true) })
       .finally(() => { if (!cancelled) setLoading(false) })
 
     return () => { cancelled = true }
@@ -91,15 +93,6 @@ export default function TravelGuidePage() {
     loadCircuit(slug)
     return () => stopCurrent()
   }, [slug, guide, loadCircuit, stopCurrent])
-
-  useEffect(() => {
-    if (!guide) return
-    let cancelled = false
-    getAccommodation(slug)
-      .then(data => { if (!cancelled) setAccommodation(data) })
-      .catch(() => {})
-    return () => { cancelled = true }
-  }, [slug, guide])
 
   if (loading)  return <LoadingState />
   if (notFound) return <NotFound slug={slug ?? ''} />

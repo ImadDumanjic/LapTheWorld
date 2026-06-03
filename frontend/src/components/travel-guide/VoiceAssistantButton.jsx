@@ -167,7 +167,7 @@ export default function VoiceAssistantButton({ circuitName }) {
   return (
     <div className="fixed bottom-6 right-6 z-[9999]">
       <ConversationProvider agentId={VOICE_AGENT_ID} connectionType="webrtc">
-        <VoiceAssistantInner circuitName={circuitName} autoStart />
+        <VoiceAssistantInner circuitName={circuitName} />
       </ConversationProvider>
     </div>
   )
