@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   ConversationProvider,
   useConversationControls,
@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next'
 
 export const VOICE_AGENT_ID = 'agent_0001kqad7r09f7j8yx9vw9b67k4t'
 
-export function VoiceAssistantInner({ circuitName, autoStart = false }) {
+export function VoiceAssistantInner({ circuitName }) {
   const { startSession, endSession, sendContextualUpdate } = useConversationControls()
   const { status } = useConversationStatus()
   const { mode } = useConversationMode()
@@ -19,7 +19,6 @@ export function VoiceAssistantInner({ circuitName, autoStart = false }) {
 
   const [hovered, setHovered] = useState(false)
   const [isStarting, setIsStarting] = useState(false)
-  const autoStartAttempted = useRef(false)
 
   const isActive = status === 'connected' || status === 'connecting'
   const isConnecting = status === 'connecting' || isStarting
@@ -67,17 +66,6 @@ export function VoiceAssistantInner({ circuitName, autoStart = false }) {
     }
     startAssistant()
   }, [isActive, endSession, startAssistant])
-
-  useEffect(() => {
-    if (!autoStart || autoStartAttempted.current || isActive) return
-    autoStartAttempted.current = true
-
-    const timer = setTimeout(() => {
-      startAssistant({ showMicError: false })
-    }, 650)
-
-    return () => clearTimeout(timer)
-  }, [autoStart, isActive, startAssistant])
 
   useEffect(() => {
     if (status !== 'connecting') setIsStarting(false)
