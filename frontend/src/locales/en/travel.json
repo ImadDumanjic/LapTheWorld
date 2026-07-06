@@ -16,6 +16,11 @@
       "errorMessage": "Could not load race calendar. Please try again later."
     }
   },
+  "companion": {
+    "eyebrow": "Also by us",
+    "description": "Going to the race? Track every session, manage your fantasy picks, and follow the action live — all in one place.",
+    "cta": "Try it free"
+  },
   "guide": {
     "notFound": {
       "eyebrow": "GP Travel Guide",

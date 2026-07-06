@@ -16,6 +16,7 @@ import enCustomPlan from '../locales/en/customPlan.json'
 import enCookie from '../locales/en/cookie.json'
 import enPrivacy from '../locales/en/privacy.json'
 import enTerms from '../locales/en/terms.json'
+import enAccommodation from '../locales/en/accommodation.json'
 
 import bsCommon from '../locales/bs/common.json'
 import bsAuth from '../locales/bs/auth.json'
@@ -31,8 +32,9 @@ import bsCustomPlan from '../locales/bs/customPlan.json'
 import bsCookie from '../locales/bs/cookie.json'
 import bsPrivacy from '../locales/bs/privacy.json'
 import bsTerms from '../locales/bs/terms.json'
+import bsAccommodation from '../locales/bs/accommodation.json'
 
-const NS = ['common', 'auth', 'profile', 'blog', 'admin', 'calendar', 'championship', 'liveTiming', 'travel', 'raceWeekend', 'customPlan', 'cookie', 'privacy', 'terms']
+const NS = ['common', 'auth', 'profile', 'blog', 'admin', 'calendar', 'championship', 'liveTiming', 'travel', 'raceWeekend', 'customPlan', 'cookie', 'privacy', 'terms', 'accommodation']
 
 i18n
   .use(LanguageDetector)
@@ -54,6 +56,7 @@ i18n
         cookie: enCookie,
         privacy: enPrivacy,
         terms: enTerms,
+        accommodation: enAccommodation,
       },
       bs: {
         common: bsCommon,
@@ -70,13 +73,14 @@ i18n
         cookie: bsCookie,
         privacy: bsPrivacy,
         terms: bsTerms,
+        accommodation: bsAccommodation,
       },
     },
     defaultNS: 'common',
     ns: NS,
     fallbackLng: 'en',
     detection: {
-      order: ['localStorage', 'navigator'],
+      order: ['localStorage'],
       caches: ['localStorage'],
       lookupLocalStorage: 'i18nLng',
     },

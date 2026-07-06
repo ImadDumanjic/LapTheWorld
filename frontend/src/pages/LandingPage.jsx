@@ -1,12 +1,29 @@
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import GallerySection from '../components/landing/GallerySection'
 import VerticalTitle from '../components/landing/VerticalTitle'
+import F1CompanionModal from '../components/ui/F1CompanionModal'
+
+const COMPANION_SEEN_KEY = 'companionPromoSeen'
 
 export default function LandingPage() {
   const navigate   = useNavigate()
   const { t } = useTranslation('common')
   const isLoggedIn = !!localStorage.getItem('userId')
+
+  const [showCompanionModal, setShowCompanionModal] = useState(false)
+
+  useEffect(() => {
+    if (localStorage.getItem(COMPANION_SEEN_KEY)) return
+    const timer = setTimeout(() => setShowCompanionModal(true), 1500)
+    return () => clearTimeout(timer)
+  }, [])
+
+  function handleCloseCompanionModal() {
+    localStorage.setItem(COMPANION_SEEN_KEY, '1')
+    setShowCompanionModal(false)
+  }
 
   return (
     <div className="bg-page-gradient h-svh overflow-y-auto flex flex-col justify-start sm:justify-center">
@@ -42,6 +59,7 @@ export default function LandingPage() {
           </svg>
         </button>
       )}
+      {showCompanionModal && <F1CompanionModal onClose={handleCloseCompanionModal} />}
       <VerticalTitle />
       <GallerySection />
     </div>

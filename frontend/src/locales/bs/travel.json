@@ -16,6 +16,11 @@
       "errorMessage": "Nije moguće učitati kalendar trka. Molimo pokušajte ponovo."
     }
   },
+  "companion": {
+    "eyebrow": "Još od nas",
+    "description": "Idete na utrku? Pratite svaku sesiju, upravljajte svojim fantasy odabirima i pratite akciju uživo — na jednom mjestu.",
+    "cta": "Isprobajte besplatno"
+  },
   "guide": {
     "notFound": {
       "eyebrow": "GP vodič za putovanje",

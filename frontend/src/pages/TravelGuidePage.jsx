@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { fetchGuideBySlug } from '../services/guideService'
+import { getAccommodation } from '../services/accommodationService'
 import { useAudio } from '../context/AudioContext'
 import TravelGuideHero from '../components/travel-guide/TravelGuideHero'
 import CircuitInfoSection from '../components/travel-guide/CircuitInfoSection'
@@ -9,6 +10,7 @@ import WeatherSection from '../components/travel-guide/WeatherSection'
 import WhereToStaySection from '../components/travel-guide/WhereToStaySection'
 import RaceWeekendGuideSection from '../components/travel-guide/RaceWeekendGuideSection'
 import FloatingButtonGroup from '../components/travel-guide/FloatingButtonGroup'
+import F1CompanionBanner from '../components/travel-guide/F1CompanionBanner'
 
 function NotFound({ slug }) {
   const { t } = useTranslation('travel')
@@ -61,6 +63,8 @@ export default function TravelGuidePage() {
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
 
+  const [accommodation, setAccommodation] = useState(null)
+
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [slug])
@@ -71,12 +75,14 @@ export default function TravelGuidePage() {
     setNotFound(false)
     setGuide(null)
 
-    fetchGuideBySlug(slug, i18n.language)
-      .then(data => {
-        if (cancelled) return
-        if (!data) { setNotFound(true) } else { setGuide(data) }
-      })
-      .catch(() => { if (!cancelled) setNotFound(true) })
+    Promise.all([
+      fetchGuideBySlug(slug, i18n.language),
+      getAccommodation(slug).catch(() => null),
+    ]).then(([guideData, accommodationData]) => {
+      if (cancelled) return
+      if (!guideData) { setNotFound(true) } else { setGuide(guideData) }
+      setAccommodation(accommodationData)
+    }).catch(() => { if (!cancelled) setNotFound(true) })
       .finally(() => { if (!cancelled) setLoading(false) })
 
     return () => { cancelled = true }
@@ -108,7 +114,13 @@ export default function TravelGuidePage() {
 
         <div className="px-6 sm:px-12 py-10">
           <div className="max-w-[1200px] mx-auto">
-            <WhereToStaySection guide={guide} />
+            <WhereToStaySection guide={guide} accommodation={accommodation} />
+          </div>
+        </div>
+
+        <div className="px-6 sm:px-12 py-10">
+          <div className="max-w-[1200px] mx-auto">
+            <F1CompanionBanner />
           </div>
         </div>
 

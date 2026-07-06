@@ -1,0 +1,23 @@
+{
+  "sectionTitle": "Smještaj u blizini",
+  "sectionSubtitle": "Hoteli i smještaj u krugu 10 km od staze",
+  "loading": "Traženje smještaja u blizini...",
+  "errorTitle": "Smještaj nije dostupan",
+  "errorMessage": "Pokušajte ponovo za trenutak.",
+  "emptyState": "Nema pronađenog smještaja u blizini ove staze.",
+  "distance": "{{km}} km od staze",
+  "viewOnBooking": "Pogledajte na Booking.com",
+  "openInMaps": "Otvorite na mapi",
+  "viewOnMap": "Prikaži na mapi ↑",
+  "type": {
+    "hotel": "Hotel",
+    "hostel": "Hostel",
+    "guest_house": "Pansion",
+    "apartment": "Apartman",
+    "motel": "Motel"
+  },
+  "dataSource": "Podaci od OpenStreetMap saradnika",
+  "stars_one": "{{count}} zvjezdica",
+  "stars_few": "{{count}} zvjezdice",
+  "stars_other": "{{count}} zvjezdica"
+}
